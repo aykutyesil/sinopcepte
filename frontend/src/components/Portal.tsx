@@ -184,7 +184,7 @@ export function Portal({ data }: { data: PortalData | null }) {
 
           {activeTab === "mekan" || !isOn(features, TAB_FEATURE[activeTab]) ? (
             <>
-            <TonightHero events={events} weather={weather} />
+            <TonightHero events={events} />
             <VenueFeed
               items={items}
               me={me}
