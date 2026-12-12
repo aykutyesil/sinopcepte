@@ -6,6 +6,7 @@ import type { Item } from "@/lib/types";
 import { categoryColor, categoryLabel, hasLocation } from "@/lib/places";
 import { venueHref } from "@/lib/venue-profile";
 import { DEFAULT_VIEW, LAND_PATH, project } from "@/lib/sinop-map";
+import { MAJOR_ROADS, MID_ROADS, MINOR_ROADS, PARK_AREAS, WATER_AREAS, STREET_LABELS } from "@/lib/sinop-roads";
 
 type View = [number, number, number, number];
 
@@ -72,14 +73,34 @@ export function SinopMap({ items, allItems }: { items: readonly Item[]; allItems
     () => items.filter(hasLocation).map((it) => ({ it, p: project(it.lat, it.lng) })),
     [items],
   );
-  const target = useMemo(() => fitView(located.map((l) => l.p)), [located]);
-  const view = useAnimatedView(target);
   const key = located.map((l) => l.it.id).join(",");
   // Seçim, süzme değişince kendiliğinden düşer (seçim hangi listeye aitse onunla saklanır).
   const [pick, setPick] = useState<{ key: string; id: string } | null>(null);
   const selected = pick?.key === key ? pick.id : null;
   const setSelected = (id: string | null) => setPick(id ? { key, id } : null);
   const sel = located.find((l) => l.it.id === selected) ?? null;
+
+  // Kümeye basınca o bölgeye yakınlaş; süzme değişince yakınlaşma sıfırlanır.
+  const [zoom, setZoom] = useState<{ key: string; view: View } | null>(null);
+  const fitted = useMemo(() => fitView(located.map((l) => l.p)), [located]);
+  const target = zoom?.key === key ? zoom.view : fitted;
+  const view = useAnimatedView(target);
+  const zoomed = zoom?.key === key;
+
+  // Ekranda birbirine 26 pikselden yakın pinleri tek sayılı balonda topla.
+  const clusters = useMemo(() => {
+    const r = 26 * (target[2] / 700);
+    const out: { x: number; y: number; members: typeof located }[] = [];
+    for (const l of located) {
+      const c = out.find((o) => Math.hypot(o.x - l.p[0], o.y - l.p[1]) < r);
+      if (c) {
+        c.members.push(l);
+        c.x = c.members.reduce((a, m) => a + m.p[0], 0) / c.members.length;
+        c.y = c.members.reduce((a, m) => a + m.p[1], 0) / c.members.length;
+      } else out.push({ x: l.p[0], y: l.p[1], members: [l] });
+    }
+    return out;
+  }, [located, target]);
   const unit = view[2] / 700; // pin ve yazı boyutu yakınlaşmada sabit görünsün
 
   return (
@@ -111,6 +132,23 @@ export function SinopMap({ items, allItems }: { items: readonly Item[]; allItems
           {/* Kıyı gölgesi + kara */}
           <path d={LAND_PATH} fill="#E2D3AE" transform="translate(3 4)" />
           <path d={LAND_PATH} fill="#F6EEDB" stroke="#0B3A4A" strokeWidth={1.6 * unit} strokeLinejoin="round" />
+
+          {/* Parklar, su, sokaklar (OSM) */}
+          <path d={PARK_AREAS} fill="#CFE6C4" />
+          <path d={WATER_AREAS} fill="#BFE3EE" />
+          <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d={MINOR_ROADS} stroke="#E4D6B6" strokeWidth={1.1 * unit} />
+            <path d={MID_ROADS} stroke="#FFFFFF" strokeWidth={3 * unit} />
+            <path d={MAJOR_ROADS} stroke="#D9B97A" strokeWidth={4.6 * unit} />
+            <path d={MAJOR_ROADS} stroke="#FFF6DE" strokeWidth={2.8 * unit} />
+          </g>
+          {unit < 0.55 &&
+            STREET_LABELS.map((l) => (
+              <text key={l.text} x={l.x} y={l.y} textAnchor="middle" fontSize={10 * unit} fill="#8A6A3B"
+                stroke="#F6EEDB" strokeWidth={3 * unit} paintOrder="stroke" className="pointer-events-none">
+                {l.text}
+              </text>
+            ))}
 
           {LABELS.map((l) => {
             const [x, y] = project(l.lat, l.lng);
@@ -145,7 +183,31 @@ export function SinopMap({ items, allItems }: { items: readonly Item[]; allItems
             );
           })()}
 
-          {located.map(({ it, p }, i) => {
+          {clusters.map((c, i) => {
+            if (c.members.length > 1) {
+              const colors = [...new Set(c.members.map((m) => categoryColor(m.it.category)))];
+              return (
+                <g
+                  key={c.members[0].it.id}
+                  transform={`translate(${c.x} ${c.y}) scale(${unit})`}
+                  className="cursor-pointer"
+                  role="button"
+                  aria-label={`${c.members.length} yer`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelected(null);
+                    setZoom({ key, view: fitView(c.members.map((m) => m.p)) });
+                  }}
+                >
+                  <g className="sinop-pin" style={{ animationDelay: `${Math.min(i, 30) * 25}ms` }}>
+                    <circle r="15" fill={colors.length === 1 ? colors[0] : "#0B3A4A"} stroke="#fff" strokeWidth="2.5" />
+                    <circle r="19" fill="none" stroke={colors.length === 1 ? colors[0] : "#0B3A4A"} strokeOpacity="0.3" strokeWidth="3" />
+                    <text y="4.5" textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff">{c.members.length}</text>
+                  </g>
+                </g>
+              );
+            }
+            const { it, p } = c.members[0];
             const color = categoryColor(it.category);
             const active = it.id === selected;
             return (
@@ -182,7 +244,17 @@ export function SinopMap({ items, allItems }: { items: readonly Item[]; allItems
           </div>
         )}
 
-        <span className="absolute bottom-1.5 right-2 text-[10px] text-[#1F6F8B]/80">Kıyı verisi © OpenStreetMap</span>
+        {zoomed && (
+          <button
+            type="button"
+            onClick={() => setZoom(null)}
+            className="absolute right-3 top-3 z-10 rounded-full bg-[#0B3A4A] px-3 py-1.5 text-xs font-semibold text-[#fff] shadow"
+          >
+            Tümünü göster
+          </button>
+        )}
+
+        <span className="absolute bottom-1.5 right-2 text-[10px] text-[#1F6F8B]/80">Harita verisi © OpenStreetMap katkıcıları</span>
       </div>
     </section>
   );
