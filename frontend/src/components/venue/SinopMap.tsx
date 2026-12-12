@@ -43,14 +43,14 @@ function fitView(all: [number, number][]): View {
   return [x0, y0, w, h];
 }
 
-function useAnimatedView(target: View): View {
+function useAnimatedView(target: View, instant: boolean): View {
   const [view, setView] = useState<View>(target);
   const from = useRef<View>(target);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const start = performance.now();
     const a = from.current;
-    const dur = reduce ? 0 : 700;
+    const dur = reduce || instant ? 0 : 700;
     let raf = 0;
     const step = (t: number) => {
       const k = dur === 0 ? 1 : Math.min(1, (t - start) / dur);
@@ -63,7 +63,7 @@ function useAnimatedView(target: View): View {
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [target.join(",")]);
+  }, [target.join(","), instant]);
   return view;
 }
 
@@ -81,10 +81,86 @@ export function SinopMap({ items, allItems }: { items: readonly Item[]; allItems
   const sel = located.find((l) => l.it.id === selected) ?? null;
 
   // Kümeye basınca o bölgeye yakınlaş; süzme değişince yakınlaşma sıfırlanır.
-  const [zoom, setZoom] = useState<{ key: string; view: View } | null>(null);
+  const [zoom, setZoom] = useState<{ key: string; view: View; instant?: boolean } | null>(null);
   const fitted = useMemo(() => fitView(located.map((l) => l.p)), [located]);
   const target = zoom?.key === key ? zoom.view : fitted;
-  const view = useAnimatedView(target);
+  const view = useAnimatedView(target, zoom?.key === key && !!zoom.instant);
+
+  // Yakınlaştır/uzaklaştır/kaydır: tekerlek, sürükleme, iki parmak, +/− düğmeleri.
+  const svgRef = useRef<SVGSVGElement>(null);
+  const live = useRef({ target, key });
+  useEffect(() => {
+    live.current = { target, key };
+  });
+  const dragged = useRef(false);
+  const zoomAt = (factor: number, fx = 0.5, fy = 0.5, instant = false) => {
+    const [x, y, w, h] = live.current.target;
+    const nw = Math.min(1400, Math.max(60, w * factor));
+    const k = nw / w;
+    const nh = h * k;
+    setZoom({ key: live.current.key, view: [x + (w - nw) * fx, y + (h - nh) * fy, nw, nh], instant });
+  };
+  useEffect(() => {
+    const el = svgRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const r = el.getBoundingClientRect();
+      zoomAt(Math.exp(e.deltaY * 0.0015), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, true);
+    };
+    const pts = new Map<number, { x: number; y: number }>();
+    let last: { cx: number; cy: number; d: number } | null = null;
+    const summary = () => {
+      const a = [...pts.values()];
+      const cx = a.reduce((s, p) => s + p.x, 0) / a.length;
+      const cy = a.reduce((s, p) => s + p.y, 0) / a.length;
+      const d = a.length > 1 ? Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) : 0;
+      return { cx, cy, d };
+    };
+    const onDown = (e: PointerEvent) => {
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      last = summary();
+      dragged.current = false;
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!pts.has(e.pointerId) || !last) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const now = summary();
+      const r = el.getBoundingClientRect();
+      const [x, y, w, h] = live.current.target;
+      const dx = ((now.cx - last.cx) / r.width) * w;
+      const dy = ((now.cy - last.cy) / r.height) * h;
+      if (!dragged.current && Math.hypot(now.cx - last.cx, now.cy - last.cy) < 4 && !(last.d && now.d)) return;
+      if (!dragged.current) el.setPointerCapture(e.pointerId);
+      dragged.current = true;
+      let view: View = [x - dx, y - dy, w, h];
+      if (last.d && now.d) {
+        const f = Math.min(1400 / w, Math.max(60 / w, last.d / now.d));
+        const fx = (now.cx - r.left) / r.width;
+        const fy = (now.cy - r.top) / r.height;
+        view = [view[0] + w * (1 - f) * fx, view[1] + h * (1 - f) * fy, w * f, h * f];
+      }
+      setZoom({ key: live.current.key, view, instant: true });
+      last = now;
+    };
+    const onUp = (e: PointerEvent) => {
+      pts.delete(e.pointerId);
+      last = pts.size ? summary() : null;
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    el.addEventListener("pointerdown", onDown);
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerup", onUp);
+    el.addEventListener("pointercancel", onUp);
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("pointerdown", onDown);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerup", onUp);
+      el.removeEventListener("pointercancel", onUp);
+    };
+    // zoomAt yalnız ref ve setState kullanır; bir kez bağlamak yeterli.
+  }, []);
   const zoomed = zoom?.key === key;
   // En fazla yakınlaşmada bile ayrılmayan küme: pinleri çember şeklinde yay.
   const [spread, setSpread] = useState<{ key: string; ids: string } | null>(null);
@@ -117,10 +193,18 @@ export function SinopMap({ items, allItems }: { items: readonly Item[]; allItems
 
       <div className="relative overflow-hidden rounded-2xl border border-[#D6E4EA] bg-[#BFE3EE]">
         <svg
+          ref={svgRef}
           viewBox={view.join(" ")}
-          className="block w-full aspect-[5/3] select-none"
+          className="block w-full aspect-[5/3] select-none touch-none cursor-grab active:cursor-grabbing"
           role="img"
           aria-label="Sinop haritası"
+          onClickCapture={(e) => {
+            // Sürükleme bittiğinde pin/küme tıklaması sayılmasın.
+            if (dragged.current) {
+              e.stopPropagation();
+              dragged.current = false;
+            }
+          }}
           onClick={() => setSelected(null)}
         >
           <defs>
@@ -288,6 +372,15 @@ export function SinopMap({ items, allItems }: { items: readonly Item[]; allItems
             </Link>
           </div>
         )}
+
+        <div className="absolute bottom-8 right-3 z-10 flex flex-col overflow-hidden rounded-xl border border-[#D6E4EA] bg-[#FFFFFF] shadow">
+          <button type="button" aria-label="Yakınlaştır" onClick={() => zoomAt(0.6)} className="h-9 w-9 text-lg font-bold text-[#0B3A4A] hover:bg-[#E8F0F3]">
+            +
+          </button>
+          <button type="button" aria-label="Uzaklaştır" onClick={() => zoomAt(1 / 0.6)} className="h-9 w-9 border-t border-[#D6E4EA] text-lg font-bold text-[#0B3A4A] hover:bg-[#E8F0F3]">
+            −
+          </button>
+        </div>
 
         {zoomed && (
           <button
