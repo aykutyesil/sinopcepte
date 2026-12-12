@@ -97,6 +97,7 @@ export function SinopMap({
 
   // Yakınlaştır/uzaklaştır/kaydır: tekerlek, sürükleme, iki parmak, +/− düğmeleri.
   const svgRef = useRef<SVGSVGElement>(null);
+  const [big, setBig] = useState(false);
   const live = useRef({ target, key });
   useEffect(() => {
     live.current = { target, key };
@@ -107,7 +108,9 @@ export function SinopMap({
     const nw = Math.min(1400, Math.max(60, w * factor));
     const k = nw / w;
     const nh = h * k;
-    setZoom({ key: live.current.key, view: [x + (w - nw) * fx, y + (h - nh) * fy, nw, nh], instant });
+    const next: View = [x + (w - nw) * fx, y + (h - nh) * fy, nw, nh];
+    setZoom({ key: live.current.key, view: next, instant });
+    live.current.target = next;
   };
   useEffect(() => {
     const el = svgRef.current;
@@ -115,7 +118,14 @@ export function SinopMap({
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
       const r = el.getBoundingClientRect();
-      zoomAt(Math.exp(e.deltaY * 0.0015), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, true);
+      const [fx, fy] = toFrac(r, e.clientX, e.clientY);
+      zoomAt(Math.exp(e.deltaY * 0.0015), fx, fy, true);
+    };
+    // Ekran noktasını görünümün içinde 0–1 orana çevir (çizim kutuya ortalanır).
+    const toFrac = (r: DOMRect, cx: number, cy: number): [number, number] => {
+      const [, , w, h] = live.current.target;
+      const k = Math.max(w / r.width, h / r.height);
+      return [0.5 + ((cx - r.left - r.width / 2) * k) / w, 0.5 + ((cy - r.top - r.height / 2) * k) / h];
     };
     const pts = new Map<number, { x: number; y: number }>();
     let last: { cx: number; cy: number; d: number } | null = null;
@@ -137,19 +147,26 @@ export function SinopMap({
       const now = summary();
       const r = el.getBoundingClientRect();
       const [x, y, w, h] = live.current.target;
-      const dx = ((now.cx - last.cx) / r.width) * w;
-      const dy = ((now.cy - last.cy) / r.height) * h;
+      const k = Math.max(w / r.width, h / r.height); // SVG birimi / piksel (kenar boşluklu çizimde)
+      const dx = (now.cx - last.cx) * k;
+      const dy = (now.cy - last.cy) * k;
       if (!dragged.current && Math.hypot(now.cx - last.cx, now.cy - last.cy) < 4 && !(last.d && now.d)) return;
-      if (!dragged.current) el.setPointerCapture(e.pointerId);
+      if (!dragged.current) {
+        try {
+          el.setPointerCapture(e.pointerId);
+        } catch {
+          // İşaretçi yakalanamasa da sürükleme sürer.
+        }
+      }
       dragged.current = true;
       let view: View = [x - dx, y - dy, w, h];
       if (last.d && now.d) {
         const f = Math.min(1400 / w, Math.max(60 / w, last.d / now.d));
-        const fx = (now.cx - r.left) / r.width;
-        const fy = (now.cy - r.top) / r.height;
+        const [fx, fy] = toFrac(r, now.cx, now.cy);
         view = [view[0] + w * (1 - f) * fx, view[1] + h * (1 - f) * fy, w * f, h * f];
       }
       setZoom({ key: live.current.key, view, instant: true });
+      live.current.target = view; // sonraki hareket bu konumdan devam etsin
       last = now;
     };
     const onUp = (e: PointerEvent) => {
@@ -216,7 +233,7 @@ export function SinopMap({
         <svg
           ref={svgRef}
           viewBox={view.join(" ")}
-          className="block w-full aspect-[5/3] select-none touch-none cursor-grab active:cursor-grabbing"
+          className={`block w-full select-none touch-none transition-[height] duration-300 ${big ? "h-[440px] sm:h-[560px]" : "h-[240px] sm:h-[300px]"} cursor-grab active:cursor-grabbing`}
           role="img"
           aria-label="Sinop haritası"
           onClickCapture={(e) => {
@@ -393,6 +410,14 @@ export function SinopMap({
             </Link>
           </div>
         )}
+
+        <button
+          type="button"
+          onClick={() => setBig((b) => !b)}
+          className="absolute bottom-8 left-3 z-10 rounded-full border border-[#D6E4EA] bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#0B3A4A] shadow hover:bg-[#E8F0F3]"
+        >
+          {big ? "Küçült" : "Büyüt"}
+        </button>
 
         <div className="absolute bottom-8 right-3 z-10 flex flex-col overflow-hidden rounded-xl border border-[#D6E4EA] bg-[#FFFFFF] shadow">
           <button type="button" aria-label="Yakınlaştır" onClick={() => zoomAt(0.6)} className="h-9 w-9 text-lg font-bold text-[#0B3A4A] hover:bg-[#E8F0F3]">

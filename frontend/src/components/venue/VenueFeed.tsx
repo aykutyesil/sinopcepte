@@ -53,7 +53,7 @@ export function VenueFeed({
   const mapRef = useRef<HTMLDivElement>(null);
   const setMapFocus = (f: { id: string; n: number }) => {
     setMapFocusState(f);
-    mapRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    mapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const cleanQ = query.toLowerCase().trim();
@@ -113,6 +113,10 @@ export function VenueFeed({
       </div>
 
       {/* Mekan isimleri: sade grid, tıklayınca mekan profili */}
+      <div ref={mapRef} className="scroll-mt-24">
+        <SinopMap items={filteredItems} allItems={items} focus={mapFocus} />
+      </div>
+
       {filteredItems.length > 0 ? (
         <div className="grid grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-2.5 sm:gap-4" data-testid="venue-grid">
           {filteredItems.map((item) => {
@@ -192,9 +196,6 @@ export function VenueFeed({
         </div>
       )}
 
-      <div ref={mapRef}>
-        <SinopMap items={filteredItems} allItems={items} focus={mapFocus} />
-      </div>
       <MapSymbols />
 
       {/* Mekan Seçim Modalı */}
