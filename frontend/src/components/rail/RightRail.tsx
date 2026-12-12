@@ -32,7 +32,7 @@ export function RightRail({
   const couriers = items.filter((i) => i.category === "tekel");
 
   return (
-    <aside className="hidden lg:block w-80 shrink-0 p-6 space-y-6 sticky top-0 h-screen self-start overflow-y-auto no-scrollbar">
+    <aside className="hidden lg:block w-80 xl:w-96 2xl:w-[26rem] shrink-0 p-6 space-y-6 sticky top-0 h-screen self-start overflow-y-auto no-scrollbar">
       {onQuery && <SearchBox query={query ?? ""} onQuery={onQuery} />}
       <WeatherCard weather={weather} />
       <PharmacyCard pharmacy={pharmacy} state={pharmacyState} />

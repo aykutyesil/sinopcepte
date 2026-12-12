@@ -161,7 +161,7 @@ export function Portal({ data }: { data: PortalData | null }) {
 
   return (
     <>
-      <div className="max-w-7xl mx-auto flex min-h-screen w-full overflow-x-clip bg-[#0a141b]">
+      <div className="max-w-[1920px] mx-auto flex min-h-screen w-full overflow-x-clip bg-[#0a141b]">
         <Dock
           filter={filter}
           onFilter={handleFilter}
@@ -171,7 +171,7 @@ export function Portal({ data }: { data: PortalData | null }) {
           events={events}
         />
 
-        <main className="flex-1 min-w-0 w-full max-w-2xl border-r border-slate-800/80 p-2.5 xs:p-3 sm:p-6 pb-20 overflow-x-clip">
+        <main className="flex-1 min-w-0 w-full border-r border-slate-800/80 p-2.5 xs:p-3 sm:p-6 pb-20 overflow-x-clip">
           <FeedHeader
             query={query}
             onQuery={setQuery}

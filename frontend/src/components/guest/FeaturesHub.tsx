@@ -27,7 +27,7 @@ export function FeaturesHub({
       </section>
 
       {/* 6 Büyük Modül Kartları */}
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {/* 1. Mekan Rehberi */}
         <div className="p-4 sm:p-5 rounded-xl bg-[#12212b] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between space-y-3">
           <div className="space-y-1.5">

@@ -119,7 +119,7 @@ export function VenueFeed({
 
       {/* Mekan isimleri: sade grid, tıklayınca mekan profili */}
       {filteredItems.length > 0 ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2" data-testid="venue-grid">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-2 sm:gap-3" data-testid="venue-grid">
           {filteredItems.map((item) => (
             <Link
               key={item.id}
