@@ -20,9 +20,9 @@ const NAV: { filter: FeedFilter; icon: string; label: string; badge?: string }[]
   { filter: "itiraf", icon: "🤫", label: "Akış" },
   { filter: "okeye4", icon: "🀄", label: "Okeye 4. Masaları" },
   { filter: "ilan", icon: "🏷️", label: "2. El & Öğrenci Pazarı" },
-  { filter: "kampus", icon: "🎓", label: "SNÜ Kampüs & Notlar", badge: "YENİ" },
-  { filter: "dolmus", icon: "🚐", label: "Dolmuş Saatleri", badge: "YENİ" },
-  { filter: "isler", icon: "💼", label: "İş İlanları & Usta", badge: "YENİ" },
+  { filter: "kampus", icon: "🎓", label: "SNÜ Kampüs & Notlar" },
+  { filter: "dolmus", icon: "🚐", label: "Dolmuş Saatleri" },
+  { filter: "isler", icon: "💼", label: "İş İlanları & Usta" },
   { filter: "kesfet", icon: "🌟", label: "Özellikler & Rehber" },
 ];
 
