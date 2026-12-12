@@ -29,7 +29,7 @@ export function AvatarPicker({
             className={`aspect-square rounded-2xl text-2xl flex items-center justify-center border transition disabled:opacity-60 ${
               selected
                 ? "bg-rose-600/20 border-rose-500 ring-2 ring-rose-500/60"
-                : "bg-[#0a141b] border-slate-800 hover:border-slate-600"
+                : "bg-[#0D2025] border-slate-800 hover:border-slate-600"
             }`}
           >
             <span aria-hidden="true">{a.emoji}</span>

@@ -61,7 +61,7 @@ export function Okeye4Feed({ me }: { me?: AuthUser | null }) {
   return (
     <div className="space-y-4">
       {/* Üst Banner & CTA */}
-      <div className="rounded-3xl p-4 sm:p-6 bg-gradient-to-br from-amber-950/60 via-[#12212b] to-[#0a141b] border border-amber-500/40 shadow-xl relative overflow-hidden">
+      <div className="rounded-3xl p-4 sm:p-6 bg-gradient-to-br from-amber-950/60 via-[#15313A] to-[#0D2025] border border-amber-500/40 shadow-xl relative overflow-hidden">
         <div className="relative z-10">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
             <div className="flex items-center gap-2.5">
@@ -157,7 +157,7 @@ export function Okeye4Feed({ me }: { me?: AuthUser | null }) {
       {/* İlan Akışı */}
       <div className="space-y-4">
         {filtered.length === 0 ? (
-          <div className="p-12 text-center bg-[#0a141b] rounded-3xl border border-slate-800 text-slate-400 text-xs">
+          <div className="p-12 text-center bg-[#0D2025] rounded-3xl border border-slate-800 text-slate-400 text-xs">
             Bu kategoride şu an açık masa bulunmuyor.
             <div className="mt-3">
               <button

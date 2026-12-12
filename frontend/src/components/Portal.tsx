@@ -18,6 +18,7 @@ import { AdminPanelModal } from "./admin/AdminPanelModal";
 import { Okeye4Feed } from "./okeye4/Okeye4Feed";
 import { ConfessionFeed } from "./confession/ConfessionFeed";
 import { VenueFeed } from "./venue/VenueFeed";
+import { TonightHero } from "./venue/TonightHero";
 import { MarketplaceFeed } from "./marketplace/MarketplaceFeed";
 import { CampusNotesFeed } from "./campus/CampusNotesFeed";
 import { DolmusFeed } from "./dolmus/DolmusFeed";
@@ -151,13 +152,13 @@ export function Portal({ data }: { data: PortalData | null }) {
 
   // Giriş yoksa içerik hiç gösterilmez; oturum henüz bilinmiyorsa boş zemin (içerik sızmasın).
   if (me === null) return <LoginWall />;
-  if (me === undefined) return <div className="min-h-screen bg-[#0a141b]" aria-busy="true" />;
+  if (me === undefined) return <div className="min-h-screen bg-[#0D2025]" aria-busy="true" />;
 
   const isAdmin = hasAdminRole(me ?? null);
 
   return (
     <>
-      <div className="max-w-[1920px] mx-auto flex min-h-screen w-full lg:px-[5%] overflow-x-clip bg-[#0a141b]">
+      <div className="max-w-[1920px] mx-auto flex min-h-screen w-full lg:px-[5%] overflow-x-clip bg-[#0D2025]">
         <Dock
           filter={filter}
           onFilter={handleFilter}
@@ -182,11 +183,14 @@ export function Portal({ data }: { data: PortalData | null }) {
           {/* Giriş yapmamış misafirler için şık vitrin bannerı */}
 
           {activeTab === "mekan" || !isOn(features, TAB_FEATURE[activeTab]) ? (
+            <>
+            <TonightHero events={events} weather={weather} />
             <VenueFeed
               items={items}
               me={me}
               query={query}
             />
+            </>
           ) : activeTab === "sosyal" ? (
             <ConfessionFeed me={me} />
           ) : activeTab === "oyunlar" ? (

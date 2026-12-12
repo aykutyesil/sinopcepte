@@ -26,7 +26,7 @@ import { AdminFeaturesTab } from "./AdminFeaturesTab";
 // Legacy "YÖNETİM PANELİ MODALI" (index.html:336-391) + saveAdminItem/deleteLiveEvent/deleteAdminItem.
 // localStorage yerine /api/admin/*; her değişiklikten sonra sunucu verisi yenilenir.
 
-const INPUT = "w-full bg-[#0a141b] border border-slate-800 rounded-xl p-2.5 text-white";
+const INPUT = "w-full bg-[#0D2025] border border-slate-800 rounded-xl p-2.5 text-white";
 
 function formatTurkishEventDateTime(isoStr: string): string {
   if (!isoStr) return "";
@@ -261,7 +261,7 @@ export function AdminPanelModal({
       role="dialog"
       aria-modal="true"
     >
-      <div className="bg-[#12212b] border border-slate-800 rounded-3xl max-w-2xl w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div className="bg-[#15313A] border border-slate-800 rounded-3xl max-w-2xl w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-center pb-3 border-b border-slate-800">
           <div>
             <h3 className="font-bold text-lg text-white">SinopCepte Yönetim Paneli</h3>
@@ -415,7 +415,7 @@ export function AdminPanelModal({
                       }
                       e.target.value = "";
                     }}
-                    className={`${INPUT} mb-1.5 border-cyan-500/50 bg-[#0e1b24] text-cyan-200 focus:border-cyan-400 cursor-pointer`}
+                    className={`${INPUT} mb-1.5 border-cyan-500/50 bg-[#102730] text-cyan-200 focus:border-cyan-400 cursor-pointer`}
                   >
                     <option value="">👇 Kayıtlı bir mekan seçin (Otomatik Doldurur)...</option>
                     {registeredVenues.length > 0 && (
@@ -559,7 +559,7 @@ export function AdminPanelModal({
                           </button>
                         </div>
                       </div>
-                      <p className="text-[11px] text-slate-300 italic bg-[#0e1b24] p-2 rounded-xl">
+                      <p className="text-[11px] text-slate-300 italic bg-[#102730] p-2 rounded-xl">
                         &ldquo;{claim.note}&rdquo;
                       </p>
                     </div>
@@ -569,7 +569,7 @@ export function AdminPanelModal({
             </div>
 
             {/* Doğrudan Patron Ata */}
-            <div className="p-4 rounded-2xl bg-[#0a141b] border border-slate-800 space-y-3">
+            <div className="p-4 rounded-2xl bg-[#0D2025] border border-slate-800 space-y-3">
               <h4 className="font-bold text-white text-[11px] uppercase tracking-wider font-mono">
                 👑 Doğrudan Mekan Patronu Ata / Yetkilendir
               </h4>
@@ -596,7 +596,7 @@ export function AdminPanelModal({
                       value={assignHandle}
                       onChange={(e) => setAssignHandle(e.target.value)}
                       placeholder="Örn: burkay"
-                      className="flex-1 bg-[#0e1b24] border border-slate-800 rounded-xl px-2.5 py-2 text-white text-xs font-mono"
+                      className="flex-1 bg-[#102730] border border-slate-800 rounded-xl px-2.5 py-2 text-white text-xs font-mono"
                     />
                     <button
                       type="button"
@@ -728,7 +728,7 @@ export function AdminPanelModal({
                       </div>
                     </div>
 
-                    <p className="text-xs text-slate-200 bg-[#0a141b] p-2.5 rounded-xl border border-slate-900 whitespace-pre-wrap">
+                    <p className="text-xs text-slate-200 bg-[#0D2025] p-2.5 rounded-xl border border-slate-900 whitespace-pre-wrap">
                       {c.body}
                     </p>
 

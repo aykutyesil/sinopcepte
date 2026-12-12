@@ -135,7 +135,7 @@ function OwnedVenuesSection({ handle }: { handle: string }) {
         {venues.map((v) => (
           <div
             key={v.itemId}
-            className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-[#0a141b] border border-amber-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md"
+            className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-[#0D2025] border border-amber-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md"
           >
             <div className="min-w-0">
               <div className="flex items-center gap-2">
@@ -179,7 +179,7 @@ function ProfileHeader({ profile, admin }: { profile: OwnProfile; admin: boolean
     <section className={CARD}>
       <div className="flex items-start gap-4">
         <div className="story-ring shrink-0">
-          <div className="w-16 h-16 rounded-full bg-[#12212b] flex items-center justify-center text-3xl" aria-hidden="true">
+          <div className="w-16 h-16 rounded-full bg-[#15313A] flex items-center justify-center text-3xl" aria-hidden="true">
             {avatarEmoji(profile.avatar)}
           </div>
         </div>
@@ -314,7 +314,7 @@ function ProfileForm({
 
         <div>
           <Label htmlFor="instagram">Instagram kullanıcı adı</Label>
-          <div className={`flex items-center bg-[#0a141b] border rounded-xl focus-within:border-rose-500 ${errors.instagram ? INPUT_ERROR : "border-slate-800"}`}>
+          <div className={`flex items-center bg-[#0D2025] border rounded-xl focus-within:border-rose-500 ${errors.instagram ? INPUT_ERROR : "border-slate-800"}`}>
             <span className="pl-4 pr-1 text-sm text-slate-500 select-none" aria-hidden="true">
               @
             </span>
@@ -350,7 +350,7 @@ function ProfileForm({
               <label
                 key={o.v}
                 className={`block rounded-2xl border p-3 cursor-pointer transition ${
-                  visibility === o.v ? "border-rose-500 bg-rose-600/10" : "border-slate-800 bg-[#0a141b] hover:border-slate-600"
+                  visibility === o.v ? "border-rose-500 bg-rose-600/10" : "border-slate-800 bg-[#0D2025] hover:border-slate-600"
                 }`}
               >
                 <input
@@ -583,7 +583,7 @@ function DeleteSection({
   };
 
   return (
-    <section className="bg-[#12212b] border border-rose-900/60 rounded-3xl p-5 sm:p-6">
+    <section className="bg-[#15313A] border border-rose-900/60 rounded-3xl p-5 sm:p-6">
       <h2 className="text-base font-black text-rose-400 mb-2">Hesabı Sil</h2>
       {admin ? (
         <p className="text-xs text-slate-400">Yönetici hesabı silinemez.</p>

@@ -7,7 +7,7 @@ function PointCard({ point, nowMin }: { point: DolmusPoint; nowMin: number }) {
   const day = daysLabel(point.days);
   const [showAll, setShowAll] = useState(false);
   return (
-    <div className="rounded-xl p-4 bg-[#12212b] border border-slate-800/80">
+    <div className="rounded-xl p-4 bg-[#15313A] border border-slate-800/80">
       <div className="flex items-center justify-between gap-2">
         <p className="text-[10px] font-mono font-bold text-rose-400 uppercase tracking-wider">
           📍 {point.from} kalkış
@@ -102,7 +102,7 @@ function StopView({ data }: { data: DolmusData }) {
             className={`px-3 py-1.5 rounded-full text-xs font-bold border transition ${
               g.stop === group.stop
                 ? "bg-rose-600 border-rose-500 text-white"
-                : "bg-[#12212b] border-slate-800 text-slate-300 hover:border-slate-700"
+                : "bg-[#15313A] border-slate-800 text-slate-300 hover:border-slate-700"
             }`}
           >
             {g.stop}
@@ -110,7 +110,7 @@ function StopView({ data }: { data: DolmusData }) {
         ))}
       </div>
 
-      <div className="rounded-xl bg-[#12212b] border border-slate-800/80 overflow-hidden">
+      <div className="rounded-xl bg-[#15313A] border border-slate-800/80 overflow-hidden">
         <p className="px-4 pt-3 pb-2 text-[10px] font-mono font-bold text-rose-400 uppercase tracking-wider">
           📍 {group.stop} — yaklaşan kalkışlar
         </p>
@@ -197,7 +197,7 @@ export function DolmusFeed() {
         </span>
       </div>
 
-      <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#12212b] border border-slate-800/80" role="tablist" aria-label="Görünüm">
+      <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#15313A] border border-slate-800/80" role="tablist" aria-label="Görünüm">
         {([["stop", "📍 Duraktan bak"], ["line", "🚐 Hat seç"]] as const).map(([key, label]) => (
           <button
             key={key}
@@ -225,7 +225,7 @@ export function DolmusFeed() {
             className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition ${
               l.id === line?.id
                 ? "bg-rose-600 border-rose-500 text-white"
-                : "bg-[#12212b] border-slate-800 text-slate-300 hover:border-slate-700"
+                : "bg-[#15313A] border-slate-800 text-slate-300 hover:border-slate-700"
             }`}
           >
             {l.name}
@@ -239,7 +239,7 @@ export function DolmusFeed() {
           {line.points.length > 0 ? (
             line.points.map((p) => <PointCard key={`${p.from}-${p.days}`} point={p} nowMin={nowMinutes(data.now)} />)
           ) : (
-            <p className="text-xs text-slate-300 rounded-xl p-4 bg-[#12212b] border border-slate-800/80">
+            <p className="text-xs text-slate-300 rounded-xl p-4 bg-[#15313A] border border-slate-800/80">
               Bu hat bugün (hafta sonu/içi tarifesine göre) sefer yapmıyor.
             </p>
           )}

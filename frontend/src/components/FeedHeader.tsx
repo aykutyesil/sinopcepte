@@ -52,7 +52,7 @@ export function FeedHeader({
   const { unreadCount } = useNotifications();
 
   return (
-    <div className="sticky top-0 z-20 backdrop-blur-xl bg-[#0a141b]/90 pb-2 mb-3 border-b border-slate-800/80">
+    <div className="sticky top-0 z-20 backdrop-blur-xl bg-[#0D2025]/90 pb-2 mb-3 border-b border-slate-800/80">
       <div className="flex items-center justify-between gap-2 mb-2.5">
         {/* Sol: Başlık (açık sekmenin adı) */}
         <div className="min-w-0 flex items-center gap-2">
@@ -65,7 +65,7 @@ export function FeedHeader({
         <div className="flex items-center gap-2 shrink-0">
           {/* Hava Durumu Sade Text Rozet */}
           <div
-            className="lg:hidden inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-slate-800 bg-[#12212b] text-slate-300 font-mono text-[11px]"
+            className="lg:hidden inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-slate-800 bg-[#15313A] text-slate-300 font-mono text-[11px]"
             title={weather ? `${weather.condition} • Rüzgar: ${weather.windSpeed} km/s • Nem: %${weather.humidity}` : "Sinop Hava Durumu"}
           >
             <span>{weatherTemp(weather)}</span>
@@ -76,7 +76,7 @@ export function FeedHeader({
           <button
             type="button"
             onClick={onOpenNotifications}
-            className="relative p-1.5 rounded-lg border border-slate-800 bg-[#12212b] text-slate-400 hover:text-white hover:border-slate-700 transition"
+            className="relative p-1.5 rounded-lg border border-slate-800 bg-[#15313A] text-slate-400 hover:text-white hover:border-slate-700 transition"
             title="Bildirimler"
             aria-label="Bildirimler"
           >

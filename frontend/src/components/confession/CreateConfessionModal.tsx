@@ -85,7 +85,7 @@ export function CreateConfessionModal({
       role="dialog"
       aria-modal="true"
     >
-      <div className="bg-[#0e1b24] border border-indigo-500/30 rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl relative max-h-[95vh] overflow-y-auto">
+      <div className="bg-[#102730] border border-indigo-500/30 rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl relative max-h-[95vh] overflow-y-auto">
         {/* Başlık ve Kapat */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-800">
           <div className="flex items-center gap-2.5">
@@ -130,7 +130,7 @@ export function CreateConfessionModal({
               value={body}
               onChange={(e) => setBody(e.target.value)}
               placeholder="Sinop gecesinde ne oldu? Kimseye söyleyemediğin bir anın, bir mekanda gördüğün olay, kampüs dedikodusu veya platonik aşkın..."
-              className="w-full bg-[#0a141b] border border-slate-800 focus:border-indigo-500 rounded-2xl p-3 text-white text-xs sm:text-sm placeholder-slate-600 focus:outline-hidden transition resize-none"
+              className="w-full bg-[#0D2025] border border-slate-800 focus:border-indigo-500 rounded-2xl p-3 text-white text-xs sm:text-sm placeholder-slate-600 focus:outline-hidden transition resize-none"
             />
           </div>
 
@@ -149,7 +149,7 @@ export function CreateConfessionModal({
                     className={`py-2 px-2.5 rounded-xl border text-center transition flex flex-col items-center justify-center gap-1 ${
                       selected
                         ? `${info.badgeClass} ring-1 ring-white/30 font-bold shadow-xs`
-                        : "bg-[#0a141b] border-slate-800 text-slate-400 hover:text-white"
+                        : "bg-[#0D2025] border-slate-800 text-slate-400 hover:text-white"
                     }`}
                   >
                     <span className="text-base">{info.icon}</span>
@@ -170,7 +170,7 @@ export function CreateConfessionModal({
               value={venueTitle}
               onChange={(e) => setVenueTitle(e.target.value)}
               placeholder="Örn: Mathiday's, Nihavent Pub, Kordon Boyu, SNÜ Kampüs..."
-              className="w-full bg-[#0a141b] border border-slate-800 focus:border-indigo-500 rounded-xl px-3 py-2 text-white text-xs placeholder-slate-600 focus:outline-hidden"
+              className="w-full bg-[#0D2025] border border-slate-800 focus:border-indigo-500 rounded-xl px-3 py-2 text-white text-xs placeholder-slate-600 focus:outline-hidden"
             />
           </div>
 
@@ -190,7 +190,7 @@ export function CreateConfessionModal({
                     className={`py-1.5 px-2 rounded-xl border text-[11px] font-bold transition text-left truncate ${
                       isSel
                         ? "bg-indigo-600/30 text-indigo-300 border-indigo-500/60 shadow-xs"
-                        : "bg-[#0a141b] border-slate-800 text-slate-400 hover:text-white"
+                        : "bg-[#0D2025] border-slate-800 text-slate-400 hover:text-white"
                     }`}
                   >
                     {th.label}

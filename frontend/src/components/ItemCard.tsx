@@ -52,7 +52,7 @@ export function ItemCard({
   return (
     <>
       <article
-        className="rounded-xl p-4 sm:p-5 bg-[#12212b] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between group min-w-0"
+        className="rounded-xl p-4 sm:p-5 bg-[#15313A] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between group min-w-0"
       >
         <div className="min-w-0">
           <div className="flex items-center justify-between gap-1.5 mb-2">
@@ -88,7 +88,7 @@ export function ItemCard({
           {isMekan && checkinOn && (
             <div
               onClick={() => setModalOpen(true)}
-              className="mt-3 p-2.5 rounded-lg bg-[#0e1b24] hover:bg-slate-900/60 border border-slate-800/80 hover:border-slate-700 cursor-pointer transition flex items-center justify-between gap-2 group/swarm"
+              className="mt-3 p-2.5 rounded-lg bg-[#102730] hover:bg-slate-900/60 border border-slate-800/80 hover:border-slate-700 cursor-pointer transition flex items-center justify-between gap-2 group/swarm"
               title="Şu an kimler burada gör ve check-in yap"
             >
               <div className="flex items-center gap-2 min-w-0">

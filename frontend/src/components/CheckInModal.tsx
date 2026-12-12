@@ -234,7 +234,7 @@ export function CheckInModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-white dark:bg-[#0e1b24] border border-slate-200 dark:border-cyan-500/30 text-slate-900 dark:text-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <div className="bg-white dark:bg-[#102730] border border-slate-200 dark:border-cyan-500/30 text-slate-900 dark:text-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
         {/* Kapat butonu */}
         <button
           onClick={onClose}
@@ -405,7 +405,7 @@ export function CheckInModal({
               </button>
             </div>
           ) : !loggedInUser ? (
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#0a141b] border border-slate-200 dark:border-cyan-500/30 text-center space-y-2.5">
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#0D2025] border border-slate-200 dark:border-cyan-500/30 text-center space-y-2.5">
               <div className="text-2xl">📍</div>
               <div>
                 <p className="text-xs font-bold text-slate-900 dark:text-white">

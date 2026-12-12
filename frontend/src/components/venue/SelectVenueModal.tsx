@@ -45,7 +45,7 @@ export function SelectVenueModal({
       onClick={onClose}
     >
       <div
-        className="bg-white dark:bg-[#0e1b24] border border-slate-200 dark:border-cyan-500/30 text-slate-900 dark:text-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl relative max-h-[88vh] flex flex-col"
+        className="bg-white dark:bg-[#102730] border border-slate-200 dark:border-cyan-500/30 text-slate-900 dark:text-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl relative max-h-[88vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Kapat butonu */}
@@ -122,7 +122,7 @@ export function SelectVenueModal({
                   className={`p-3 rounded-2xl border transition cursor-pointer flex items-center justify-between gap-3 group ${
                     isHere
                       ? "bg-cyan-50/80 border-cyan-300 dark:bg-cyan-950/30 dark:border-cyan-500/60 hover:bg-cyan-100/80 dark:hover:bg-cyan-950/50"
-                      : "bg-slate-50 border-slate-200/90 hover:border-slate-300 hover:bg-slate-100/80 dark:bg-[#12212b] dark:border-slate-800/80 dark:hover:border-cyan-500/40 dark:hover:bg-slate-800/60"
+                      : "bg-slate-50 border-slate-200/90 hover:border-slate-300 hover:bg-slate-100/80 dark:bg-[#15313A] dark:border-slate-800/80 dark:hover:border-cyan-500/40 dark:hover:bg-slate-800/60"
                   }`}
                 >
                   <div className="min-w-0 flex-1">

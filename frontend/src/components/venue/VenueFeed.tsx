@@ -79,14 +79,14 @@ export function VenueFeed({
     <div className="space-y-4">
       {/* Twitter (X) Tarzı Sade Check-In Kutusu */}
       {checkinOn && (
-      <section className="p-3 sm:p-4 rounded-xl bg-[#12212b] border border-slate-800/80 flex items-center gap-3">
+      <section className="p-3 sm:p-4 rounded-xl bg-[#15313A] border border-slate-800/80 flex items-center gap-3">
         <div className="w-9 h-9 rounded-full bg-slate-800 text-slate-300 border border-slate-700 flex items-center justify-center text-base shrink-0 select-none">
           {me ? avatarEmoji(me.avatar) : "👤"}
         </div>
         <button
           type="button"
           onClick={handleQuickCheckinClick}
-          className="flex-1 text-left px-3.5 py-2 rounded-lg bg-[#0e1b24] hover:bg-slate-900 border border-slate-800/80 text-xs sm:text-sm text-slate-400 hover:text-slate-300 transition flex items-center justify-between"
+          className="flex-1 text-left px-3.5 py-2 rounded-lg bg-[#102730] hover:bg-slate-900 border border-slate-800/80 text-xs sm:text-sm text-slate-400 hover:text-slate-300 transition flex items-center justify-between"
         >
           <span className="truncate">📍 Şu an hangi mekandasın? Bir check-in bırak...</span>
           <span className="hidden xs:inline-block px-2.5 py-1 rounded-md bg-white text-slate-950 font-bold text-xs shrink-0 ml-2">
@@ -107,8 +107,8 @@ export function VenueFeed({
               onClick={() => setSubFilter(f.key)}
               className={`transition shrink-0 ${
                 isSelected
-                  ? "bg-white text-slate-950 font-semibold text-xs px-3 py-1.5 rounded-lg"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-900 text-xs px-3 py-1.5 rounded-lg border border-transparent"
+                  ? "bg-[#EEF3F1] text-[#0D2025] font-semibold text-sm px-3.5 py-1.5 rounded-full"
+                  : "text-[#C9BFAE] hover:text-[#EEF3F1] hover:bg-slate-900 text-sm px-3.5 py-1.5 rounded-full border border-slate-800"
               }`}
             >
               {f.label}
@@ -119,12 +119,12 @@ export function VenueFeed({
 
       {/* Mekan isimleri: sade grid, tıklayınca mekan profili */}
       {filteredItems.length > 0 ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-2 sm:gap-3" data-testid="venue-grid">
+        <div className="grid grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-2 sm:gap-3" data-testid="venue-grid">
           {filteredItems.map((item) => (
             <Link
               key={item.id}
               href={venueHref(item.id, items)}
-              className="group relative h-28 sm:h-32 rounded-xl overflow-hidden border border-slate-800/80 hover:border-rose-500/60 transition min-w-0 flex items-end"
+              className="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-slate-800 hover:border-amber-400/70 transition min-w-0 flex items-end"
               title={`${item.title} profili`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -134,16 +134,16 @@ export function VenueFeed({
                 loading="lazy"
                 className="absolute inset-0 w-full h-full object-cover transition duration-300 group-hover:scale-105"
               />
-              <span className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-black/10" />
-              <span className="relative p-2.5 min-w-0 w-full">
-                <span className="block text-sm font-bold text-white truncate drop-shadow">{item.title}</span>
-                <span className="block text-[11px] text-slate-300 truncate mt-0.5">{item.location}</span>
+              <span className="absolute inset-0 bg-linear-to-t from-[#0D2025]/95 via-[#0D2025]/20 via-45% to-transparent" />
+              <span className="relative p-3 sm:p-3.5 min-w-0 w-full">
+                <span className="block font-display text-base sm:text-lg font-bold text-[#EEF3F1] leading-tight line-clamp-2">{item.title}</span>
+                <span className="block text-xs text-[#C9BFAE] truncate mt-1">{item.location}</span>
               </span>
             </Link>
           ))}
         </div>
       ) : (
-        <div className="p-8 rounded-2xl bg-[#12212b] border border-slate-800/80 text-center space-y-2">
+        <div className="p-8 rounded-2xl bg-[#15313A] border border-slate-800/80 text-center space-y-2">
           <p className="text-sm font-semibold text-white">Aradığınız kriterde mekan bulunamadı</p>
           <p className="text-xs text-slate-400">Filtreleri değiştirmeyi veya aramayı temizlemeyi deneyin.</p>
         </div>

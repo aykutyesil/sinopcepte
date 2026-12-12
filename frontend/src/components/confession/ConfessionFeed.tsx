@@ -100,7 +100,7 @@ function ConfessionsList({ me }: { me?: AuthUser | null }) {
   return (
     <div className="space-y-4">
       {/* Üst Banner & CTA */}
-      <div className="rounded-3xl p-4 sm:p-6 bg-gradient-to-br from-indigo-950/70 via-[#12212b] to-[#0a141b] border border-indigo-500/40 shadow-xl relative overflow-hidden">
+      <div className="rounded-3xl p-4 sm:p-6 bg-gradient-to-br from-indigo-950/70 via-[#15313A] to-[#0D2025] border border-indigo-500/40 shadow-xl relative overflow-hidden">
         <div className="relative z-10">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
             <div className="flex items-center gap-2.5">
@@ -136,7 +136,7 @@ function ConfessionsList({ me }: { me?: AuthUser | null }) {
           {isLoggedIn && (
             <form
               onSubmit={handleQuickSubmit}
-              className="mb-3 rounded-2xl bg-[#0a141b]/80 border border-indigo-500/30 focus-within:border-indigo-400 p-2.5 transition"
+              className="mb-3 rounded-2xl bg-[#0D2025]/80 border border-indigo-500/30 focus-within:border-indigo-400 p-2.5 transition"
             >
               <textarea
                 rows={2}
@@ -235,7 +235,7 @@ function ConfessionsList({ me }: { me?: AuthUser | null }) {
           İtiraflar yükleniyor...
         </div>
       ) : confessions.length === 0 ? (
-        <div className="p-10 rounded-3xl bg-[#0a141b] border border-slate-800 text-center space-y-3">
+        <div className="p-10 rounded-3xl bg-[#0D2025] border border-slate-800 text-center space-y-3">
           <div className="text-4xl">🤫</div>
           <h3 className="text-white font-bold text-base">Bu kategoride henüz itiraf yok</h3>
           <p className="text-xs text-slate-400 max-w-sm mx-auto">

@@ -18,7 +18,7 @@ export default function VenuePage({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#0a141b] flex items-center justify-center text-slate-400 text-xs font-mono">
+        <div className="min-h-screen bg-[#0D2025] flex items-center justify-center text-slate-400 text-xs font-mono">
           Mekan profili yükleniyor...
         </div>
       }

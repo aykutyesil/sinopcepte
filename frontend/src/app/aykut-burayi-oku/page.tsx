@@ -4,9 +4,9 @@ import Link from "next/link";
 
 export default function AykutBurayiOkuPage() {
   return (
-    <div className="min-h-screen bg-[#0a141b] text-slate-100 selection:bg-rose-500 selection:text-white pb-24">
+    <div className="min-h-screen bg-[#0D2025] text-slate-100 selection:bg-rose-500 selection:text-white pb-24">
       {/* Üst Karşılama Barı */}
-      <header className="sticky top-0 z-40 backdrop-blur-md bg-[#0a141b]/90 border-b border-slate-800/80 px-4 py-3.5">
+      <header className="sticky top-0 z-40 backdrop-blur-md bg-[#0D2025]/90 border-b border-slate-800/80 px-4 py-3.5">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <Link
             href="/"
@@ -279,7 +279,7 @@ export default function AykutBurayiOkuPage() {
                 link: "/kvkk",
               },
             ].map((item, idx) => (
-              <div key={idx} className="p-3.5 rounded-xl bg-[#0e1b24] border border-slate-800/80 flex items-start gap-3">
+              <div key={idx} className="p-3.5 rounded-xl bg-[#102730] border border-slate-800/80 flex items-start gap-3">
                 <span className="text-xl shrink-0 mt-0.5">{item.icon}</span>
                 <div className="space-y-1 w-full">
                   <div className="flex flex-wrap items-center justify-between gap-2">

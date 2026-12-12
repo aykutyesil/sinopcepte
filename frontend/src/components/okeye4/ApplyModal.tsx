@@ -131,7 +131,7 @@ export function ApplyModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-fade-in">
-      <div className="relative w-full max-w-md bg-[#0e1b24] border border-slate-700 rounded-3xl p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-md bg-[#102730] border border-slate-700 rounded-3xl p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2">
             <span className="text-xl">🙋‍♂️</span>
@@ -165,7 +165,7 @@ export function ApplyModal({
                 Masa sahibi (<span className="text-rose-400 font-bold">@{lobby.host.handle}</span>) isteğini inceleyecek. Kabul edildiğinde bildirim ve iletişim linki açılacak.
               </p>
             </div>
-            <div className="p-3 rounded-2xl bg-[#0a141b] border border-slate-800 text-[11px] text-slate-400">
+            <div className="p-3 rounded-2xl bg-[#0D2025] border border-slate-800 text-[11px] text-slate-400">
               📍 <span className="text-white font-medium">{lobby.venue}</span>
               {lobby.locationDetails && ` (${lobby.locationDetails})`}
             </div>
@@ -210,7 +210,7 @@ export function ApplyModal({
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4 text-xs">
             {/* İlan Özeti */}
-            <div className="p-3 rounded-2xl bg-[#0a141b] border border-slate-800 space-y-1.5">
+            <div className="p-3 rounded-2xl bg-[#0D2025] border border-slate-800 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${cat.badgeClass}`}>
                   {cat.icon} {cat.label}
@@ -277,7 +277,7 @@ export function ApplyModal({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="İsmin"
-                  className="w-full p-2.5 rounded-xl bg-[#0a141b] border border-slate-800 focus:border-rose-500 focus:outline-hidden text-white"
+                  className="w-full p-2.5 rounded-xl bg-[#0D2025] border border-slate-800 focus:border-rose-500 focus:outline-hidden text-white"
                   required
                 />
               </div>
@@ -290,7 +290,7 @@ export function ApplyModal({
                   value={handle}
                   onChange={(e) => setHandle(e.target.value)}
                   placeholder="Rumuz (@handle)"
-                  className="w-full p-2.5 rounded-xl bg-[#0a141b] border border-slate-800 focus:border-rose-500 focus:outline-hidden text-white"
+                  className="w-full p-2.5 rounded-xl bg-[#0D2025] border border-slate-800 focus:border-rose-500 focus:outline-hidden text-white"
                   required
                 />
               </div>
@@ -305,7 +305,7 @@ export function ApplyModal({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="05xx xxx xx xx"
-                className="w-full p-2.5 rounded-xl bg-[#0a141b] border border-slate-800 focus:border-rose-500 focus:outline-hidden text-white"
+                className="w-full p-2.5 rounded-xl bg-[#0D2025] border border-slate-800 focus:border-rose-500 focus:outline-hidden text-white"
               />
               <span className="block text-[10px] text-slate-500 mt-0.5">
                 Masa sahibi kabul edene kadar kimseyle paylaşılmaz.
@@ -321,7 +321,7 @@ export function ApplyModal({
                 onChange={(e) => setNote(e.target.value)}
                 rows={2}
                 placeholder="Örn: 5 dakikaya gelirim, 101'de iddialıyım!"
-                className="w-full p-2.5 rounded-xl bg-[#0a141b] border border-slate-800 focus:border-rose-500 focus:outline-hidden text-white"
+                className="w-full p-2.5 rounded-xl bg-[#0D2025] border border-slate-800 focus:border-rose-500 focus:outline-hidden text-white"
               />
             </div>
 

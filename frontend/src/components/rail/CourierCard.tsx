@@ -5,7 +5,7 @@ import { railListPlaceholder } from "./placeholder";
 
 export function CourierCard({ couriers, state }: { couriers: readonly Item[]; state: LoadState }) {
   return (
-    <div className="rounded-xl p-4 bg-[#12212b] border border-slate-800/80 hover:border-slate-700 transition">
+    <div className="rounded-xl p-4 bg-[#15313A] border border-slate-800/80 hover:border-slate-700 transition">
       <div className="flex items-center justify-between mb-3">
         <h4 className="font-bold text-xs text-white">🏪 Gece Açık Tekeller</h4>
         <span className="text-[10px] font-mono text-emerald-400 font-bold">SERVİS</span>
@@ -17,7 +17,7 @@ export function CourierCard({ couriers, state }: { couriers: readonly Item[]; st
           couriers.map((c) => (
             <div
               key={c.id}
-              className="p-2 rounded-lg bg-[#0e1b24] hover:bg-slate-900 text-slate-300 border border-slate-800/60 transition flex justify-between items-center gap-2 group"
+              className="p-2 rounded-lg bg-[#102730] hover:bg-slate-900 text-slate-300 border border-slate-800/60 transition flex justify-between items-center gap-2 group"
             >
               <Link
                 href={`/mekan/${c.id}`}

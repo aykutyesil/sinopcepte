@@ -65,7 +65,7 @@ export function PostsFeed({ me }: { me?: AuthUser | null }) {
   };
 
   return (
-    <div className="border border-slate-800/80 rounded-xl overflow-hidden bg-[#12212b]">
+    <div className="border border-slate-800/80 rounded-xl overflow-hidden bg-[#15313A]">
       {me ? (
         <form onSubmit={submit} className="flex gap-3 p-3 sm:p-4 border-b border-slate-800/80">
           <div className="w-10 h-10 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-lg shrink-0">
@@ -253,7 +253,7 @@ function PostRow({
       </div>
 
       {open && !reply && (
-        <div className="pl-6 sm:pl-14 pr-3 pb-3 bg-[#0e1b24]/60 border-t border-slate-800/60">
+        <div className="pl-6 sm:pl-14 pr-3 pb-3 bg-[#102730]/60 border-t border-slate-800/60">
           {replies === null ? (
             <p className="py-3 text-xs text-slate-500">Yanıtlar yükleniyor...</p>
           ) : (
@@ -284,7 +284,7 @@ function PostRow({
               maxLength={POST_MAX}
               onChange={(e) => setText(e.target.value)}
               placeholder={`@${post.authorHandle} kişisine yanıt ver`}
-              className="flex-1 min-w-0 bg-[#12212b] border border-slate-800 focus:border-rose-500 rounded-full px-4 py-2 text-sm text-white placeholder-slate-500 focus:outline-hidden"
+              className="flex-1 min-w-0 bg-[#15313A] border border-slate-800 focus:border-rose-500 rounded-full px-4 py-2 text-sm text-white placeholder-slate-500 focus:outline-hidden"
             />
             <button
               type="submit"
