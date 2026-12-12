@@ -157,7 +157,7 @@ export function Portal({ data }: { data: PortalData | null }) {
 
   return (
     <>
-      <div className="max-w-[1920px] mx-auto flex min-h-screen w-full overflow-x-clip bg-[#0a141b]">
+      <div className="max-w-[1920px] mx-auto flex min-h-screen w-full lg:px-[5%] overflow-x-clip bg-[#0a141b]">
         <Dock
           filter={filter}
           onFilter={handleFilter}
