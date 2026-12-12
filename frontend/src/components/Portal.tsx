@@ -18,7 +18,6 @@ import { AdminPanelModal } from "./admin/AdminPanelModal";
 import { Okeye4Feed } from "./okeye4/Okeye4Feed";
 import { ConfessionFeed } from "./confession/ConfessionFeed";
 import { VenueFeed } from "./venue/VenueFeed";
-import { TonightHero } from "./venue/TonightHero";
 import { MarketplaceFeed } from "./marketplace/MarketplaceFeed";
 import { CampusNotesFeed } from "./campus/CampusNotesFeed";
 import { DolmusFeed } from "./dolmus/DolmusFeed";
@@ -183,14 +182,11 @@ export function Portal({ data }: { data: PortalData | null }) {
           {/* Giriş yapmamış misafirler için şık vitrin bannerı */}
 
           {activeTab === "mekan" || !isOn(features, TAB_FEATURE[activeTab]) ? (
-            <>
-            <TonightHero events={events} weather={weather} pharmacy={data?.pharmacy ?? null} />
             <VenueFeed
               items={items}
               me={me}
               query={query}
             />
-            </>
           ) : activeTab === "sosyal" ? (
             <ConfessionFeed me={me} />
           ) : activeTab === "oyunlar" ? (
