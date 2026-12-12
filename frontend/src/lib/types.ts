@@ -2,8 +2,8 @@
 
 export type ItemCategory = "mekan" | "tekel" | "taksi" | "eczane" | "cicek";
 
-/** Sol menüdeki filtreler: `all` + `okeye4` + `itiraf` + `etkinlik` + `ilan` + `kampus` + `kesfet` + item kategorileri. */
-export type FeedFilter = "all" | "okeye4" | "itiraf" | "etkinlik" | "ilan" | "kampus" | "kesfet" | "dolmus" | "isler" | ItemCategory;
+/** Sol menüdeki filtreler: `all` + `okeye4` + `itiraf` + `etkinlik` + `ilan` + `kampus` + item kategorileri. */
+export type FeedFilter = "all" | "okeye4" | "itiraf" | "etkinlik" | "ilan" | "kampus" | "dolmus" | "isler" | ItemCategory;
 
 export const FEED_FILTERS: readonly FeedFilter[] = [
   "all",
@@ -12,7 +12,6 @@ export const FEED_FILTERS: readonly FeedFilter[] = [
   "etkinlik",
   "ilan",
   "kampus",
-  "kesfet",
   "dolmus",
   "isler",
   "mekan",

@@ -7,7 +7,7 @@ import { useNotifications } from "@/hooks/useNotifications";
 import { MobileRadarStrip } from "./MobileRadarStrip";
 import { SearchBox } from "./SearchBox";
 
-export type MainTab = "mekan" | "sosyal" | "oyunlar" | "ilanlar" | "kampus" | "taksi" | "dolmus" | "isler" | "kesfet";
+export type MainTab = "mekan" | "sosyal" | "oyunlar" | "ilanlar" | "kampus" | "taksi" | "dolmus" | "isler";
 
 export const MAIN_TABS: { key: MainTab; label: string }[] = [
   { key: "mekan", label: "Mekanlar" },
@@ -18,7 +18,6 @@ export const MAIN_TABS: { key: MainTab; label: string }[] = [
   { key: "taksi", label: "🚖 Ortak Taksi" },
   { key: "dolmus", label: "🚐 Dolmuş Saatleri" },
   { key: "isler", label: "💼 İş & Usta" },
-  { key: "kesfet", label: "Keşfet & Rehber" },
 ];
 
 const PAGE_TITLES: Record<MainTab, string> = {
@@ -30,7 +29,6 @@ const PAGE_TITLES: Record<MainTab, string> = {
   taksi: "Ortak Taksi",
   dolmus: "Dolmuş Saatleri",
   isler: "İş & Usta",
-  kesfet: "Keşfet",
 };
 
 export function FeedHeader({

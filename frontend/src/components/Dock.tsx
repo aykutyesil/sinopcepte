@@ -23,7 +23,6 @@ const NAV: { filter: FeedFilter; icon: string; label: string; badge?: string }[]
   { filter: "kampus", icon: "🎓", label: "SNÜ Kampüs & Notlar" },
   { filter: "dolmus", icon: "🚐", label: "Dolmuş Saatleri" },
   { filter: "isler", icon: "💼", label: "İş İlanları & Usta" },
-  { filter: "kesfet", icon: "🌟", label: "Özellikler & Rehber" },
 ];
 
 const ACTIVE =

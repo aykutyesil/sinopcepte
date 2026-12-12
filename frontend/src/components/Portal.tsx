@@ -24,7 +24,6 @@ import { DolmusFeed } from "./dolmus/DolmusFeed";
 import { JobsFeed } from "./jobs/JobsFeed";
 import { SharedTaxiFeed } from "./taxi/SharedTaxiFeed";
 import { LoginWall } from "./guest/LoginWall";
-import { FeaturesHub } from "./guest/FeaturesHub";
 import { NotificationsModal } from "./notifications/NotificationsModal";
 import { getVenueEvents, toLiveEvent, VENUE_UPDATED_EVENT } from "@/lib/venue-profile";
 
@@ -105,8 +104,6 @@ export function Portal({ data }: { data: PortalData | null }) {
       setActiveTab("isler");
     } else if (f === "dolmus") {
       setActiveTab("dolmus");
-    } else if (f === "kesfet") {
-      setActiveTab("kesfet");
     } else {
       setActiveTab("mekan");
     }
@@ -123,7 +120,6 @@ export function Portal({ data }: { data: PortalData | null }) {
     else if (tab === "taksi") setFilter("taksi");
     else if (tab === "dolmus") setFilter("dolmus");
     else if (tab === "isler") setFilter("isler");
-    else if (tab === "kesfet") setFilter("kesfet");
   };
 
   useEffect(() => {
@@ -205,8 +201,6 @@ export function Portal({ data }: { data: PortalData | null }) {
             <JobsFeed me={me} />
           ) : activeTab === "dolmus" ? (
             <DolmusFeed />
-          ) : activeTab === "kesfet" ? (
-            <FeaturesHub me={me} onSwitchTab={handleTabChange} />
           ) : (
             <FeedStream feed={feed} loading={loading} backendError={backendError} currentUser={me} />
           )}
