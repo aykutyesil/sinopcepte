@@ -61,7 +61,7 @@ export function Okeye4Feed({ me }: { me?: AuthUser | null }) {
   return (
     <div className="space-y-4">
       {/* Üst Banner & CTA */}
-      <div className="rounded-3xl p-4 sm:p-6 bg-gradient-to-br from-amber-950/60 via-[#15313A] to-[#0D2025] border border-amber-500/40 shadow-xl relative overflow-hidden">
+      <div className="rounded-3xl p-4 sm:p-6 bg-gradient-to-br from-amber-950/60 via-[#FFFFFF] to-[#F4F8FA] border border-amber-500/40 shadow-xl relative overflow-hidden">
         <div className="relative z-10">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
             <div className="flex items-center gap-2.5">
@@ -73,7 +73,7 @@ export function Okeye4Feed({ me }: { me?: AuthUser | null }) {
                   <h2 className="text-base sm:text-xl font-black text-white font-display">
                     Okeye 4. Aranıyor
                   </h2>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-rose-500 text-white">
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-rose-500 text-[#fff]">
                     EŞLEŞME AÇIK
                   </span>
                 </div>
@@ -124,7 +124,7 @@ export function Okeye4Feed({ me }: { me?: AuthUser | null }) {
           onClick={() => setActiveCategory("all")}
           className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${
             activeCategory === "all"
-              ? "bg-rose-600 text-white shadow-md"
+              ? "bg-rose-600 text-[#fff] shadow-md"
               : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
           }`}
         >
@@ -142,7 +142,7 @@ export function Okeye4Feed({ me }: { me?: AuthUser | null }) {
               onClick={() => setActiveCategory(cat)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap flex items-center gap-1.5 ${
                 isSelected
-                  ? "bg-rose-600 text-white shadow-md"
+                  ? "bg-rose-600 text-[#fff] shadow-md"
                   : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
               }`}
             >
@@ -157,13 +157,13 @@ export function Okeye4Feed({ me }: { me?: AuthUser | null }) {
       {/* İlan Akışı */}
       <div className="space-y-4">
         {filtered.length === 0 ? (
-          <div className="p-12 text-center bg-[#0D2025] rounded-3xl border border-slate-800 text-slate-400 text-xs">
+          <div className="p-12 text-center bg-[#F4F8FA] rounded-3xl border border-slate-800 text-slate-400 text-xs">
             Bu kategoride şu an açık masa bulunmuyor.
             <div className="mt-3">
               <button
                 type="button"
                 onClick={handleOpenCreate}
-                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold transition text-xs"
+                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-[#fff] font-bold transition text-xs"
               >
                 İlk İlanı Sen Aç →
               </button>

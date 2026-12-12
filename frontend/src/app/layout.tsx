@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="bg-[#0D2025] text-slate-100 font-sans antialiased selection:bg-rose-500 selection:text-slate-950 min-h-screen overflow-x-clip w-full max-w-full">
+      <body className="bg-[#F4F8FA] text-slate-100 font-sans antialiased selection:bg-rose-500 selection:text-slate-950 min-h-screen overflow-x-clip w-full max-w-full">
         {children}
       </body>
     </html>

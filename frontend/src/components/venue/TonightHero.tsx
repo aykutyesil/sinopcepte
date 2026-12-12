@@ -1,52 +1,62 @@
 "use client";
 
 import Link from "next/link";
-import type { LiveEvent } from "@/lib/types";
+import type { LiveEvent, Pharmacy } from "@/lib/types";
+import type { WeatherNow } from "@/lib/weather";
 import { sortEventsNewestFirst } from "@/lib/feed";
 import { venueHref } from "@/lib/venue-profile";
 
-function greeting(now: Date): string {
-  const h = now.getHours();
-  if (h < 6) return "Bu gece Sinop'ta";
-  if (h < 12) return "Bugün Sinop'ta";
-  if (h < 17) return "Bu öğleden sonra Sinop'ta";
-  return "Bu akşam Sinop'ta";
-}
+// Liman fotoğrafı: frontend/public/brand/sinop-hero.jpg. Dosya yoksa deniz mavisi zemin kalır.
+const HERO_PHOTO = "/brand/sinop-hero.jpg";
 
-export function TonightHero({ events }: { events: readonly LiveEvent[] }) {
+/** Açılış: liman fotoğrafı üstünde "Sinop'ta ne var?", altında bugünün etkinlikleri. */
+export function TonightHero({
+  events,
+  weather,
+  pharmacy,
+}: {
+  events: readonly LiveEvent[];
+  weather: WeatherNow | null;
+  pharmacy: Pharmacy | null;
+}) {
   const list = sortEventsNewestFirst(events).slice(0, 6);
-  const title = greeting(new Date());
+  const facts = [
+    weather ? `${Math.round(weather.temp)}° ${weather.condition.toLocaleLowerCase("tr-TR")}` : null,
+    pharmacy ? `Nöbetçi: ${pharmacy.name}` : null,
+  ].filter(Boolean);
 
   return (
-    <section className="relative overflow-hidden rounded-2xl bg-[#15313A] border border-slate-800 mb-4">
-      <div className="px-4 sm:px-6 pt-5 pb-4">
-        <div className="relative flex items-end justify-between gap-4">
-          <h2 className="font-display font-extrabold text-[#EEF3F1] text-2xl sm:text-3xl xl:text-4xl tracking-tight leading-none">
-            {title}
+    <section className="mb-5 overflow-hidden rounded-2xl border border-[#D6E4EA] bg-[#FFFFFF]">
+      <div
+        className="relative min-h-44 sm:min-h-56 bg-[#0B3A4A] bg-cover bg-center"
+        style={{ backgroundImage: `linear-gradient(90deg, rgba(11,58,74,.88) 0%, rgba(11,58,74,.35) 60%, rgba(11,58,74,.05) 100%), url(${HERO_PHOTO})` }}
+      >
+        <div className="relative px-5 sm:px-8 py-7 sm:py-10 max-w-xl">
+          <h2 className="font-display font-extrabold text-[#fff] text-3xl sm:text-5xl tracking-tight leading-[1.05]">
+            Sinop&apos;ta ne var?
           </h2>
+          {facts.length > 0 && <p className="mt-3 text-sm sm:text-base text-[#E8F0F3]">{facts.join("  ·  ")}</p>}
         </div>
-        <p className="relative mt-2 text-sm text-[#C9BFAE] max-w-prose">
-          {list.length > 0
-            ? `${list.length} etkinlik var. Nereye gideceğine buradan bak.`
-            : "Bugün için eklenmiş etkinlik yok. Mekanlara göz at."}
-        </p>
       </div>
 
       {list.length > 0 && (
-        <ul className="px-4 sm:px-6 pb-4 grid grid-flow-col auto-cols-[minmax(220px,1fr)] gap-2.5 overflow-x-auto no-scrollbar snap-x">
-          {list.map((ev) => (
-            <li key={ev.id} className="snap-start min-w-0">
-              <Link
-                href={venueHref(ev.venue)}
-                className="block h-full rounded-xl bg-[#0D2025]/90 backdrop-blur border border-slate-800 hover:border-amber-400/60 p-3 transition"
-              >
-                <span className="block text-xs font-semibold text-amber-300 truncate">{ev.date}</span>
-                <span className="mt-1 block font-display font-bold text-[#EEF3F1] leading-snug line-clamp-2">{ev.title}</span>
-                <span className="mt-1 block text-xs text-[#C9BFAE] truncate">{ev.venue}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="px-4 sm:px-6 py-4">
+          <h3 className="font-display font-bold text-[#0B3A4A] text-base mb-2.5">Bugün ve bu akşam</h3>
+          <ul className="grid grid-flow-col auto-cols-[minmax(220px,1fr)] gap-2.5 overflow-x-auto no-scrollbar snap-x">
+            {list.map((ev) => (
+              <li key={ev.id} className="snap-start min-w-0">
+                <Link
+                  href={venueHref(ev.venue)}
+                  className="block h-full rounded-xl bg-[#F4F8FA] border border-[#D6E4EA] hover:border-[#0B3A4A]/40 p-3 transition"
+                >
+                  <span className="block text-xs font-semibold text-[#2A8C6E] truncate">{ev.date}</span>
+                  <span className="mt-1 block font-display font-bold text-[#0B3A4A] leading-snug line-clamp-2">{ev.title}</span>
+                  <span className="mt-1 block text-xs text-[#45636F] truncate">{ev.venue}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </section>
   );

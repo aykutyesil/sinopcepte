@@ -26,7 +26,7 @@ import { AdminFeaturesTab } from "./AdminFeaturesTab";
 // Legacy "YÖNETİM PANELİ MODALI" (index.html:336-391) + saveAdminItem/deleteLiveEvent/deleteAdminItem.
 // localStorage yerine /api/admin/*; her değişiklikten sonra sunucu verisi yenilenir.
 
-const INPUT = "w-full bg-[#0D2025] border border-slate-800 rounded-xl p-2.5 text-white";
+const INPUT = "w-full bg-[#F4F8FA] border border-slate-800 rounded-xl p-2.5 text-white";
 
 function formatTurkishEventDateTime(isoStr: string): string {
   if (!isoStr) return "";
@@ -261,7 +261,7 @@ export function AdminPanelModal({
       role="dialog"
       aria-modal="true"
     >
-      <div className="bg-[#15313A] border border-slate-800 rounded-3xl max-w-2xl w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div className="bg-[#FFFFFF] border border-slate-800 rounded-3xl max-w-2xl w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-center pb-3 border-b border-slate-800">
           <div>
             <h3 className="font-bold text-lg text-white">SinopCepte Yönetim Paneli</h3>
@@ -278,7 +278,7 @@ export function AdminPanelModal({
             type="button"
             onClick={() => setActiveTab("catalog")}
             className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-              activeTab === "catalog" ? "bg-rose-600 text-white shadow" : "text-slate-400 hover:text-white"
+              activeTab === "catalog" ? "bg-rose-600 text-[#fff] shadow" : "text-slate-400 hover:text-white"
             }`}
           >
             <span>⚡ İçerik & Akış</span>
@@ -292,7 +292,7 @@ export function AdminPanelModal({
           >
             <span>🏪 Mekan Patronları</span>
             {pendingClaims.length > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[10px] font-mono font-bold animate-pulse">
+              <span className="px-1.5 py-0.2 rounded-full bg-rose-600 text-[#fff] text-[10px] font-mono font-bold animate-pulse">
                 {pendingClaims.length}
               </span>
             )}
@@ -304,7 +304,7 @@ export function AdminPanelModal({
               loadConfessions();
             }}
             className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-              activeTab === "confessions" ? "bg-indigo-600 text-white shadow" : "text-slate-400 hover:text-white"
+              activeTab === "confessions" ? "bg-indigo-600 text-[#fff] shadow" : "text-slate-400 hover:text-white"
             }`}
           >
             <span>🤫 İtiraflar</span>
@@ -316,7 +316,7 @@ export function AdminPanelModal({
               loadUsers();
             }}
             className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-              activeTab === "users" ? "bg-cyan-600 text-white shadow" : "text-slate-400 hover:text-white"
+              activeTab === "users" ? "bg-cyan-600 text-[#fff] shadow" : "text-slate-400 hover:text-white"
             }`}
           >
             <span>👥 Kullanıcılar ({adminUsers.length || "46+"})</span>
@@ -325,7 +325,7 @@ export function AdminPanelModal({
             type="button"
             onClick={() => setActiveTab("features")}
             className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-              activeTab === "features" ? "bg-emerald-600 text-white shadow" : "text-slate-400 hover:text-white"
+              activeTab === "features" ? "bg-emerald-600 text-[#fff] shadow" : "text-slate-400 hover:text-white"
             }`}
           >
             <span>🚦 Özellikler</span>
@@ -415,7 +415,7 @@ export function AdminPanelModal({
                       }
                       e.target.value = "";
                     }}
-                    className={`${INPUT} mb-1.5 border-cyan-500/50 bg-[#102730] text-cyan-200 focus:border-cyan-400 cursor-pointer`}
+                    className={`${INPUT} mb-1.5 border-cyan-500/50 bg-[#EAF2F5] text-cyan-200 focus:border-cyan-400 cursor-pointer`}
                   >
                     <option value="">👇 Kayıtlı bir mekan seçin (Otomatik Doldurur)...</option>
                     {registeredVenues.length > 0 && (
@@ -473,7 +473,7 @@ export function AdminPanelModal({
                 type="button"
                 onClick={save}
                 disabled={busy}
-                className="w-full py-2.5 bg-rose-600 hover:bg-rose-500 text-white rounded-xl font-bold transition disabled:opacity-60"
+                className="w-full py-2.5 bg-rose-600 hover:bg-rose-500 text-[#fff] rounded-xl font-bold transition disabled:opacity-60"
               >
                 Kaydet ve Akışta Yayınla
               </button>
@@ -546,20 +546,20 @@ export function AdminPanelModal({
                           <button
                             type="button"
                             onClick={() => handleClaimAction(claim.id, "APPROVED")}
-                            className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] transition"
+                            className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-[#fff] font-bold text-[11px] transition"
                           >
                             ✓ Onayla
                           </button>
                           <button
                             type="button"
                             onClick={() => handleClaimAction(claim.id, "REJECTED")}
-                            className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-[11px] transition"
+                            className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-[#fff] font-bold text-[11px] transition"
                           >
                             ✕ Reddet
                           </button>
                         </div>
                       </div>
-                      <p className="text-[11px] text-slate-300 italic bg-[#102730] p-2 rounded-xl">
+                      <p className="text-[11px] text-slate-300 italic bg-[#EAF2F5] p-2 rounded-xl">
                         &ldquo;{claim.note}&rdquo;
                       </p>
                     </div>
@@ -569,7 +569,7 @@ export function AdminPanelModal({
             </div>
 
             {/* Doğrudan Patron Ata */}
-            <div className="p-4 rounded-2xl bg-[#0D2025] border border-slate-800 space-y-3">
+            <div className="p-4 rounded-2xl bg-[#F4F8FA] border border-slate-800 space-y-3">
               <h4 className="font-bold text-white text-[11px] uppercase tracking-wider font-mono">
                 👑 Doğrudan Mekan Patronu Ata / Yetkilendir
               </h4>
@@ -596,7 +596,7 @@ export function AdminPanelModal({
                       value={assignHandle}
                       onChange={(e) => setAssignHandle(e.target.value)}
                       placeholder="Örn: burkay"
-                      className="flex-1 bg-[#102730] border border-slate-800 rounded-xl px-2.5 py-2 text-white text-xs font-mono"
+                      className="flex-1 bg-[#EAF2F5] border border-slate-800 rounded-xl px-2.5 py-2 text-white text-xs font-mono"
                     />
                     <button
                       type="button"
@@ -728,7 +728,7 @@ export function AdminPanelModal({
                       </div>
                     </div>
 
-                    <p className="text-xs text-slate-200 bg-[#0D2025] p-2.5 rounded-xl border border-slate-900 whitespace-pre-wrap">
+                    <p className="text-xs text-slate-200 bg-[#F4F8FA] p-2.5 rounded-xl border border-slate-900 whitespace-pre-wrap">
                       {c.body}
                     </p>
 
@@ -747,8 +747,8 @@ export function AdminPanelModal({
                           onClick={() => handleToggleHideConfession(c.id)}
                           className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition border ${
                             c.hidden
-                              ? "bg-emerald-600 hover:bg-emerald-500 text-white border-emerald-500"
-                              : "bg-amber-600 hover:bg-amber-500 text-white border-amber-500"
+                              ? "bg-emerald-600 hover:bg-emerald-500 text-[#fff] border-emerald-500"
+                              : "bg-amber-600 hover:bg-amber-500 text-[#fff] border-amber-500"
                           }`}
                         >
                           {c.hidden ? "Yayına Al" : "Gizle"}

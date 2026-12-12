@@ -83,7 +83,7 @@ export function PublicProfileCard({
     <div className="space-y-4">
       {/* 🛡️ ADMIN DENETİM KARTI (Sadece Admin Görür - Tanrı Modu) */}
       {isAdminViewer && (
-        <section className="p-4 sm:p-5 rounded-2xl bg-linear-to-br from-amber-950/40 via-slate-900 to-[#0D2025] border-2 border-amber-500/60 shadow-xl shadow-amber-950/30 space-y-3">
+        <section className="p-4 sm:p-5 rounded-2xl bg-linear-to-br from-amber-950/40 via-slate-900 to-[#F4F8FA] border-2 border-amber-500/60 shadow-xl shadow-amber-950/30 space-y-3">
           <div className="flex items-center justify-between border-b border-amber-500/30 pb-2.5">
             <div className="flex items-center gap-2">
               <span className="text-xl animate-pulse">🛡️</span>
@@ -170,7 +170,7 @@ export function PublicProfileCard({
       <section className={CARD}>
         <div className="flex flex-col items-center text-center">
           <div className="story-ring">
-            <div className="w-24 h-24 rounded-full bg-[#15313A] flex items-center justify-center text-5xl" aria-hidden="true">
+            <div className="w-24 h-24 rounded-full bg-[#FFFFFF] flex items-center justify-center text-5xl" aria-hidden="true">
               {avatarEmoji(profile.avatar)}
             </div>
           </div>
@@ -216,7 +216,7 @@ export function PublicProfileCard({
               <Link
                 key={v.itemId}
                 href={`/mekan/${v.itemId}`}
-                className="p-3 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-[#0D2025] border border-amber-500/30 hover:border-amber-400 flex items-center justify-between gap-3 group transition"
+                className="p-3 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-[#F4F8FA] border border-amber-500/30 hover:border-amber-400 flex items-center justify-between gap-3 group transition"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">

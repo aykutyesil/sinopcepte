@@ -86,7 +86,7 @@ export function EditVenueModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-fade-in">
-      <div className="relative w-full max-w-xl bg-[#102730] border border-amber-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-xl bg-[#EAF2F5] border border-amber-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl">⚙️</span>
@@ -147,7 +147,7 @@ export function EditVenueModal({
                   type="text"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full p-2.5 rounded-xl bg-[#0D2025] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden"
+                  className="w-full p-2.5 rounded-xl bg-[#F4F8FA] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden"
                   required
                 />
               </div>
@@ -159,7 +159,7 @@ export function EditVenueModal({
                     type="text"
                     value={badge}
                     onChange={(e) => setBadge(e.target.value)}
-                    className="w-full p-2.5 rounded-xl bg-[#0D2025] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden"
+                    className="w-full p-2.5 rounded-xl bg-[#F4F8FA] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden"
                   />
                 </div>
                 <div>
@@ -169,7 +169,7 @@ export function EditVenueModal({
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     placeholder="Örn: İskele Caddesi No:12"
-                    className="w-full p-2.5 rounded-xl bg-[#0D2025] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden"
+                    className="w-full p-2.5 rounded-xl bg-[#F4F8FA] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden"
                     required
                   />
                 </div>
@@ -183,7 +183,7 @@ export function EditVenueModal({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="05xx xxx xx xx"
-                    className="w-full p-2.5 rounded-xl bg-[#0D2025] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden"
+                    className="w-full p-2.5 rounded-xl bg-[#F4F8FA] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden"
                   />
                 </div>
                 <div>
@@ -193,7 +193,7 @@ export function EditVenueModal({
                     value={wa}
                     onChange={(e) => setWa(e.target.value)}
                     placeholder="905xxxxxxxxx"
-                    className="w-full p-2.5 rounded-xl bg-[#0D2025] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden"
+                    className="w-full p-2.5 rounded-xl bg-[#F4F8FA] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden"
                   />
                 </div>
               </div>
@@ -205,7 +205,7 @@ export function EditVenueModal({
                   value={mapUrl}
                   onChange={(e) => setMapUrl(e.target.value)}
                   placeholder="https://maps.google.com/?q=..."
-                  className="w-full p-2.5 rounded-xl bg-[#0D2025] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden"
+                  className="w-full p-2.5 rounded-xl bg-[#F4F8FA] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden"
                 />
               </div>
 
@@ -215,7 +215,7 @@ export function EditVenueModal({
                   value={desc}
                   onChange={(e) => setDesc(e.target.value)}
                   rows={3}
-                  className="w-full p-2.5 rounded-xl bg-[#0D2025] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden"
+                  className="w-full p-2.5 rounded-xl bg-[#F4F8FA] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden"
                 />
               </div>
             </div>
@@ -229,7 +229,7 @@ export function EditVenueModal({
                   value={newPhotoUrl}
                   onChange={(e) => setNewPhotoUrl(e.target.value)}
                   placeholder="Fotoğraf URL'si ekle (https://...)"
-                  className="flex-1 p-2.5 rounded-xl bg-[#0D2025] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden text-xs"
+                  className="flex-1 p-2.5 rounded-xl bg-[#F4F8FA] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden text-xs"
                 />
                 <button
                   type="button"
@@ -260,7 +260,7 @@ export function EditVenueModal({
 
           {activeTab === "menu" && (
             <div className="space-y-3">
-              <div className="p-3 rounded-2xl bg-[#0D2025] border border-slate-800 space-y-2">
+              <div className="p-3 rounded-2xl bg-[#F4F8FA] border border-slate-800 space-y-2">
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   <input
                     type="text"

@@ -24,7 +24,7 @@ export function Okeye4Widget({
   if (openLobbies.length === 0) return null;
 
   return (
-    <div className="mb-4 rounded-3xl p-3.5 sm:p-4 bg-gradient-to-r from-amber-950/40 via-[#15313A] to-purple-950/30 border border-amber-500/30 shadow-lg">
+    <div className="mb-4 rounded-3xl p-3.5 sm:p-4 bg-gradient-to-r from-amber-950/40 via-[#FFFFFF] to-purple-950/30 border border-amber-500/30 shadow-lg">
       <div className="flex items-center justify-between gap-2 mb-2.5">
         <div className="flex items-center gap-2">
           <span className="text-lg">🀄</span>
@@ -52,7 +52,7 @@ export function Okeye4Widget({
           <button
             type="button"
             onClick={onViewAll}
-            className="px-2.5 py-1 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold transition flex items-center gap-1"
+            className="px-2.5 py-1 rounded-xl bg-rose-600 hover:bg-rose-500 text-[#fff] text-[11px] font-bold transition flex items-center gap-1"
           >
             <span>Tümü ({lobbies.length})</span>
             <span>→</span>
@@ -67,7 +67,7 @@ export function Okeye4Widget({
             <div
               key={l.id}
               onClick={onViewAll}
-              className="p-2.5 rounded-2xl bg-[#0D2025]/90 border border-slate-800 hover:border-amber-500/50 cursor-pointer transition flex items-center justify-between gap-2 group"
+              className="p-2.5 rounded-2xl bg-[#F4F8FA]/90 border border-slate-800 hover:border-amber-500/50 cursor-pointer transition flex items-center justify-between gap-2 group"
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-1 mb-0.5">

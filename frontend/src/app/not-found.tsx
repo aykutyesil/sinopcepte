@@ -10,7 +10,7 @@ export default function NotFound() {
         </p>
         <h1 className="text-xl font-black text-white font-display">Sayfa bulunamadı</h1>
         <p className="text-sm text-slate-400">Aradığın sayfa ya da kullanıcı mevcut değil, silinmiş olabilir.</p>
-        <Link href="/" className="inline-block text-xs font-bold px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white transition">
+        <Link href="/" className="inline-block text-xs font-bold px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-[#fff] transition">
           Akışa dön
         </Link>
       </div>

@@ -234,7 +234,7 @@ export function CheckInModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-white dark:bg-[#102730] border border-slate-200 dark:border-cyan-500/30 text-slate-900 dark:text-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <div className="bg-white dark:bg-[#EAF2F5] border border-slate-200 dark:border-cyan-500/30 text-slate-900 dark:text-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
         {/* Kapat butonu */}
         <button
           onClick={onClose}
@@ -399,13 +399,13 @@ export function CheckInModal({
               </div>
               <button
                 onClick={handleCheckOut}
-                className="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition shrink-0 shadow-xs"
+                className="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-[#fff] font-bold text-xs transition shrink-0 shadow-xs"
               >
                 Çıkış Yap
               </button>
             </div>
           ) : !loggedInUser ? (
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#0D2025] border border-slate-200 dark:border-cyan-500/30 text-center space-y-2.5">
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#F4F8FA] border border-slate-200 dark:border-cyan-500/30 text-center space-y-2.5">
               <div className="text-2xl">📍</div>
               <div>
                 <p className="text-xs font-bold text-slate-900 dark:text-white">

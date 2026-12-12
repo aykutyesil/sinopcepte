@@ -51,7 +51,7 @@ export function MarketplaceFeed({
   return (
     <div className="space-y-4">
       {/* Twitter (X) Tarzı Sade İlan Kutusu */}
-      <section className="p-3 sm:p-4 rounded-xl bg-[#15313A] border border-slate-800/80 flex items-center gap-3">
+      <section className="p-3 sm:p-4 rounded-xl bg-[#FFFFFF] border border-slate-800/80 flex items-center gap-3">
         <div className="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center text-base shrink-0 select-none">
           {me ? avatarEmoji(me.avatar) : "📦"}
         </div>
@@ -103,7 +103,7 @@ export function MarketplaceFeed({
       {/* İlan Listesi (Feed) */}
       <div className="space-y-3">
         {filtered.length === 0 ? (
-          <div className="p-8 rounded-2xl bg-[#15313A] border border-slate-800/80 text-center space-y-2">
+          <div className="p-8 rounded-2xl bg-[#FFFFFF] border border-slate-800/80 text-center space-y-2">
             <p className="text-sm font-semibold text-white">Bu kategoride henüz ilan bulunmuyor</p>
             <p className="text-xs text-slate-400">İlk ilanı sen vererek Sinoplu öğrencilere yardımcı olabilirsin!</p>
             <button
@@ -125,7 +125,7 @@ export function MarketplaceFeed({
             return (
               <article
                 key={item.id}
-                className={`p-4 sm:p-5 rounded-xl bg-[#15313A] border transition space-y-3 ${
+                className={`p-4 sm:p-5 rounded-xl bg-[#FFFFFF] border transition space-y-3 ${
                   item.status === "sold"
                     ? "border-slate-800/60 opacity-60"
                     : "border-slate-800/80 hover:border-slate-700"
@@ -215,7 +215,7 @@ export function MarketplaceFeed({
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs transition inline-flex items-center gap-1.5"
+                        className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-[#fff] font-medium text-xs transition inline-flex items-center gap-1.5"
                       >
                         <span>WhatsApp</span>
                       </a>

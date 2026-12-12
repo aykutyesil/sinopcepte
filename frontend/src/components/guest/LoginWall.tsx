@@ -7,7 +7,7 @@ import { BrandMark } from "../BrandMark";
  */
 export function LoginWall() {
   return (
-    <main className="min-h-screen w-full bg-[#0D2025] text-slate-100 flex flex-col" data-testid="login-wall">
+    <main className="min-h-screen w-full bg-[#F4F8FA] text-slate-100 flex flex-col" data-testid="login-wall">
       <div className="flex-1 grid lg:grid-cols-2 items-center max-w-6xl w-full mx-auto px-6 py-10 gap-10">
         <div className="flex lg:justify-center">
           <BrandMark size={320} className="w-16 h-16 lg:w-80 lg:h-80" />

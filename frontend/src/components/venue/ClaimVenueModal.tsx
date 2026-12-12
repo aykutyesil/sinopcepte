@@ -45,7 +45,7 @@ export function ClaimVenueModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-fade-in">
-      <div className="relative w-full max-w-md bg-[#102730] border border-amber-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-md bg-[#EAF2F5] border border-amber-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl">🏪</span>
@@ -112,7 +112,7 @@ export function ClaimVenueModal({
             <button
               type="button"
               onClick={onClose}
-              className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition text-xs"
+              className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-[#fff] font-bold transition text-xs"
             >
               Tamamdır, Teşekkürler
             </button>
@@ -132,7 +132,7 @@ export function ClaimVenueModal({
               <label className="block text-[11px] font-bold text-slate-300 mb-1">
                 Başvuran Kullanıcı
               </label>
-              <div className="p-2.5 rounded-xl bg-[#0D2025] border border-slate-800 text-white font-mono font-bold flex items-center justify-between">
+              <div className="p-2.5 rounded-xl bg-[#F4F8FA] border border-slate-800 text-white font-mono font-bold flex items-center justify-between">
                 <span>@{handleHandle}</span>
                 <span className="text-[10px] text-emerald-400 font-sans">✓ Oturum Açık</span>
               </div>
@@ -147,7 +147,7 @@ export function ClaimVenueModal({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="05xx xxx xx xx"
-                className="w-full p-2.5 rounded-xl bg-[#0D2025] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden"
+                className="w-full p-2.5 rounded-xl bg-[#F4F8FA] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden"
                 required
               />
             </div>
@@ -161,7 +161,7 @@ export function ClaimVenueModal({
                 onChange={(e) => setNote(e.target.value)}
                 rows={3}
                 placeholder="İşletmenin sahibiyim / müdürüyüm, doğrulama için iletişime geçebilirsiniz..."
-                className="w-full p-2.5 rounded-xl bg-[#0D2025] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden"
+                className="w-full p-2.5 rounded-xl bg-[#F4F8FA] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden"
                 required
               />
             </div>

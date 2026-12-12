@@ -30,17 +30,17 @@ export function MobileRadarStrip({
           {pharmacy ? pharmacy.name : pharmacyPlaceholder(pharmacyState)}
         </span>
       </div>
-      <span className="text-[9px] font-mono bg-rose-500 text-white font-bold px-1.5 py-0.5 rounded-sm shrink-0">🗺️</span>
+      <span className="text-[9px] font-mono bg-rose-500 text-[#fff] font-bold px-1.5 py-0.5 rounded-sm shrink-0">🗺️</span>
     </>
   );
 
   const cardClass =
-    "rounded-xl p-2 sm:p-2.5 bg-[#15313A] border border-slate-800/80 hover:border-slate-700 relative flex items-center justify-between gap-1 group cursor-pointer transition min-w-0";
+    "rounded-xl p-2 sm:p-2.5 bg-[#FFFFFF] border border-slate-800/80 hover:border-slate-700 relative flex items-center justify-between gap-1 group cursor-pointer transition min-w-0";
 
   return (
     <div className="lg:hidden mt-2.5 grid grid-cols-2 gap-1.5 sm:gap-2">
       {/* 1. Mobil Canlı Hava Durumu Kartı */}
-      <div className="rounded-xl p-2 sm:p-2.5 bg-[#15313A] border border-slate-800/80 hover:border-slate-700 relative overflow-hidden min-w-0 flex flex-col justify-between">
+      <div className="rounded-xl p-2 sm:p-2.5 bg-[#FFFFFF] border border-slate-800/80 hover:border-slate-700 relative overflow-hidden min-w-0 flex flex-col justify-between">
         <div className="flex items-center justify-between gap-1 mb-1">
           <span className="text-[9px] font-bold text-cyan-400 uppercase tracking-tight truncate">
             {weather?.condition || "Sinop Hava"}

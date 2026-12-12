@@ -5,7 +5,7 @@ export function SearchBox({ query, onQuery }: { query: string; onQuery: (q: stri
   const searching = query.trim() !== "";
 
   return (
-    <div className="bg-[#15313A] border border-slate-800/80 rounded-xl px-3.5 py-2 flex items-center gap-2.5 focus-within:border-slate-600 transition">
+    <div className="bg-[#FFFFFF] border border-slate-800/80 rounded-xl px-3.5 py-2 flex items-center gap-2.5 focus-within:border-slate-600 transition">
       <svg className="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
       </svg>

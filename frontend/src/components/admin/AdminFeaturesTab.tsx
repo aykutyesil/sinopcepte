@@ -59,7 +59,7 @@ export function AdminFeaturesTab() {
               disabled={busyKey === f.key}
               onClick={() => toggle(f)}
               className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold transition disabled:opacity-50 ${
-                f.enabled ? "bg-emerald-600 hover:bg-emerald-500 text-white" : "bg-slate-800 hover:bg-slate-700 text-slate-300"
+                f.enabled ? "bg-emerald-600 hover:bg-emerald-500 text-[#fff]" : "bg-slate-800 hover:bg-slate-700 text-slate-300"
               }`}
             >
               {f.enabled ? "Açık" : "Kapalı"}

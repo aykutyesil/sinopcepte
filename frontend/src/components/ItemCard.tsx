@@ -52,7 +52,7 @@ export function ItemCard({
   return (
     <>
       <article
-        className="rounded-xl p-4 sm:p-5 bg-[#15313A] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between group min-w-0"
+        className="rounded-xl p-4 sm:p-5 bg-[#FFFFFF] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between group min-w-0"
       >
         <div className="min-w-0">
           <div className="flex items-center justify-between gap-1.5 mb-2">
@@ -88,7 +88,7 @@ export function ItemCard({
           {isMekan && checkinOn && (
             <div
               onClick={() => setModalOpen(true)}
-              className="mt-3 p-2.5 rounded-lg bg-[#102730] hover:bg-slate-900/60 border border-slate-800/80 hover:border-slate-700 cursor-pointer transition flex items-center justify-between gap-2 group/swarm"
+              className="mt-3 p-2.5 rounded-lg bg-[#EAF2F5] hover:bg-slate-900/60 border border-slate-800/80 hover:border-slate-700 cursor-pointer transition flex items-center justify-between gap-2 group/swarm"
               title="Şu an kimler burada gör ve check-in yap"
             >
               <div className="flex items-center gap-2 min-w-0">
@@ -148,8 +148,8 @@ export function ItemCard({
             rel={primary.target === "_blank" ? "noopener noreferrer" : undefined}
             className={`flex-1 min-w-0 py-2 px-3 rounded-lg ${
               isEczane
-                ? "bg-rose-600 hover:bg-rose-500 text-white"
-                : "bg-slate-900 hover:bg-slate-800 text-white border border-slate-800"
+                ? "bg-rose-600 hover:bg-rose-500 text-[#fff]"
+                : "bg-slate-900 hover:bg-slate-800 text-[#fff] border border-slate-800"
             } font-bold text-xs text-center transition truncate`}
           >
             {primary.text}

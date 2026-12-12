@@ -34,7 +34,7 @@ export function ConfessionWidget({
   if (topConfessions.length === 0) return null;
 
   return (
-    <div className="mb-4 rounded-3xl p-3.5 sm:p-4 bg-gradient-to-r from-indigo-950/40 via-[#15313A] to-rose-950/30 border border-indigo-500/30 shadow-lg">
+    <div className="mb-4 rounded-3xl p-3.5 sm:p-4 bg-gradient-to-r from-indigo-950/40 via-[#FFFFFF] to-rose-950/30 border border-indigo-500/30 shadow-lg">
       <div className="flex items-center justify-between gap-2 mb-2.5">
         <div className="flex items-center gap-2">
           <span className="text-lg">🤫</span>
@@ -62,7 +62,7 @@ export function ConfessionWidget({
           <button
             type="button"
             onClick={onViewAll}
-            className="px-2.5 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold transition flex items-center gap-1"
+            className="px-2.5 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-[#fff] text-[11px] font-bold transition flex items-center gap-1"
           >
             <span>Tümü ({confessions.length})</span>
             <span>→</span>
@@ -78,7 +78,7 @@ export function ConfessionWidget({
             <div
               key={c.id}
               onClick={onViewAll}
-              className="p-2.5 rounded-2xl bg-[#0D2025]/90 border border-slate-800 hover:border-indigo-500/50 cursor-pointer transition flex items-center justify-between gap-2 group"
+              className="p-2.5 rounded-2xl bg-[#F4F8FA]/90 border border-slate-800 hover:border-indigo-500/50 cursor-pointer transition flex items-center justify-between gap-2 group"
             >
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5 mb-1">

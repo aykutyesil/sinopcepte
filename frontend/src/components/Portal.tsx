@@ -152,13 +152,13 @@ export function Portal({ data }: { data: PortalData | null }) {
 
   // Giriş yoksa içerik hiç gösterilmez; oturum henüz bilinmiyorsa boş zemin (içerik sızmasın).
   if (me === null) return <LoginWall />;
-  if (me === undefined) return <div className="min-h-screen bg-[#0D2025]" aria-busy="true" />;
+  if (me === undefined) return <div className="min-h-screen bg-[#F4F8FA]" aria-busy="true" />;
 
   const isAdmin = hasAdminRole(me ?? null);
 
   return (
     <>
-      <div className="max-w-[1920px] mx-auto flex min-h-screen w-full lg:px-[5%] overflow-x-clip bg-[#0D2025]">
+      <div className="max-w-[1920px] mx-auto flex min-h-screen w-full lg:px-[5%] overflow-x-clip bg-[#F4F8FA]">
         <Dock
           filter={filter}
           onFilter={handleFilter}
@@ -184,7 +184,7 @@ export function Portal({ data }: { data: PortalData | null }) {
 
           {activeTab === "mekan" || !isOn(features, TAB_FEATURE[activeTab]) ? (
             <>
-            <TonightHero events={events} />
+            <TonightHero events={events} weather={weather} pharmacy={data?.pharmacy ?? null} />
             <VenueFeed
               items={items}
               me={me}

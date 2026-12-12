@@ -59,7 +59,7 @@ export function JobsFeed({ me }: { me?: AuthUser | null }) {
   return (
     <div className="space-y-4">
       {/* Başlık */}
-      <div className="rounded-2xl p-4 sm:p-5 bg-[#15313A] border border-slate-800">
+      <div className="rounded-2xl p-4 sm:p-5 bg-[#FFFFFF] border border-slate-800">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="text-base sm:text-lg font-bold text-white">İş İlanları & Usta Bul</h2>
@@ -70,14 +70,14 @@ export function JobsFeed({ me }: { me?: AuthUser | null }) {
           <button
             type="button"
             onClick={openForm}
-            className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm transition shrink-0"
+            className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-[#fff] font-bold text-xs sm:text-sm transition shrink-0"
           >
             + İlan Ver
           </button>
         </div>
 
         {/* Tür sekmeleri */}
-        <div className="grid grid-cols-3 gap-1 mt-4 p-1 rounded-xl bg-[#0D2025] border border-slate-800">
+        <div className="grid grid-cols-3 gap-1 mt-4 p-1 rounded-xl bg-[#F4F8FA] border border-slate-800">
           {KIND_ORDER.map((k) => (
             <button
               key={k}
@@ -111,7 +111,7 @@ export function JobsFeed({ me }: { me?: AuthUser | null }) {
       ) : loading && jobs.length === 0 ? (
         <div className="p-8 text-center text-slate-400 text-xs">İlanlar yükleniyor...</div>
       ) : jobs.length === 0 ? (
-        <div className="p-8 rounded-2xl bg-[#15313A] border border-slate-800 text-center space-y-3">
+        <div className="p-8 rounded-2xl bg-[#FFFFFF] border border-slate-800 text-center space-y-3">
           <div className="text-3xl">{info.icon}</div>
           <p className="text-sm text-white font-bold">Bu bölümde henüz ilan yok</p>
           <button
@@ -155,7 +155,7 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
       type="button"
       onClick={onClick}
       className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap border transition ${
-        on ? "bg-rose-600 text-white border-rose-500" : "bg-[#15313A] text-slate-400 hover:text-white border-slate-800"
+        on ? "bg-rose-600 text-[#fff] border-rose-500" : "bg-[#FFFFFF] text-slate-400 hover:text-white border-slate-800"
       }`}
     >
       {children}
@@ -179,7 +179,7 @@ function JobCard({ job, onClosed }: { job: JobListing; onClosed: (id: string) =>
   };
 
   return (
-    <article className="p-4 rounded-2xl bg-[#15313A] border border-slate-800 space-y-2.5">
+    <article className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-800 space-y-2.5">
       <div className="flex items-center gap-2 text-[11px] text-slate-400 flex-wrap">
         <span className="px-2 py-0.5 rounded-full bg-slate-800 text-slate-200 font-bold">
           {cat.icon} {cat.label}
@@ -220,7 +220,7 @@ function JobCard({ job, onClosed }: { job: JobListing; onClosed: (id: string) =>
               href={`https://wa.me/${wa}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition"
+              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-[#fff] text-xs font-bold transition"
             >
               WhatsApp
             </a>
@@ -232,7 +232,7 @@ function JobCard({ job, onClosed }: { job: JobListing; onClosed: (id: string) =>
 }
 
 const FIELD =
-  "w-full bg-[#0D2025] border border-slate-800 focus:border-slate-600 rounded-xl px-3 py-2 text-white text-sm placeholder-slate-600 focus:outline-hidden";
+  "w-full bg-[#F4F8FA] border border-slate-800 focus:border-slate-600 rounded-xl px-3 py-2 text-white text-sm placeholder-slate-600 focus:outline-hidden";
 
 function CreateJobModal({
   defaultKind,
@@ -290,7 +290,7 @@ function CreateJobModal({
     <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3 overflow-y-auto" role="dialog" aria-modal="true">
       <form
         onSubmit={submit}
-        className="bg-[#0D2025] border border-slate-800 rounded-2xl max-w-lg w-full p-5 space-y-3.5 max-h-[95vh] overflow-y-auto"
+        className="bg-[#F4F8FA] border border-slate-800 rounded-2xl max-w-lg w-full p-5 space-y-3.5 max-h-[95vh] overflow-y-auto"
       >
         <div className="flex items-center justify-between">
           <h3 className="font-bold text-white text-base">Yeni İlan</h3>
@@ -299,7 +299,7 @@ function CreateJobModal({
           </button>
         </div>
 
-        <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#0D2025] border border-slate-800">
+        <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#F4F8FA] border border-slate-800">
           {KIND_ORDER.map((k) => (
             <button
               key={k}
@@ -358,7 +358,7 @@ function CreateJobModal({
           <button type="button" onClick={onClose} disabled={busy} className="px-4 py-2 rounded-xl bg-slate-900 text-slate-300 text-xs font-bold">
             Vazgeç
           </button>
-          <button type="submit" disabled={busy} className="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white text-xs font-bold">
+          <button type="submit" disabled={busy} className="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-[#fff] text-xs font-bold">
             {busy ? "Yayınlanıyor..." : "İlanı Yayınla"}
           </button>
         </div>

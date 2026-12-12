@@ -44,7 +44,7 @@ export function HostManageModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-fade-in">
-      <div className="relative w-full max-w-lg bg-[#102730] border border-slate-700 rounded-3xl p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-lg bg-[#EAF2F5] border border-slate-700 rounded-3xl p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2">
@@ -67,7 +67,7 @@ export function HostManageModal({
         </div>
 
         {/* Masa Durum Özeti */}
-        <div className="p-4 rounded-2xl bg-[#0D2025] border border-slate-800 mb-4 space-y-2">
+        <div className="p-4 rounded-2xl bg-[#F4F8FA] border border-slate-800 mb-4 space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-white truncate">{lobby.title}</span>
             <span
@@ -111,7 +111,7 @@ export function HostManageModal({
           </div>
 
           {lobby.requests.length === 0 ? (
-            <div className="p-8 text-center bg-[#0D2025] rounded-2xl border border-slate-800/80 text-slate-500 text-xs">
+            <div className="p-8 text-center bg-[#F4F8FA] rounded-2xl border border-slate-800/80 text-slate-500 text-xs">
               Henüz bu masaya katılım talebi gelmedi.
               <p className="text-[11px] text-slate-600 mt-1">
                 İlanın akışta aktif, kullanıcılar &quot;Gelebilir miyim?&quot; dedikçe burada görünecek.
@@ -132,7 +132,7 @@ export function HostManageModal({
                         ? "bg-emerald-950/20 border-emerald-500/30"
                         : isRejected
                         ? "bg-slate-900/30 border-slate-800 opacity-60"
-                        : "bg-[#102730] border-slate-800 shadow-sm"
+                        : "bg-[#EAF2F5] border-slate-800 shadow-sm"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -198,7 +198,7 @@ export function HostManageModal({
                               )}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] transition flex items-center gap-1"
+                              className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-[#fff] font-bold text-[11px] transition flex items-center gap-1"
                             >
                               <span>💬 WhatsApp</span>
                             </a>
@@ -225,7 +225,7 @@ export function HostManageModal({
                         <button
                           type="button"
                           onClick={() => handleAction(req.id, true)}
-                          className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md"
+                          className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-[#fff] text-xs font-bold transition flex items-center gap-1.5 shadow-md"
                         >
                           <span>✅ Kabul Et / Masaya Çağır</span>
                         </button>

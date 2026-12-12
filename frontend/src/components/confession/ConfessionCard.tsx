@@ -138,7 +138,7 @@ export function ConfessionCard({
   return (
     <article
       data-testid="confession-card"
-      className="p-4 sm:p-5 rounded-xl bg-[#15313A] border border-slate-800/80 hover:border-slate-700 transition space-y-3 relative overflow-hidden"
+      className="p-4 sm:p-5 rounded-xl bg-[#FFFFFF] border border-slate-800/80 hover:border-slate-700 transition space-y-3 relative overflow-hidden"
     >
       {/* Üst Başlık & Anonim Kimlik */}
       <div className="flex items-start justify-between gap-3">
@@ -371,7 +371,7 @@ export function ConfessionCard({
               <button
                 type="submit"
                 disabled={submittingComment || !commentText.trim()}
-                className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-bold text-xs transition shrink-0"
+                className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-[#fff] font-bold text-xs transition shrink-0"
               >
                 {submittingComment ? "..." : "Gönder"}
               </button>

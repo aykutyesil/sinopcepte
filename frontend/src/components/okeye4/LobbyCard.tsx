@@ -72,7 +72,7 @@ export function LobbyCard({
   }, [lobby]);
 
   return (
-    <article className="rounded-xl p-4 sm:p-5 bg-[#15313A] border border-slate-800/80 hover:border-slate-700 transition relative overflow-hidden group">
+    <article className="rounded-xl p-4 sm:p-5 bg-[#FFFFFF] border border-slate-800/80 hover:border-slate-700 transition relative overflow-hidden group">
       {/* Üst Kategori ve Durum Şeridi */}
       <div className="flex items-center justify-between gap-2 mb-3">
         <div className="flex items-center gap-1.5 flex-wrap">
@@ -110,7 +110,7 @@ export function LobbyCard({
       </h3>
 
       {/* Masa Notu / Host Mesajı */}
-      <div className="mt-2.5 p-3 rounded-2xl bg-[#0D2025] border border-slate-800/90 text-xs text-slate-300 relative">
+      <div className="mt-2.5 p-3 rounded-2xl bg-[#F4F8FA] border border-slate-800/90 text-xs text-slate-300 relative">
         <div className="flex items-center gap-2 mb-1">
           <Link
             href={`/u/${lobby.host.handle}`}
@@ -238,7 +238,7 @@ export function LobbyCard({
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 sm:flex-none px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition flex items-center justify-center gap-1"
+                  className="flex-1 sm:flex-none px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-[#fff] font-bold text-xs transition flex items-center justify-center gap-1"
                 >
                   <span>💬 WhatsApp</span>
                 </a>
@@ -265,7 +265,7 @@ export function LobbyCard({
             <button
               type="button"
               onClick={() => onApply(lobby)}
-              className="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-rose-950/40"
+              className="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-[#fff] font-bold text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-rose-950/40"
             >
               <span>🙋‍♂️ Gelebilir miyim?</span>
               <span className="text-[10px] font-mono opacity-80">(Katılım İsteği Gönder)</span>

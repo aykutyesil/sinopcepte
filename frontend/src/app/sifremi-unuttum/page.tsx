@@ -138,7 +138,7 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={busy}
-              className="w-full py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-lg shadow-rose-600/20 active:scale-[0.99] transition disabled:opacity-50"
+              className="w-full py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-[#fff] font-bold text-sm shadow-lg shadow-rose-600/20 active:scale-[0.99] transition disabled:opacity-50"
             >
               {busy ? "Gönderiliyor..." : "Sıfırlama Bağlantısı Gönder"}
             </button>

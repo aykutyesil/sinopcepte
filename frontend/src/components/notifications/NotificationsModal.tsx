@@ -79,7 +79,7 @@ export function NotificationsModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
-      <div className="bg-[#102730] border border-cyan-500/30 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl relative max-h-[88vh] flex flex-col">
+      <div className="bg-[#EAF2F5] border border-cyan-500/30 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl relative max-h-[88vh] flex flex-col">
         {/* Kapat butonu */}
         <button
           onClick={onClose}
@@ -97,7 +97,7 @@ export function NotificationsModal({
               <h3 className="text-lg font-black text-white font-display flex items-center gap-2">
                 <span>Bildirimler</span>
                 {unreadCount > 0 && (
-                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-rose-600 text-white font-bold animate-pulse">
+                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-rose-600 text-[#fff] font-bold animate-pulse">
                     {unreadCount} Yeni
                   </span>
                 )}
@@ -115,7 +115,7 @@ export function NotificationsModal({
               onClick={() => setFilterType("all")}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap ${
                 filterType === "all"
-                  ? "bg-rose-600 text-white"
+                  ? "bg-rose-600 text-[#fff]"
                   : "bg-slate-900 text-slate-400 hover:text-white"
               }`}
             >
@@ -135,7 +135,7 @@ export function NotificationsModal({
               onClick={() => setFilterType("mayor")}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap ${
                 filterType === "mayor"
-                  ? "bg-cyan-600 text-white"
+                  ? "bg-cyan-600 text-[#fff]"
                   : "bg-slate-900 text-slate-400 hover:text-white"
               }`}
             >
@@ -145,7 +145,7 @@ export function NotificationsModal({
               onClick={() => setFilterType("city")}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap ${
                 filterType === "city"
-                  ? "bg-emerald-600 text-white"
+                  ? "bg-emerald-600 text-[#fff]"
                   : "bg-slate-900 text-slate-400 hover:text-white"
               }`}
             >
@@ -191,8 +191,8 @@ export function NotificationsModal({
                 onClick={() => handleClickItem(notif)}
                 className={`p-3.5 rounded-2xl border transition cursor-pointer flex items-start gap-3 relative group ${
                   notif.read
-                    ? "bg-[#0D2025]/70 border-slate-800/80 hover:border-slate-700 opacity-80 hover:opacity-100"
-                    : "bg-[#15313A] border-cyan-500/40 hover:border-cyan-400 shadow-md shadow-cyan-950/20"
+                    ? "bg-[#F4F8FA]/70 border-slate-800/80 hover:border-slate-700 opacity-80 hover:opacity-100"
+                    : "bg-[#FFFFFF] border-cyan-500/40 hover:border-cyan-400 shadow-md shadow-cyan-950/20"
                 }`}
               >
                 {/* Okunmadı Noktası */}

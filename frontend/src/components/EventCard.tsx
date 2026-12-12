@@ -5,7 +5,7 @@ import { venueHref } from "@/lib/venue-profile";
 
 export function EventCard({ ev }: { ev: LiveEvent }) {
   return (
-    <article className="rounded-xl p-4 sm:p-5 bg-[#15313A] border border-slate-800/80 hover:border-slate-700 transition relative overflow-hidden group min-w-0">
+    <article className="rounded-xl p-4 sm:p-5 bg-[#FFFFFF] border border-slate-800/80 hover:border-slate-700 transition relative overflow-hidden group min-w-0">
       <div className="relative z-10 min-w-0">
         <div className="flex items-center justify-between gap-1.5 mb-2.5">
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
@@ -42,7 +42,7 @@ export function EventCard({ ev }: { ev: LiveEvent }) {
             href={eventReserveHref(ev)}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition flex items-center gap-1.5 shrink-0"
+            className="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-[#fff] font-bold text-xs transition flex items-center gap-1.5 shrink-0"
           >
             <span>Masa Ayırt</span>
             <span>→</span>

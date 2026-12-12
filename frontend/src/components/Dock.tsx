@@ -26,7 +26,7 @@ const NAV: { filter: FeedFilter; icon: string; label: string; badge?: string }[]
 ];
 
 const ACTIVE =
-  "w-full p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-rose-600 text-white font-bold text-xs flex items-center justify-center md:justify-start gap-3 transition shadow-md shadow-rose-500/25";
+  "w-full p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-rose-600 text-[#fff] font-bold text-xs flex items-center justify-center md:justify-start gap-3 transition shadow-md shadow-rose-500/25";
 
 const TOOL =
   "w-full min-w-0 p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold flex items-center justify-center md:justify-start gap-2 transition";
@@ -57,7 +57,7 @@ export function Dock({
   const features = useFeatures();
 
   return (
-    <aside className="w-14 sm:w-20 md:w-60 shrink-0 border-r border-slate-800/80 bg-[#0D2025] p-1.5 xs:p-2 sm:p-4 flex flex-col justify-between sticky top-0 h-screen self-start overflow-y-auto no-scrollbar z-30">
+    <aside className="w-14 sm:w-20 md:w-60 shrink-0 border-r border-slate-800/80 bg-[#F4F8FA] p-1.5 xs:p-2 sm:p-4 flex flex-col justify-between sticky top-0 h-screen self-start overflow-y-auto no-scrollbar z-30">
       <div>
         {/* Marka / Logo (Admin için tek tık, diğerleri için 3 Tık) */}
         <div
@@ -103,7 +103,7 @@ export function Dock({
               <span className="hidden md:inline font-bold truncate">Bildirimler</span>
             </div>
             {unreadCount > 0 ? (
-              <span className="px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black animate-pulse shadow shrink-0">
+              <span className="px-1.5 py-0.5 rounded-full bg-rose-600 text-[#fff] text-[10px] font-black animate-pulse shadow shrink-0">
                 {unreadCount}
               </span>
             ) : (
@@ -185,7 +185,7 @@ function AccountButton({ me }: { me: AuthUser | null | undefined }) {
       <div className="flex items-center gap-1">
         <Link
           href="/profil"
-          className="flex-1 min-w-0 p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#102730] dark:hover:bg-slate-800 text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white text-[10px] font-bold flex items-center justify-center gap-1 transition border border-slate-200 dark:border-slate-800/80"
+          className="flex-1 min-w-0 p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#EAF2F5] dark:hover:bg-slate-800 text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white text-[10px] font-bold flex items-center justify-center gap-1 transition border border-slate-200 dark:border-slate-800/80"
           title="Profil Ayarlarını Düzenle"
         >
           <span>⚙️</span>
@@ -194,7 +194,7 @@ function AccountButton({ me }: { me: AuthUser | null | undefined }) {
         <button
           type="button"
           onClick={handleSwitchUser}
-          className="p-1.5 rounded-xl bg-slate-100 hover:bg-rose-100 dark:bg-[#102730] dark:hover:bg-rose-950/40 text-slate-600 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-300 text-[10px] font-bold flex items-center justify-center gap-1 transition border border-slate-200 dark:border-slate-800/80"
+          className="p-1.5 rounded-xl bg-slate-100 hover:bg-rose-100 dark:bg-[#EAF2F5] dark:hover:bg-rose-950/40 text-slate-600 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-300 text-[10px] font-bold flex items-center justify-center gap-1 transition border border-slate-200 dark:border-slate-800/80"
           title="Oturumu Kapat ve Farklı Kullanıcıya Geç"
         >
           <span>🚪</span>
