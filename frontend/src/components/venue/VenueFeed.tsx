@@ -9,16 +9,14 @@ import { venueCoverPhoto, venueHref } from "@/lib/venue-profile";
 import { CheckInModal } from "@/components/CheckInModal";
 import { useFeatures } from "@/hooks/useFeatures";
 import { SelectVenueModal } from "./SelectVenueModal";
+import { PlacesMap } from "./PlacesMap";
+import { PLACE_CATEGORIES, categoryColor, categoryLabel, isOsmPlace, type PlaceCategory } from "@/lib/places";
 
-type VenueSubFilter = "all" | "pub" | "kafe" | "tekel" | "eczane" | "taksi";
+type VenueSubFilter = "all" | PlaceCategory;
 
 const SUB_FILTERS: { key: VenueSubFilter; label: string }[] = [
   { key: "all", label: "Tümü" },
-  { key: "pub", label: "Pub & Bar" },
-  { key: "kafe", label: "Kafe & Bistro" },
-  { key: "tekel", label: "Gece Tekel" },
-  { key: "eczane", label: "Nöbetçi Eczane" },
-  { key: "taksi", label: "Taksi" },
+  ...PLACE_CATEGORIES.map((c) => ({ key: c.key, label: c.label })),
 ];
 
 const noopSubscribe = () => () => {};
@@ -52,25 +50,13 @@ export function VenueFeed({
   const cleanQ = query.toLowerCase().trim();
 
   const filteredItems = items.filter((item) => {
-    if (subFilter === "pub") {
-      if (item.category !== "mekan") return false;
-      const text = `${item.title} ${item.desc} ${item.badge || ""}`.toLowerCase();
-      const isPub = text.includes("pub") || text.includes("bar") || text.includes("bira") || text.includes("kokteyl");
-      if (!isPub) return false;
-    } else if (subFilter === "kafe") {
-      if (item.category !== "mekan") return false;
-      const text = `${item.title} ${item.desc} ${item.badge || ""}`.toLowerCase();
-      const isPub = text.includes("pub") || text.includes("bar") || text.includes("bira") || text.includes("kokteyl");
-      if (isPub) return false;
-    } else if (subFilter !== "all" && item.category !== subFilter) {
-      return false;
-    }
+    if (subFilter !== "all" && item.category !== subFilter) return false;
 
     if (!cleanQ) return true;
     return (
       item.title.toLowerCase().includes(cleanQ) ||
       item.location.toLowerCase().includes(cleanQ) ||
-      item.desc.toLowerCase().includes(cleanQ) ||
+      (item.desc ?? "").toLowerCase().includes(cleanQ) ||
       item.category.toLowerCase().includes(cleanQ)
     );
   });
@@ -127,15 +113,29 @@ export function VenueFeed({
               className="group rounded-2xl overflow-hidden border border-[#D6E4EA] bg-[#FFFFFF] hover:border-[#0B3A4A]/40 hover:shadow-md transition min-w-0 flex flex-col"
               title={`${item.title} profili`}
             >
-              <span className="block aspect-[4/3] overflow-hidden bg-[#E8F0F3]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={venueCoverPhoto(item, useStorage)}
-                  alt=""
-                  loading="lazy"
-                  className="w-full h-full object-cover transition duration-300 group-hover:scale-105"
-                />
-              </span>
+              {isOsmPlace(item) ? (
+                <span
+                  className="flex h-14 items-center px-3"
+                  style={{ backgroundColor: `${categoryColor(item.category)}1A` }}
+                >
+                  <span
+                    className="rounded-full px-2.5 py-1 text-xs font-semibold text-[#fff]"
+                    style={{ backgroundColor: categoryColor(item.category) }}
+                  >
+                    {categoryLabel(item.category)}
+                  </span>
+                </span>
+              ) : (
+                <span className="block aspect-[4/3] overflow-hidden bg-[#E8F0F3]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={venueCoverPhoto(item, useStorage)}
+                    alt=""
+                    loading="lazy"
+                    className="w-full h-full object-cover transition duration-300 group-hover:scale-105"
+                  />
+                </span>
+              )}
               <span className="block p-3 min-w-0">
                 <span className="block font-display text-base font-bold text-[#0B3A4A] leading-tight truncate">{item.title}</span>
                 <span className="block text-xs text-[#45636F] truncate mt-1">{item.location}</span>
@@ -149,6 +149,8 @@ export function VenueFeed({
           <p className="text-xs text-slate-400">Filtreleri değiştirmeyi veya aramayı temizlemeyi deneyin.</p>
         </div>
       )}
+
+      <PlacesMap items={filteredItems} allItems={items} />
 
       {/* Mekan Seçim Modalı */}
       <SelectVenueModal

@@ -33,6 +33,10 @@ public class Item {
     @Column(name = "map_url")
     private String mapUrl;
 
+    /** Harita konumu (WGS84). Bilinmiyorsa null; haritada gösterilmez. */
+    private Double lat;
+    private Double lng;
+
     @Column(name = "owner_handle")
     private String ownerHandle;
 
@@ -72,6 +76,10 @@ public class Item {
     public void setRating(String rating) { this.rating = rating; }
     public String getMapUrl() { return mapUrl; }
     public void setMapUrl(String mapUrl) { this.mapUrl = mapUrl; }
+    public Double getLat() { return lat; }
+    public void setLat(Double lat) { this.lat = lat; }
+    public Double getLng() { return lng; }
+    public void setLng(Double lng) { this.lng = lng; }
     public String getOwnerHandle() { return ownerHandle; }
     public void setOwnerHandle(String ownerHandle) { this.ownerHandle = ownerHandle; }
     public String getPhotosJson() { return photosJson; }

@@ -1,5 +1,7 @@
 package com.sinopcepte.catalog;
 
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -12,7 +14,7 @@ public record ItemRequest(
         @Pattern(regexp = "[a-z0-9][a-z0-9-]{0,63}", message = "id yalnız küçük harf, rakam ve tire içerebilir")
         String id,
         @NotBlank
-        @Pattern(regexp = Categories.REGEX, message = "category şunlardan biri olmalı: mekan, tekel, taksi, eczane, cicek")
+        @Pattern(regexp = Categories.REGEX, message = "category geçersiz")
         String category,
         @NotBlank @Size(max = 200) String title,
         @Size(max = 200) String badge,
@@ -21,5 +23,7 @@ public record ItemRequest(
         @Size(max = 32) String phone,
         @Size(max = 32) String wa,
         @Size(max = 8) String rating,
-        @Size(max = 1000) String mapUrl) {
+        @Size(max = 1000) String mapUrl,
+        @DecimalMin("-90") @DecimalMax("90") Double lat,
+        @DecimalMin("-180") @DecimalMax("180") Double lng) {
 }

@@ -106,17 +106,17 @@ class AdminFlowTest extends IntegrationTestBase {
 
             // Listede en sonda görünür
             JsonNode list = http.get("/api/items").json();
-            assertThat(list.size()).isEqualTo(16);
-            assertThat(list.get(15).get("id").asString()).isEqualTo(createdId);
-            assertThat(list.get(15).get("desc").asString()).isEqualTo("Test kartı");
-            assertThat(list.get(15).has("sortOrder")).isFalse();
+            assertThat(list.size()).isEqualTo(BASE_ITEM_COUNT + 1);
+            assertThat(list.get(BASE_ITEM_COUNT).get("id").asString()).isEqualTo(createdId);
+            assertThat(list.get(BASE_ITEM_COUNT).get("desc").asString()).isEqualTo("Test kartı");
+            assertThat(list.get(BASE_ITEM_COUNT).has("sortOrder")).isFalse();
             assertThat(ids(http.get("/api/items?category=tekel").json())).endsWith(createdId);
 
             // Güncelle
             TestHttp.Res updated = http.sendWithCsrf("PUT", "/api/admin/items/" + createdId, """
                     {"category":"tekel","title":"Gece Büfesi (Güncel)","rating":"4.7"}""");
             assertThat(updated.status()).as(updated.body()).isEqualTo(200);
-            JsonNode afterUpdate = http.get("/api/items").json().get(15);
+            JsonNode afterUpdate = http.get("/api/items").json().get(BASE_ITEM_COUNT);
             assertThat(afterUpdate.get("id").asString()).isEqualTo(createdId);
             assertThat(afterUpdate.get("title").asString()).isEqualTo("Gece Büfesi (Güncel)");
             assertThat(afterUpdate.get("rating").asString()).isEqualTo("4.7");
@@ -125,7 +125,7 @@ class AdminFlowTest extends IntegrationTestBase {
             TestHttp.Res bad = http.sendWithCsrf("PUT", "/api/admin/items/" + createdId,
                     "{\"category\":\"bar\",\"title\":\"Olmaz\"}");
             assertThat(bad.status()).isEqualTo(400);
-            assertThat(http.get("/api/items").json().get(15).get("title").asString()).isEqualTo("Gece Büfesi (Güncel)");
+            assertThat(http.get("/api/items").json().get(BASE_ITEM_COUNT).get("title").asString()).isEqualTo("Gece Büfesi (Güncel)");
 
             // Oturum açıkken CSRF başlığı olmadan yazma → 403
             TestHttp.Res noCsrf = http.send("DELETE", "/api/admin/items/" + createdId, null, null);
@@ -133,11 +133,11 @@ class AdminFlowTest extends IntegrationTestBase {
             TestHttp.Res noCsrfPost = http.send("POST", "/api/admin/items",
                     "{\"category\":\"mekan\",\"title\":\"CSRF'siz\"}", null);
             assertThat(noCsrfPost.status()).isEqualTo(403);
-            assertThat(items.count()).isEqualTo(16);
+            assertThat(items.count()).isEqualTo(BASE_ITEM_COUNT + 1);
 
             // Sil
             assertThat(http.sendWithCsrf("DELETE", "/api/admin/items/" + createdId, null).status()).isEqualTo(204);
-            assertThat(ids(http.get("/api/items").json())).doesNotContain(createdId).hasSize(15);
+            assertThat(ids(http.get("/api/items").json())).doesNotContain(createdId).hasSize(BASE_ITEM_COUNT);
             assertThat(http.sendWithCsrf("DELETE", "/api/admin/items/" + createdId, null).status()).isEqualTo(404);
             createdId = null;
         } finally {

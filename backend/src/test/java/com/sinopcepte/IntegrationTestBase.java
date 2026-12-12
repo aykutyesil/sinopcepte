@@ -27,6 +27,9 @@ public abstract class IntegrationTestBase {
     public static final String ADMIN_USER = "test-admin";
     public static final String ADMIN_PASS = "test-admin-parola-123";
 
+    /** Seed (15) + V94 OpenStreetMap yerleri (59) - V96 temizliği (3). */
+    public static final int BASE_ITEM_COUNT = 15 + 56;
+
     protected static final JsonMapper JSON = JsonMapper.builder().build();
 
     @LocalServerPort

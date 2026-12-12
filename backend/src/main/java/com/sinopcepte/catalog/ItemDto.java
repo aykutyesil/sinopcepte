@@ -17,10 +17,13 @@ public record ItemDto(
         String phone,
         String wa,
         String rating,
-        String mapUrl) {
+        String mapUrl,
+        Double lat,
+        Double lng) {
 
     public static ItemDto from(Item i) {
         return new ItemDto(i.getId(), i.getCategory(), i.getTitle(), i.getBadge(), i.getLocation(),
-                i.getDesc(), i.getPhone(), i.getWa(), i.getRating(), i.getMapUrl());
+                i.getDesc(), i.getPhone(), i.getWa(), i.getRating(), i.getMapUrl(),
+                i.getLat(), i.getLng());
     }
 }

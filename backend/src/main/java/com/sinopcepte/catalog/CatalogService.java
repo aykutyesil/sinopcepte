@@ -55,7 +55,7 @@ public class CatalogService {
         String mapUrl = d.getMapUrl() != null ? d.getMapUrl() : dto.mapUrl();
         String location = d.getAddress() != null ? "📍 " + d.getAddress() : dto.location();
         return new ItemDto(dto.id(), dto.category(), d.getName() + " (Sinop Merkez Nöbetçi)", dto.badge(),
-                location, dto.desc(), phone, wa, dto.rating(), mapUrl);
+                location, dto.desc(), phone, wa, dto.rating(), mapUrl, dto.lat(), dto.lng());
     }
 
     @Transactional(readOnly = true)
@@ -100,6 +100,8 @@ public class CatalogService {
         item.setWa(req.wa());
         item.setRating(req.rating());
         item.setMapUrl(req.mapUrl() == null || req.mapUrl().isBlank() ? null : req.mapUrl());
+        item.setLat(req.lat());
+        item.setLng(req.lng());
     }
 
     // ---- Etkinlikler (admin) ----

@@ -53,7 +53,7 @@ class LoginTest extends UserTestSupport {
                 .isEqualTo(403);
         assertThat(http.sendWithCsrf("DELETE", "/api/admin/items/m-1", null).status()).isEqualTo(403);
         assertThat(http.sendWithCsrf("PUT", "/api/admin/events/ev-1", "{\"title\":\"X\"}").status()).isEqualTo(403);
-        assertThat(http.get("/api/items").json().size()).isEqualTo(15);
+        assertThat(http.get("/api/items").json().size()).isEqualTo(BASE_ITEM_COUNT);
     }
 
     @Test

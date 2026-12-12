@@ -64,7 +64,7 @@ class AdminSecurityTest extends IntegrationTestBase {
         for (Call c : ADMIN_CALLS) {
             assertJson401(newClient().send(c.method(), c.path(), c.body(), null), c);
         }
-        assertThat(items.count()).isEqualTo(15);
+        assertThat(items.count()).isEqualTo(BASE_ITEM_COUNT);
         assertThat(events.count()).isEqualTo(4);
     }
 
@@ -76,7 +76,7 @@ class AdminSecurityTest extends IntegrationTestBase {
             assertThat(http.cookie("XSRF-TOKEN")).isNotBlank();
             assertJson401(http.sendWithCsrf(c.method(), c.path(), c.body()), c);
         }
-        assertThat(items.count()).isEqualTo(15);
+        assertThat(items.count()).isEqualTo(BASE_ITEM_COUNT);
         assertThat(events.count()).isEqualTo(4);
     }
 
@@ -102,7 +102,7 @@ class AdminSecurityTest extends IntegrationTestBase {
             TestHttp.Res res = http.sendWithCsrf(c.method(), c.path(), c.body());
             assertThat(res.status()).as("%s %s", c.method(), c.path()).isEqualTo(403);
         }
-        assertThat(items.count()).isEqualTo(15);
+        assertThat(items.count()).isEqualTo(BASE_ITEM_COUNT);
         assertThat(events.count()).isEqualTo(4);
     }
 }

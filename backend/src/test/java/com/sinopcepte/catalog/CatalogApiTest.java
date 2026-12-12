@@ -40,14 +40,15 @@ class CatalogApiTest extends IntegrationTestBase {
         assertThat(res.status()).isEqualTo(200);
         JsonNode body = res.json();
         assertThat(seed.size()).isEqualTo(15);
-        assertThat(ids(body)).containsExactlyElementsOf(ids(seed));
+        // Seed kartları başta; arkasından V94 OpenStreetMap yerleri gelir.
+        assertThat(ids(body).subList(0, seed.size())).containsExactlyElementsOf(ids(seed));
     }
 
     @Test
     void itemsEqualSeedFieldByFieldWhenNoPharmacyRecord() throws Exception {
         JsonNode seed = readSeed("items.json");
         JsonNode body = newClient().get("/api/items").json();
-        assertThat(body.size()).isEqualTo(seed.size());
+        assertThat(body.size()).isGreaterThan(seed.size());
         for (int i = 0; i < seed.size(); i++) {
             assertThat(body.get(i)).as("kart %s", seed.get(i).get("id").asString()).isEqualTo(seed.get(i));
         }
@@ -70,7 +71,7 @@ class CatalogApiTest extends IntegrationTestBase {
     @Test
     void categoryFilterKeepsSeedOrder() throws Exception {
         JsonNode seed = readSeed("items.json");
-        for (String cat : Categories.ALL) {
+        for (String cat : List.of("mekan", "tekel", "taksi", "eczane", "cicek")) {
             List<String> expected = new ArrayList<>();
             seed.forEach(n -> {
                 if (n.get("category").asString().equals(cat)) {
@@ -79,7 +80,7 @@ class CatalogApiTest extends IntegrationTestBase {
             });
             JsonNode body = newClient().get("/api/items?category=" + cat).json();
             assertThat(expected).as("seed'de %s var", cat).isNotEmpty();
-            assertThat(ids(body)).as("kategori %s", cat).containsExactlyElementsOf(expected);
+            assertThat(ids(body).subList(0, expected.size())).as("kategori %s", cat).containsExactlyElementsOf(expected);
         }
     }
 
@@ -94,5 +95,17 @@ class CatalogApiTest extends IntegrationTestBase {
     void pharmacyTodayIs404WhenNeverFetched() {
         TestHttp.Res res = newClient().get("/api/pharmacy/today");
         assertThat(res.status()).isEqualTo(404);
+    }
+
+    @Test
+    void osmPlacesHaveCoordinatesAndNewCategories() {
+        JsonNode gezi = newClient().get("/api/items?category=gezi").json();
+        assertThat(gezi.size()).isGreaterThan(5);
+        for (JsonNode n : gezi) {
+            assertThat(n.get("id").asString()).startsWith("osm-");
+            assertThat(n.get("lat").asDouble()).isBetween(41.9, 42.2);
+            assertThat(n.get("lng").asDouble()).isBetween(34.9, 35.3);
+        }
+        assertThat(newClient().get("/api/items?category=cocuk").json().size()).isGreaterThan(0);
     }
 }

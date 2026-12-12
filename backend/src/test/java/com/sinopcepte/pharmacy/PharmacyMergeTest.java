@@ -44,7 +44,7 @@ class PharmacyMergeTest extends IntegrationTestBase {
         JsonNode seed = readSeed("items.json");
 
         JsonNode e1 = null;
-        for (int i = 0; i < body.size(); i++) {
+        for (int i = 0; i < seed.size(); i++) {
             JsonNode n = body.get(i);
             assertThat(n.get("id").asString()).isEqualTo(seed.get(i).get("id").asString());
             if (n.get("id").asString().equals("e-1")) {

@@ -1,6 +1,8 @@
 // API sözleşmesindeki şekiller (backend seed JSON ile birebir alan adları).
 
-export type ItemCategory = "mekan" | "tekel" | "taksi" | "eczane" | "cicek";
+export type ItemCategory =
+  | "mekan" | "tekel" | "taksi" | "eczane" | "cicek"
+  | "yemek" | "kahvalti" | "kahve" | "cocuk" | "plaj" | "gezi";
 
 /** Sol menüdeki filtreler: `all` + `okeye4` + `itiraf` + `etkinlik` + `ilan` + `kampus` + item kategorileri. */
 export type FeedFilter = "all" | "okeye4" | "itiraf" | "etkinlik" | "ilan" | "kampus" | "dolmus" | "isler" | ItemCategory;
@@ -33,6 +35,9 @@ export interface Item {
   wa: string;
   rating?: string | number | null;
   mapUrl?: string | null;
+  /** Harita konumu; bilinmiyorsa yok. */
+  lat?: number | null;
+  lng?: number | null;
 }
 
 export interface LiveEvent {
