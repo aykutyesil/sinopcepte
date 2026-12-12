@@ -1,0 +1,189 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { Item } from "@/lib/types";
+import { categoryColor, categoryLabel, hasLocation } from "@/lib/places";
+import { venueHref } from "@/lib/venue-profile";
+import { DEFAULT_VIEW, LAND_PATH, project } from "@/lib/sinop-map";
+
+type View = [number, number, number, number];
+
+const LABELS: { text: string; lat: number; lng: number; sea?: boolean; size?: number }[] = [
+  { text: "Karadeniz", lat: 42.062, lng: 35.13, sea: true, size: 22 },
+  { text: "Akliman", lat: 42.043, lng: 35.06, sea: true },
+  { text: "Boztepe", lat: 42.03, lng: 35.195 },
+  { text: "Sinop", lat: 42.021, lng: 35.135, size: 18 },
+  { text: "Liman", lat: 42.0175, lng: 35.158, sea: true },
+];
+
+/** Pinleri kapsayan görünüm; çok yakın pinlerde bile en az 140 birim genişlik bırakır. */
+function fitView(all: [number, number][]): View {
+  // Şehirden çok uzak tek tük yerler görünümü küçültmesin: varsayılan çerçevenin çevresindekileri al.
+  const [dx, dy, dw, dh] = DEFAULT_VIEW;
+  const near = all.filter(([x, y]) => x > dx - 60 && x < dx + dw + 60 && y > dy - 60 && y < dy + dh + 60);
+  const points = near.length > 0 ? near : all;
+  if (points.length === 0) return DEFAULT_VIEW;
+  const xs = points.map((p) => p[0]);
+  const ys = points.map((p) => p[1]);
+  const pad = 40;
+  let x0 = Math.min(...xs) - pad;
+  const x1 = Math.max(...xs) + pad;
+  let y0 = Math.min(...ys) - pad;
+  const y1 = Math.max(...ys) + pad;
+  const ratio = DEFAULT_VIEW[2] / DEFAULT_VIEW[3];
+  let w = Math.max(x1 - x0, 140);
+  const h = Math.max(y1 - y0, w / ratio);
+  w = Math.max(w, h * ratio);
+  const cx = (x0 + x1) / 2;
+  const cy = (y0 + y1) / 2;
+  x0 = cx - w / 2;
+  y0 = cy - h / 2;
+  return [x0, y0, w, h];
+}
+
+function useAnimatedView(target: View): View {
+  const [view, setView] = useState<View>(target);
+  const from = useRef<View>(target);
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const start = performance.now();
+    const a = from.current;
+    const dur = reduce ? 0 : 700;
+    let raf = 0;
+    const step = (t: number) => {
+      const k = dur === 0 ? 1 : Math.min(1, (t - start) / dur);
+      const e = 1 - Math.pow(1 - k, 3);
+      const v = a.map((n, i) => n + (target[i] - n) * e) as View;
+      from.current = v;
+      setView(v);
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [target.join(",")]);
+  return view;
+}
+
+/** Sinop'un çizim haritası: gerçek kıyı çizgisi, kategori renginde pinler. */
+export function SinopMap({ items, allItems }: { items: readonly Item[]; allItems: readonly Item[] }) {
+  const located = useMemo(
+    () => items.filter(hasLocation).map((it) => ({ it, p: project(it.lat, it.lng) })),
+    [items],
+  );
+  const target = useMemo(() => fitView(located.map((l) => l.p)), [located]);
+  const view = useAnimatedView(target);
+  const key = located.map((l) => l.it.id).join(",");
+  // Seçim, süzme değişince kendiliğinden düşer (seçim hangi listeye aitse onunla saklanır).
+  const [pick, setPick] = useState<{ key: string; id: string } | null>(null);
+  const selected = pick?.key === key ? pick.id : null;
+  const setSelected = (id: string | null) => setPick(id ? { key, id } : null);
+  const sel = located.find((l) => l.it.id === selected) ?? null;
+  const unit = view[2] / 700; // pin ve yazı boyutu yakınlaşmada sabit görünsün
+
+  return (
+    <section className="space-y-2">
+      <div className="flex items-baseline justify-between gap-2">
+        <h2 className="font-display font-bold text-lg text-[#0B3A4A]">Haritada</h2>
+        <span className="text-xs text-[#45636F]">{located.length} yer işaretli</span>
+      </div>
+
+      <div className="relative overflow-hidden rounded-2xl border border-[#D6E4EA] bg-[#BFE3EE]">
+        <svg
+          viewBox={view.join(" ")}
+          className="block w-full aspect-[5/3] select-none"
+          role="img"
+          aria-label="Sinop haritası"
+          onClick={() => setSelected(null)}
+        >
+          <defs>
+            <pattern id="waves" width="60" height="24" patternUnits="userSpaceOnUse">
+              <path d="M0 12 q15 -8 30 0 t30 0" fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="1.5" />
+            </pattern>
+          </defs>
+
+          <rect x="-400" y="-400" width="2000" height="1800" fill="#BFE3EE" />
+          <g className="sinop-waves">
+            <rect x="-400" y="-400" width="2000" height="1800" fill="url(#waves)" />
+          </g>
+
+          {/* Kıyı gölgesi + kara */}
+          <path d={LAND_PATH} fill="#E2D3AE" transform="translate(3 4)" />
+          <path d={LAND_PATH} fill="#F6EEDB" stroke="#0B3A4A" strokeWidth={1.6 * unit} strokeLinejoin="round" />
+
+          {LABELS.map((l) => {
+            const [x, y] = project(l.lat, l.lng);
+            return (
+              <text
+                key={l.text}
+                x={x}
+                y={y}
+                textAnchor="middle"
+                fontSize={(l.size ?? 14) * unit}
+                fill={l.sea ? "#1F6F8B" : "#8A6A3B"}
+                fontStyle={l.sea ? "italic" : "normal"}
+                fontWeight={600}
+                letterSpacing={l.sea ? 2 * unit : 0}
+                className="font-display pointer-events-none"
+              >
+                {l.text}
+              </text>
+            );
+          })}
+
+          {/* Liman teknesi */}
+          {(() => {
+            const [bx, by] = project(42.0185, 35.153);
+            return (
+              <g transform={`translate(${bx} ${by}) scale(${unit})`} className="pointer-events-none">
+                <g className="sinop-boat">
+                  <path d="M-10 0 h20 l-4 5 h-12 z" fill="#C8352B" />
+                  <path d="M0 0 v-12 l7 10 z" fill="#fff" stroke="#0B3A4A" strokeWidth="0.8" />
+                </g>
+              </g>
+            );
+          })()}
+
+          {located.map(({ it, p }, i) => {
+            const color = categoryColor(it.category);
+            const active = it.id === selected;
+            return (
+              <g
+                key={it.id}
+                transform={`translate(${p[0]} ${p[1]}) scale(${unit * (active ? 1.35 : 1)})`}
+                className="cursor-pointer"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelected(it.id);
+                }}
+                role="button"
+                aria-label={it.title}
+              >
+                <g className="sinop-pin" style={{ animationDelay: `${Math.min(i, 30) * 25}ms` }}>
+                  <ellipse cx="0" cy="0" rx="5" ry="2" fill="#0B3A4A" opacity="0.25" />
+                  <path d="M0 0 C-7 -9 -9 -13 -9 -17 A9 9 0 1 1 9 -17 C9 -13 7 -9 0 0 Z" fill={color} stroke="#fff" strokeWidth="1.5" />
+                  <circle cx="0" cy="-17" r="3.2" fill="#fff" />
+                </g>
+              </g>
+            );
+          })}
+        </svg>
+
+        {sel && (
+          <div className="absolute left-3 top-3 z-10 w-60 max-w-[calc(100%-1.5rem)] rounded-xl border border-[#D6E4EA] bg-[#FFFFFF] p-3 shadow-lg">
+            <span className="block text-xs font-semibold" style={{ color: categoryColor(sel.it.category) }}>
+              {categoryLabel(sel.it.category)}
+            </span>
+            <span className="mt-0.5 block font-display font-bold text-[#0B3A4A] leading-snug">{sel.it.title}</span>
+            <Link href={venueHref(sel.it.id, allItems)} className="mt-2 inline-block text-xs font-semibold text-[#C8352B] hover:underline">
+              Ayrıntıları gör
+            </Link>
+          </div>
+        )}
+
+        <span className="absolute bottom-1.5 right-2 text-[10px] text-[#1F6F8B]/80">Kıyı verisi © OpenStreetMap</span>
+      </div>
+    </section>
+  );
+}

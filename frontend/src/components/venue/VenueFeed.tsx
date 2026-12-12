@@ -9,7 +9,7 @@ import { venueCoverPhoto, venueHref } from "@/lib/venue-profile";
 import { CheckInModal } from "@/components/CheckInModal";
 import { useFeatures } from "@/hooks/useFeatures";
 import { SelectVenueModal } from "./SelectVenueModal";
-import { PlacesMap } from "./PlacesMap";
+import { SinopMap } from "./SinopMap";
 import { PLACE_CATEGORIES, categoryColor, categoryLabel, isOsmPlace, type PlaceCategory } from "@/lib/places";
 
 type VenueSubFilter = "all" | PlaceCategory;
@@ -150,7 +150,7 @@ export function VenueFeed({
         </div>
       )}
 
-      <PlacesMap items={filteredItems} allItems={items} />
+      <SinopMap items={filteredItems} allItems={items} />
 
       {/* Mekan Seçim Modalı */}
       <SelectVenueModal

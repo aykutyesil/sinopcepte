@@ -263,3 +263,11 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Sinop çizim haritası: dalgalar akar, tekne sallanır, pinler düşer. */
+.sinop-waves { animation: sinopWaves 9s linear infinite; }
+@keyframes sinopWaves { to { transform: translateX(60px); } }
+.sinop-boat { animation: sinopBoat 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+@keyframes sinopBoat { 0%, 100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(4deg) translateY(1.5px); } }
+.sinop-pin { animation: sinopPin 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@keyframes sinopPin { from { transform: translateY(-28px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
