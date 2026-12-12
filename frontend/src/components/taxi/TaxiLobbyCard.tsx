@@ -82,7 +82,7 @@ export function TaxiLobbyCard({
   });
 
   return (
-    <article className="rounded-xl border border-slate-800/80 bg-[#111318] hover:border-slate-700 p-4 sm:p-5 transition flex flex-col justify-between gap-4">
+    <article className="rounded-xl border border-slate-800/80 bg-[#12212b] hover:border-slate-700 p-4 sm:p-5 transition flex flex-col justify-between gap-4">
       {/* Üst Kısım: Rota ve Durum Rozeti */}
       <div>
         <div className="flex items-start justify-between gap-3 mb-3">

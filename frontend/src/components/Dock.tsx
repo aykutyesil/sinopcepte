@@ -1,8 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { BrandMark } from "./BrandMark";
 import { avatarEmoji } from "@/lib/avatars";
-import type { AuthUser, FeedFilter } from "@/lib/types";
+import { useState } from "react";
+import type { AuthUser, FeedFilter, LiveEvent } from "@/lib/types";
+import { sortEventsNewestFirst } from "@/lib/feed";
+import { EventCard } from "./EventCard";
 import { isAdmin as hasAdminRole, logout } from "@/lib/client-api";
 import { useSecretClick } from "@/hooks/useSecretClick";
 import { useNotifications } from "@/hooks/useNotifications";
@@ -11,11 +15,12 @@ import { useNotifications } from "@/hooks/useNotifications";
 
 const NAV: { filter: FeedFilter; icon: string; label: string; badge?: string }[] = [
   { filter: "mekan", icon: "🍸", label: "Mekan Rehberi", badge: "ANA" },
-  { filter: "itiraf", icon: "🤫", label: "Gece İtirafları", badge: "CANLI" },
+  { filter: "itiraf", icon: "🤫", label: "Akış", badge: "CANLI" },
   { filter: "okeye4", icon: "🀄", label: "Okeye 4. Masaları" },
   { filter: "ilan", icon: "🏷️", label: "2. El & Öğrenci Pazarı" },
   { filter: "kampus", icon: "🎓", label: "SNÜ Kampüs & Notlar", badge: "YENİ" },
   { filter: "dolmus", icon: "🚐", label: "Dolmuş Saatleri", badge: "YENİ" },
+  { filter: "isler", icon: "💼", label: "İş İlanları & Usta", badge: "YENİ" },
   { filter: "kesfet", icon: "🌟", label: "Özellikler & Rehber" },
 ];
 
@@ -34,7 +39,9 @@ export function Dock({
   onSecretTrigger,
   onOpenNotifications,
   me,
+  events = [],
 }: {
+  events?: readonly LiveEvent[];
   filter: FeedFilter;
   onFilter: (f: FeedFilter) => void;
   onSecretTrigger: () => void;
@@ -48,7 +55,7 @@ export function Dock({
   const { unreadCount } = useNotifications();
 
   return (
-    <aside className="w-14 sm:w-20 md:w-60 shrink-0 border-r border-slate-800/80 bg-[#090a0f] p-1.5 xs:p-2 sm:p-4 flex flex-col justify-between sticky top-0 h-screen self-start overflow-y-auto no-scrollbar z-30">
+    <aside className="w-14 sm:w-20 md:w-60 shrink-0 border-r border-slate-800/80 bg-[#0a141b] p-1.5 xs:p-2 sm:p-4 flex flex-col justify-between sticky top-0 h-screen self-start overflow-y-auto no-scrollbar z-30">
       <div>
         {/* Marka / Logo (Admin için tek tık, diğerleri için 3 Tık) */}
         <div
@@ -57,9 +64,7 @@ export function Dock({
           title={isAdmin ? "Yönetim Panelini Aç (Tek Tık)" : "SinopCepte Yönetici Girişi İçin 3 Tık"}
           data-testid="secret-logo"
         >
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-tr from-rose-500 via-purple-600 to-cyan-500 flex items-center justify-center font-black text-white text-base sm:text-lg shadow-md shrink-0">
-            📡
-          </div>
+          <BrandMark size={40} className="w-9 h-9 sm:w-10 sm:h-10 shadow-md" />
           <div className="hidden md:block">
             <span className="text-lg font-black tracking-tight text-slate-900 dark:text-white font-display">
               Sinop<span className="text-rose-500">Cepte</span>
@@ -126,6 +131,8 @@ export function Dock({
             </button>
           ))}
         </nav>
+
+        <LiveEventsList events={events} />
       </div>
 
       {/* Alt Araçlar: Hesap */}
@@ -176,7 +183,7 @@ function AccountButton({ me }: { me: AuthUser | null | undefined }) {
       <div className="flex items-center gap-1">
         <Link
           href="/profil"
-          className="flex-1 min-w-0 p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#0b0e1e] dark:hover:bg-slate-800 text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white text-[10px] font-bold flex items-center justify-center gap-1 transition border border-slate-200 dark:border-slate-800/80"
+          className="flex-1 min-w-0 p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#0e1b24] dark:hover:bg-slate-800 text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white text-[10px] font-bold flex items-center justify-center gap-1 transition border border-slate-200 dark:border-slate-800/80"
           title="Profil Ayarlarını Düzenle"
         >
           <span>⚙️</span>
@@ -185,7 +192,7 @@ function AccountButton({ me }: { me: AuthUser | null | undefined }) {
         <button
           type="button"
           onClick={handleSwitchUser}
-          className="p-1.5 rounded-xl bg-slate-100 hover:bg-rose-100 dark:bg-[#0b0e1e] dark:hover:bg-rose-950/40 text-slate-600 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-300 text-[10px] font-bold flex items-center justify-center gap-1 transition border border-slate-200 dark:border-slate-800/80"
+          className="p-1.5 rounded-xl bg-slate-100 hover:bg-rose-100 dark:bg-[#0e1b24] dark:hover:bg-rose-950/40 text-slate-600 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-300 text-[10px] font-bold flex items-center justify-center gap-1 transition border border-slate-200 dark:border-slate-800/80"
           title="Oturumu Kapat ve Farklı Kullanıcıya Geç"
         >
           <span>🚪</span>
@@ -193,5 +200,57 @@ function AccountButton({ me }: { me: AuthUser | null | undefined }) {
         </button>
       </div>
     </div>
+  );
+}
+
+/** Sol menüde sade "Canlı Akış": yalnız etkinlik adı + tarih; tıklayınca detay penceresi. */
+function LiveEventsList({ events }: { events: readonly LiveEvent[] }) {
+  const [open, setOpen] = useState<LiveEvent | null>(null);
+  if (events.length === 0) return null;
+  const list = sortEventsNewestFirst(events);
+  return (
+    <section className="hidden md:block mt-5 pt-4 border-t border-slate-800/80" data-testid="live-events">
+      <h2 className="px-2 mb-2 text-[11px] font-bold text-slate-400 flex items-center gap-1.5">
+        <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
+        Canlı Akış
+      </h2>
+      <ul className="space-y-0.5">
+        {list.map((ev) => (
+          <li key={ev.id}>
+            <button
+              type="button"
+              onClick={() => setOpen(ev)}
+              className="w-full text-left px-2 py-1.5 rounded-lg hover:bg-slate-900 transition"
+            >
+              <span className="block text-xs font-semibold text-slate-200 truncate">{ev.title}</span>
+              <span className="block text-[10px] font-mono text-slate-500 truncate">
+                {ev.date} · {ev.venue}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {open && (
+        <div
+          className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4"
+          onClick={() => setOpen(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={open.title}
+        >
+          <div className="w-full max-w-md relative" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              onClick={() => setOpen(null)}
+              className="absolute -top-9 right-0 text-slate-300 hover:text-white text-sm"
+              aria-label="Kapat"
+            >
+              ✕ Kapat
+            </button>
+            <EventCard ev={open} />
+          </div>
+        </div>
+      )}
+    </section>
   );
 }

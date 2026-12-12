@@ -138,7 +138,7 @@ export function ConfessionCard({
   return (
     <article
       data-testid="confession-card"
-      className="p-4 sm:p-5 rounded-xl bg-[#111318] border border-slate-800/80 hover:border-slate-700 transition space-y-3 relative overflow-hidden"
+      className="p-4 sm:p-5 rounded-xl bg-[#12212b] border border-slate-800/80 hover:border-slate-700 transition space-y-3 relative overflow-hidden"
     >
       {/* Üst Başlık & Anonim Kimlik */}
       <div className="flex items-start justify-between gap-3">

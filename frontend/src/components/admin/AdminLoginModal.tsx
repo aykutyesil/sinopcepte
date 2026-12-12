@@ -37,7 +37,7 @@ export function AdminLoginModal({ onClose, onSuccess }: { onClose: () => void; o
 
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
-      <div className="bg-[#0f1428] border border-slate-800 rounded-3xl max-w-sm w-full p-6 space-y-4">
+      <div className="bg-[#12212b] border border-slate-800 rounded-3xl max-w-sm w-full p-6 space-y-4">
         <div className="flex justify-between items-center">
           <h3 className="font-bold text-base text-white">Yönetici Girişi</h3>
           <button type="button" onClick={onClose} className="text-slate-400 hover:text-white text-lg" aria-label="Kapat">
@@ -52,7 +52,7 @@ export function AdminLoginModal({ onClose, onSuccess }: { onClose: () => void; o
           placeholder="Kullanıcı adı"
           autoComplete="username"
           autoFocus
-          className="w-full bg-[#070914] border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-hidden focus:border-rose-500"
+          className="w-full bg-[#0a141b] border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-hidden focus:border-rose-500"
         />
         <div className="relative">
           <input
@@ -62,7 +62,7 @@ export function AdminLoginModal({ onClose, onSuccess }: { onClose: () => void; o
             onKeyDown={onKey}
             placeholder="Şifrenizi yazın"
             autoComplete="current-password"
-            className="w-full bg-[#070914] border border-slate-800 rounded-xl px-4 py-2.5 pr-10 text-sm text-white focus:outline-hidden focus:border-rose-500"
+            className="w-full bg-[#0a141b] border border-slate-800 rounded-xl px-4 py-2.5 pr-10 text-sm text-white focus:outline-hidden focus:border-rose-500"
           />
           <button
             type="button"

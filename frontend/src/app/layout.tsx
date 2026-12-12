@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Onest } from "next/font/google";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const onest = Onest({
+  variable: "--font-onest",
   subsets: ["latin", "latin-ext"],
-  // Legacy 400–900 istiyordu ama Google Fonts bu ailede en çok 800 sunuyor (ölçüldü: legacy
-  // isteğine 400–800 @font-face döndü). `font-black` (900) her iki sürümde de 800 yüzüyle çizilir.
   weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin", "latin-ext"],
+  weight: ["500", "700", "800"],
   display: "swap",
 });
 
@@ -17,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="tr" className={`dark ${jakarta.variable}`} suppressHydrationWarning>
+    <html lang="tr" className={`dark ${onest.variable} ${bricolage.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -25,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="bg-[#090a0f] text-slate-100 font-sans antialiased selection:bg-rose-500 selection:text-white min-h-screen overflow-x-clip w-full max-w-full">
+      <body className="bg-[#0a141b] text-slate-100 font-sans antialiased selection:bg-rose-500 selection:text-slate-950 min-h-screen overflow-x-clip w-full max-w-full">
         {children}
       </body>
     </html>

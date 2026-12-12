@@ -14,7 +14,7 @@ export function FeaturesHub({
   return (
     <div className="space-y-4">
       {/* Başlık Banner */}
-      <section className="rounded-xl bg-[#111318] border border-slate-800/80 p-4 sm:p-5 space-y-2">
+      <section className="rounded-xl bg-[#12212b] border border-slate-800/80 p-4 sm:p-5 space-y-2">
         <h2 className="text-base sm:text-xl font-bold text-white font-display tracking-tight">
           SinopCepte Özellikler &amp; Şehir Rehberi
         </h2>
@@ -26,7 +26,7 @@ export function FeaturesHub({
       {/* 6 Büyük Modül Kartları */}
       <div className="grid gap-3 sm:grid-cols-2">
         {/* 1. Mekan Rehberi */}
-        <div className="p-4 sm:p-5 rounded-xl bg-[#111318] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between space-y-3">
+        <div className="p-4 sm:p-5 rounded-xl bg-[#12212b] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between space-y-3">
           <div className="space-y-1.5">
             <span className="text-[10px] font-mono text-slate-500 font-semibold tracking-wider">01 / MEKANLAR</span>
             <h3 className="text-sm sm:text-base font-bold text-white">Mekan Rehberi &amp; Swarm Check-In</h3>
@@ -45,7 +45,7 @@ export function FeaturesHub({
         </div>
 
         {/* 2. Gece İtirafları */}
-        <div className="p-4 sm:p-5 rounded-xl bg-[#111318] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between space-y-3">
+        <div className="p-4 sm:p-5 rounded-xl bg-[#12212b] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between space-y-3">
           <div className="space-y-1.5">
             <span className="text-[10px] font-mono text-slate-500 font-semibold tracking-wider">02 / SOSYAL</span>
             <h3 className="text-sm sm:text-base font-bold text-white">Gizli Gece &amp; Kampüs İtirafları</h3>
@@ -64,7 +64,7 @@ export function FeaturesHub({
         </div>
 
         {/* 3. Okeye 4. Aranıyor */}
-        <div className="p-4 sm:p-5 rounded-xl bg-[#111318] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between space-y-3">
+        <div className="p-4 sm:p-5 rounded-xl bg-[#12212b] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between space-y-3">
           <div className="space-y-1.5">
             <span className="text-[10px] font-mono text-slate-500 font-semibold tracking-wider">03 / OYUNLAR</span>
             <h3 className="text-sm sm:text-base font-bold text-white">Okeye 4. Aranıyor &amp; Oyun Masaları</h3>
@@ -83,7 +83,7 @@ export function FeaturesHub({
         </div>
 
         {/* 4. 2. El & Öğrenci Pazarı */}
-        <div className="p-4 sm:p-5 rounded-xl bg-[#111318] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between space-y-3">
+        <div className="p-4 sm:p-5 rounded-xl bg-[#12212b] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between space-y-3">
           <div className="space-y-1.5">
             <span className="text-[10px] font-mono text-slate-500 font-semibold tracking-wider">04 / PAZAR</span>
             <h3 className="text-sm sm:text-base font-bold text-white">2. El &amp; Öğrenci Paylaşım Pazarı</h3>
@@ -102,7 +102,7 @@ export function FeaturesHub({
         </div>
 
         {/* 5. SNÜ Notlar */}
-        <div className="p-4 sm:p-5 rounded-xl bg-[#111318] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between space-y-3">
+        <div className="p-4 sm:p-5 rounded-xl bg-[#12212b] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between space-y-3">
           <div className="space-y-1.5">
             <span className="text-[10px] font-mono text-slate-500 font-semibold tracking-wider">05 / KAMPÜS</span>
             <h3 className="text-sm sm:text-base font-bold text-white">SNÜ Kampüs &amp; Sınav Notları</h3>
@@ -121,7 +121,7 @@ export function FeaturesHub({
         </div>
 
         {/* 6. Ortak Taksi */}
-        <div className="p-4 sm:p-5 rounded-xl bg-[#111318] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between space-y-3">
+        <div className="p-4 sm:p-5 rounded-xl bg-[#12212b] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between space-y-3">
           <div className="space-y-1.5">
             <span className="text-[10px] font-mono text-amber-400 font-semibold tracking-wider">06 / TAKSİ</span>
             <h3 className="text-sm sm:text-base font-bold text-white">🚖 Canlı Ortak Taksi Lobisi</h3>
@@ -142,7 +142,7 @@ export function FeaturesHub({
 
       {/* Giriş & Kayıt Çağrısı (Misafirler için) */}
       {!me && (
-        <section className="p-5 sm:p-6 rounded-xl bg-[#111318] border border-slate-800/80 text-center space-y-3">
+        <section className="p-5 sm:p-6 rounded-xl bg-[#12212b] border border-slate-800/80 text-center space-y-3">
           <h3 className="font-bold text-base text-white">Tüm Özellikleri Kullanmak İçin Üye Ol</h3>
           <p className="text-xs text-slate-400 max-w-md mx-auto">
             Check-in yapmak, masa açmak, itiraf paylaşmak ve ilan vermek için hesabını saniyeler içinde oluştur.

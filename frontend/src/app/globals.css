@@ -8,13 +8,59 @@
   /* Legacy tailwind.config: screens.xs = 400px (25rem; v4 kırılımları rem ile sıralar). */
   --breakpoint-xs: 25rem;
 
-  /* Legacy: sans = "Plus Jakarta Sans", sans-serif (next/font ile yüklenir). */
-  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  /* Yazı: başlıklar Bricolage Grotesque, gövde Onest (next/font, layout.tsx). Küçük veri
+     etiketleri ayrı mono yüz yerine gövde yazısının sabit genişlikli rakamlarıyla çizilir. */
+  --font-sans: var(--font-onest), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-onest), sans-serif;
+  --font-mono: var(--font-onest), system-ui, sans-serif;
 
-  /* Legacy: display = "Cabinet Grotesk", sans-serif. Cabinet Grotesk Google Fonts'ta yok
-     (css2 API 400 döner; birleşik istekte 0 @font-face). Legacy sayfa bu yüzden genel
-     `sans-serif` yedeğine düşüyor; aynı yığını birebir koruyoruz. */
-  --font-display: "Cabinet Grotesk", sans-serif;
+  /* "Karadeniz gecesi" paleti: Tailwind ölçekleri burada yeniden tanımlanır, bileşenlerdeki
+     sınıflar değişmeden yeni temaya geçer. slate = deniz mürekkebi nötrleri, rose = iskele
+     lambası sarısı (ana vurgu), purple = deniz yeşili, cyan = açık deniz mavisi. */
+  --color-slate-50: #F2F6F7;
+  --color-slate-100: #E3EBEE;
+  --color-slate-200: #C9D6DB;
+  --color-slate-300: #A6B8BF;
+  --color-slate-400: #8098A2;
+  --color-slate-500: #607A85;
+  --color-slate-600: #48606B;
+  --color-slate-700: #344A55;
+  --color-slate-800: #243843;
+  --color-slate-900: #172832;
+  --color-slate-950: #0E1A22;
+  --color-rose-50: #FFF8EB;
+  --color-rose-100: #FDEDC8;
+  --color-rose-200: #FAD98E;
+  --color-rose-300: #F5C25A;
+  --color-rose-400: #EDAE3B;
+  --color-rose-500: #E39A22;
+  --color-rose-600: #B5700F;
+  --color-rose-700: #93570C;
+  --color-rose-800: #76450F;
+  --color-rose-900: #603912;
+  --color-rose-950: #341C06;
+  --color-purple-50: #EAFBF7;
+  --color-purple-100: #CDF4EA;
+  --color-purple-200: #9FE8D6;
+  --color-purple-300: #6DD6BF;
+  --color-purple-400: #46C2AA;
+  --color-purple-500: #2FA892;
+  --color-purple-600: #228777;
+  --color-purple-700: #1E6C61;
+  --color-purple-800: #1C564F;
+  --color-purple-900: #1A4842;
+  --color-purple-950: #0A2925;
+  --color-cyan-50: #EDF8FC;
+  --color-cyan-100: #D2EEF7;
+  --color-cyan-200: #A8DDEE;
+  --color-cyan-300: #76C6E0;
+  --color-cyan-400: #4AABCC;
+  --color-cyan-500: #2F8FB2;
+  --color-cyan-600: #277395;
+  --color-cyan-700: #255E7A;
+  --color-cyan-800: #244E64;
+  --color-cyan-900: #214254;
+  --color-cyan-950: #132A38;
 }
 
 /* Tailwind v3 preflight varsayılanlarını geri getir (legacy CDN v3 kullanıyordu):
@@ -35,8 +81,9 @@ body {
   overflow-x: clip;
   max-width: 100vw;
   width: 100%;
-  background-color: #090a0f;
-  color: #f1f5f9;
+  background-color: #0a141b;
+  color: #e8eef0;
+  font-variant-numeric: tabular-nums;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -48,7 +95,7 @@ body {
 }
 
 .story-ring {
-  background: linear-gradient(45deg, #f43f5e, #a855f7, #06b6d4);
+  background: linear-gradient(45deg, #e39a22, #2fa892, #2f8fb2);
   padding: 2px;
   border-radius: 9999px;
 }
@@ -69,4 +116,13 @@ body {
   100% {
     transform: rotate(360deg);
   }
+}
+
+/* Klavye odağı her yerde görünür (iskele sarısı). */
+:focus-visible {
+  outline: 2px solid #e39a22;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

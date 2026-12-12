@@ -1,6 +1,10 @@
 spring:
   application:
     name: sinopcepte-backend
+  session:
+    # Oturumlar PostgreSQL'de: backend yeniden başlayınca kullanıcılar çıkış yapmaz.
+    jdbc:
+      initialize-schema: never   # tablolar Flyway V80 ile kurulur
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/sinopcepte}
     username: ${DB_USERNAME:sinopcepte}
@@ -25,8 +29,10 @@ server:
   forward-headers-strategy: native
   servlet:
     session:
-      timeout: 8h
+      timeout: 30d
       cookie:
+        name: JSESSIONID      # Spring Session varsayılanı SESSION; eski adı koru
+        max-age: 30d          # tarayıcı kapanınca da oturum kalır
         http-only: true
         same-site: lax
         secure: ${SESSION_COOKIE_SECURE:false}   # HTTPS arkasında true yapın

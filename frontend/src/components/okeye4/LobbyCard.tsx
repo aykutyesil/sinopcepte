@@ -72,7 +72,7 @@ export function LobbyCard({
   }, [lobby]);
 
   return (
-    <article className="rounded-xl p-4 sm:p-5 bg-[#111318] border border-slate-800/80 hover:border-slate-700 transition relative overflow-hidden group">
+    <article className="rounded-xl p-4 sm:p-5 bg-[#12212b] border border-slate-800/80 hover:border-slate-700 transition relative overflow-hidden group">
       {/* Üst Kategori ve Durum Şeridi */}
       <div className="flex items-center justify-between gap-2 mb-3">
         <div className="flex items-center gap-1.5 flex-wrap">
@@ -110,7 +110,7 @@ export function LobbyCard({
       </h3>
 
       {/* Masa Notu / Host Mesajı */}
-      <div className="mt-2.5 p-3 rounded-2xl bg-[#070914] border border-slate-800/90 text-xs text-slate-300 relative">
+      <div className="mt-2.5 p-3 rounded-2xl bg-[#0a141b] border border-slate-800/90 text-xs text-slate-300 relative">
         <div className="flex items-center gap-2 mb-1">
           <Link
             href={`/u/${lobby.host.handle}`}

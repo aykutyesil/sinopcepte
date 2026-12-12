@@ -1,0 +1,301 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { avatarEmoji } from "@/lib/avatars";
+import { timeAgo } from "@/lib/jobs";
+import {
+  POST_MAX,
+  createPost,
+  deletePost,
+  fetchPosts,
+  fetchReplies,
+  replyToPost,
+  toggleLike,
+  toggleRepost,
+  type Post,
+} from "@/lib/posts";
+import type { AuthUser } from "@/lib/types";
+
+/** Twitter tarzı akış: üstte yazma kutusu, altında zaman sıralı isimli gönderiler. */
+export function PostsFeed({ me }: { me?: AuthUser | null }) {
+  const [posts, setPosts] = useState<Post[] | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const [body, setBody] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = useCallback(() => {
+    fetchPosts()
+      .then((p) => {
+        setPosts(p);
+        setLoadError(false);
+      })
+      .catch(() => setLoadError(true));
+  }, []);
+
+  useEffect(load, [load]);
+
+  const left = POST_MAX - body.length;
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!body.trim() || busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const p = await createPost(body.trim());
+      setPosts((prev) => [p, ...(prev ?? [])]);
+      setBody("");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gönderi paylaşılamadı.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const remove = async (id: string) => {
+    try {
+      await deletePost(id);
+      setPosts((prev) => (prev ?? []).filter((p) => p.id !== id));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gönderi silinemedi.");
+    }
+  };
+
+  return (
+    <div className="border border-slate-800/80 rounded-xl overflow-hidden bg-[#12212b]">
+      {me ? (
+        <form onSubmit={submit} className="flex gap-3 p-3 sm:p-4 border-b border-slate-800/80">
+          <div className="w-10 h-10 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-lg shrink-0">
+            {avatarEmoji(me.avatar)}
+          </div>
+          <div className="flex-1 min-w-0">
+            <label htmlFor="post-body" className="sr-only">
+              Gönderi yaz
+            </label>
+            <textarea
+              id="post-body"
+              rows={2}
+              maxLength={POST_MAX}
+              value={body}
+              onChange={(e) => setBody(e.target.value)}
+              placeholder="Napisin la?"
+              className="w-full bg-transparent text-lg text-white placeholder-slate-500 focus:outline-hidden resize-none pt-1.5"
+            />
+            {error && <p className="text-xs text-rose-300 mb-1.5">{error}</p>}
+            <div className="flex items-center justify-end gap-3 pt-2 border-t border-slate-800/80">
+              <span className={`text-xs tabular-nums ${left < 20 ? "text-rose-300" : "text-slate-500"}`}>{left}</span>
+              <button
+                type="submit"
+                disabled={busy || !body.trim()}
+                className="px-4 py-1.5 rounded-full bg-rose-500 hover:bg-rose-400 disabled:opacity-40 text-slate-950 font-bold text-sm transition"
+              >
+                {busy ? "Paylaşılıyor..." : "Paylaş"}
+              </button>
+            </div>
+          </div>
+        </form>
+      ) : (
+        <div className="p-4 border-b border-slate-800/80 text-sm text-slate-300 flex items-center justify-between gap-3">
+          <span>Napisin la? Yazmak için giriş yap.</span>
+          <Link href="/giris" className="px-4 py-1.5 rounded-full bg-rose-500 hover:bg-rose-400 text-slate-950 font-bold text-sm shrink-0">
+            Giriş yap
+          </Link>
+        </div>
+      )}
+
+      {loadError ? (
+        <div className="p-8 text-center text-sm text-slate-400">
+          Gönderiler yüklenemedi.{" "}
+          <button type="button" onClick={load} className="text-rose-300 hover:underline">
+            Tekrar dene
+          </button>
+        </div>
+      ) : posts === null ? (
+        <div className="p-8 text-center text-sm text-slate-500">Yükleniyor...</div>
+      ) : posts.length === 0 ? (
+        <div className="p-8 text-center text-sm text-slate-400">Henüz gönderi yok. İlk sen yaz.</div>
+      ) : (
+        <ul>
+          {posts.map((p) => (
+            <PostRow
+              key={p.id}
+              post={p}
+              me={me}
+              onChange={(u) => setPosts((prev) => (prev ?? []).map((x) => (x.id === u.id ? u : x)))}
+              onRemove={remove}
+            />
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function Avatar({ avatar }: { avatar: string }) {
+  return (
+    <div className="w-10 h-10 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-lg shrink-0">
+      {avatarEmoji(avatar)}
+    </div>
+  );
+}
+
+/** Tek gönderi: metin, beğeni / repost / yanıt düğmeleri ve açılır yanıt dizisi. */
+function PostRow({
+  post,
+  me,
+  onChange,
+  onRemove,
+  reply = false,
+}: {
+  post: Post;
+  me?: AuthUser | null;
+  onChange: (p: Post) => void;
+  onRemove: (id: string) => void;
+  reply?: boolean;
+}) {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [replies, setReplies] = useState<Post[] | null>(null);
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const needLogin = () => {
+    if (me) return false;
+    router.push("/giris");
+    return true;
+  };
+
+  const act = async (fn: (id: string) => Promise<Post>) => {
+    if (needLogin()) return;
+    try {
+      onChange(await fn(post.id));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "İşlem yapılamadı.");
+    }
+  };
+
+  const toggleOpen = () => {
+    const next = !open;
+    setOpen(next);
+    if (next && replies === null && !reply) fetchReplies(post.id).then(setReplies).catch(() => setReplies([]));
+  };
+
+  const sendReply = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (needLogin() || !text.trim() || busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const r = await replyToPost(post.id, text.trim());
+      setReplies((prev) => [...(prev ?? []), r]);
+      onChange({ ...post, replies: post.replies + 1 });
+      setText("");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Yanıt gönderilemedi.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const btn = "flex items-center gap-1.5 px-2 py-1 rounded-full text-xs transition hover:bg-slate-800/80";
+
+  return (
+    <li className="border-b border-slate-800/80 last:border-b-0">
+      <div className="flex gap-3 p-3 sm:p-4 hover:bg-slate-900/40 transition">
+        <Avatar avatar={post.authorAvatar} />
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-1.5 text-sm min-w-0">
+            <Link href={`/u/${encodeURIComponent(post.authorHandle)}`} className="font-bold text-white hover:underline truncate">
+              @{post.authorHandle}
+            </Link>
+            <span className="text-slate-500 shrink-0">{timeAgo(post.createdAt)}</span>
+            {post.mine && (
+              <button type="button" onClick={() => onRemove(post.id)} className="ml-auto text-xs text-slate-500 hover:text-rose-300 shrink-0">
+                Sil
+              </button>
+            )}
+          </div>
+          <p className="text-[15px] text-slate-100 leading-relaxed whitespace-pre-wrap break-words mt-0.5">{post.body}</p>
+          <div className="flex items-center gap-1 mt-2 -ml-2 text-slate-400">
+            {!reply && (
+              <button type="button" onClick={toggleOpen} className={`${btn} hover:text-cyan-300`} aria-expanded={open} aria-label="Yanıtla">
+                <span aria-hidden>💬</span>
+                <span className="tabular-nums">{post.replies > 0 ? post.replies : "Yanıtla"}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => act(toggleRepost)}
+              className={`${btn} ${post.reposted ? "text-emerald-300" : "hover:text-emerald-300"}`}
+              aria-pressed={post.reposted}
+              aria-label="Repost"
+            >
+              <span aria-hidden>🔁</span>
+              <span className="tabular-nums">{post.reposts}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => act(toggleLike)}
+              className={`${btn} ${post.liked ? "text-rose-400" : "hover:text-rose-400"}`}
+              aria-pressed={post.liked}
+              aria-label="Beğen"
+            >
+              <span aria-hidden>{post.liked ? "❤️" : "🤍"}</span>
+              <span className="tabular-nums">{post.likes}</span>
+            </button>
+          </div>
+          {error && <p className="text-xs text-rose-300 mt-1">{error}</p>}
+        </div>
+      </div>
+
+      {open && !reply && (
+        <div className="pl-6 sm:pl-14 pr-3 pb-3 bg-[#0e1b24]/60 border-t border-slate-800/60">
+          {replies === null ? (
+            <p className="py-3 text-xs text-slate-500">Yanıtlar yükleniyor...</p>
+          ) : (
+            <ul>
+              {replies.map((r) => (
+                <PostRow
+                  key={r.id}
+                  post={r}
+                  me={me}
+                  reply
+                  onChange={(u) => setReplies((prev) => (prev ?? []).map((x) => (x.id === u.id ? u : x)))}
+                  onRemove={async (id) => {
+                    await deletePost(id).catch(() => undefined);
+                    setReplies((prev) => (prev ?? []).filter((x) => x.id !== id));
+                    onChange({ ...post, replies: Math.max(0, post.replies - 1) });
+                  }}
+                />
+              ))}
+            </ul>
+          )}
+          <form onSubmit={sendReply} className="flex items-center gap-2 pt-2">
+            <label htmlFor={`reply-${post.id}`} className="sr-only">
+              Yanıt yaz
+            </label>
+            <input
+              id={`reply-${post.id}`}
+              value={text}
+              maxLength={POST_MAX}
+              onChange={(e) => setText(e.target.value)}
+              placeholder={`@${post.authorHandle} kişisine yanıt ver`}
+              className="flex-1 min-w-0 bg-[#12212b] border border-slate-800 focus:border-rose-500 rounded-full px-4 py-2 text-sm text-white placeholder-slate-500 focus:outline-hidden"
+            />
+            <button
+              type="submit"
+              disabled={busy || !text.trim()}
+              className="px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-400 disabled:opacity-40 text-slate-950 font-bold text-sm transition"
+            >
+              Yanıtla
+            </button>
+          </form>
+        </div>
+      )}
+    </li>
+  );
+}

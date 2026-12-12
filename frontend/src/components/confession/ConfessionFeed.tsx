@@ -6,6 +6,7 @@ import type { AuthUser } from "@/lib/types";
 import {
   CONFESSION_CATEGORIES,
   CONFESSIONS_UPDATED_EVENT,
+  createConfession,
   fetchConfessionsFromBackend,
   getConfessions,
   type Confession,
@@ -13,14 +14,18 @@ import {
 } from "@/lib/confessions";
 import { ConfessionCard } from "./ConfessionCard";
 import { CreateConfessionModal } from "./CreateConfessionModal";
+import { PostsFeed } from "./PostsFeed";
 
-export function ConfessionFeed({ me }: { me?: AuthUser | null }) {
+function ConfessionsList({ me }: { me?: AuthUser | null }) {
   const router = useRouter();
   const [confessions, setConfessions] = useState<Confession[]>([]);
   const [sort, setSort] = useState<"new" | "hot">("new");
   const [activeCategory, setActiveCategory] = useState<ConfessionCategory | "all">("all");
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [quickBody, setQuickBody] = useState("");
+  const [quickBusy, setQuickBusy] = useState(false);
+  const [quickError, setQuickError] = useState<string | null>(null);
 
   const isLoggedIn = Boolean(me && (me.handle || me.username));
 
@@ -59,7 +64,28 @@ export function ConfessionFeed({ me }: { me?: AuthUser | null }) {
     setCreateModalOpen(true);
   };
 
-  const handleConfessionCreated = (newConfession: Confession) => {
+  const handleQuickSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = quickBody.trim();
+    if (!trimmed) return;
+    setQuickBusy(true);
+    setQuickError(null);
+    try {
+      const created = await createConfession({ body: trimmed, category: "gece", customAliasTheme: "marti" });
+      handleConfessionCreated(created);
+      setQuickBody("");
+    } catch (err: unknown) {
+      setQuickError(
+        err instanceof Error && err.message === "UNAUTHORIZED"
+          ? "İtiraf paylaşmak için giriş yapmalısın."
+          : err instanceof Error ? err.message : "İtiraf paylaşılamadı."
+      );
+    } finally {
+      setQuickBusy(false);
+    }
+  };
+
+  const handleConfessionCreated =(newConfession: Confession) => {
     setConfessions((prev) => [newConfession, ...prev.filter((c) => c.id !== newConfession.id)]);
   };
 
@@ -74,7 +100,7 @@ export function ConfessionFeed({ me }: { me?: AuthUser | null }) {
   return (
     <div className="space-y-4">
       {/* Üst Banner & CTA */}
-      <div className="rounded-3xl p-4 sm:p-6 bg-gradient-to-br from-indigo-950/70 via-[#10142e] to-[#0a0d1a] border border-indigo-500/40 shadow-xl relative overflow-hidden">
+      <div className="rounded-3xl p-4 sm:p-6 bg-gradient-to-br from-indigo-950/70 via-[#12212b] to-[#0a141b] border border-indigo-500/40 shadow-xl relative overflow-hidden">
         <div className="relative z-10">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
             <div className="flex items-center gap-2.5">
@@ -105,6 +131,36 @@ export function ConfessionFeed({ me }: { me?: AuthUser | null }) {
               <span>🤫</span>
             </button>
           </div>
+
+          {/* Hızlı itiraf kutusu: yalnız üye girişi yapanlara */}
+          {isLoggedIn && (
+            <form
+              onSubmit={handleQuickSubmit}
+              className="mb-3 rounded-2xl bg-[#0a141b]/80 border border-indigo-500/30 focus-within:border-indigo-400 p-2.5 transition"
+            >
+              <textarea
+                rows={2}
+                maxLength={500}
+                value={quickBody}
+                onChange={(e) => setQuickBody(e.target.value)}
+                placeholder="Sinop gecesinde ne oldu? İtirafını buraya yaz, rumuzunla anonim paylaşılır..."
+                className="w-full bg-transparent text-sm text-white placeholder-slate-500 focus:outline-hidden resize-none"
+              />
+              {quickError && <p className="text-[11px] text-rose-400 font-bold mb-1.5">{quickError}</p>}
+              <div className="flex items-center justify-between gap-2">
+                <span className={`font-mono text-[11px] ${500 - quickBody.length < 50 ? "text-rose-400" : "text-slate-500"}`}>
+                  {500 - quickBody.length} karakter
+                </span>
+                <button
+                  type="submit"
+                  disabled={quickBusy || !quickBody.trim()}
+                  className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-indigo-600 hover:from-rose-500 hover:to-indigo-500 disabled:opacity-50 text-white font-bold text-xs transition active:scale-95"
+                >
+                  {quickBusy ? "Paylaşılıyor..." : "Paylaş 🤫"}
+                </button>
+              </div>
+            </form>
+          )}
 
           {/* İstatistik & Bilgi Çubuğu */}
           <div className="pt-2 border-t border-indigo-500/20 flex flex-wrap items-center justify-between gap-2 text-[11px] text-indigo-200/80 font-mono">
@@ -179,7 +235,7 @@ export function ConfessionFeed({ me }: { me?: AuthUser | null }) {
           İtiraflar yükleniyor...
         </div>
       ) : confessions.length === 0 ? (
-        <div className="p-10 rounded-3xl bg-[#090c1a] border border-slate-800 text-center space-y-3">
+        <div className="p-10 rounded-3xl bg-[#0a141b] border border-slate-800 text-center space-y-3">
           <div className="text-4xl">🤫</div>
           <h3 className="text-white font-bold text-base">Bu kategoride henüz itiraf yok</h3>
           <p className="text-xs text-slate-400 max-w-sm mx-auto">
@@ -213,6 +269,37 @@ export function ConfessionFeed({ me }: { me?: AuthUser | null }) {
         onClose={() => setCreateModalOpen(false)}
         onSuccess={handleConfessionCreated}
       />
+    </div>
+  );
+}
+
+/** İki sekme: "Feed" (isimli, Twitter tarzı gönderiler) ve "İtiraflar" (anonim). */
+export function ConfessionFeed({ me }: { me?: AuthUser | null }) {
+  const [tab, setTab] = useState<"feed" | "itiraf">("feed");
+  const tabs = [
+    { key: "feed" as const, label: "Akış" },
+    { key: "itiraf" as const, label: "İtiraflar" },
+  ];
+  return (
+    <div className="space-y-4">
+      <div role="tablist" aria-label="Akış türü" className="flex border-b border-slate-800/80">
+        {tabs.map((t) => (
+          <button
+            key={t.key}
+            type="button"
+            role="tab"
+            aria-selected={tab === t.key}
+            onClick={() => setTab(t.key)}
+            className={`flex-1 py-3 text-sm font-bold transition relative ${
+              tab === t.key ? "text-white" : "text-slate-500 hover:text-slate-300 hover:bg-slate-900/40"
+            }`}
+          >
+            {t.label}
+            {tab === t.key && <span className="absolute bottom-0 left-1/2 -translate-x-1/2 h-1 w-14 rounded-full bg-rose-500" />}
+          </button>
+        ))}
+      </div>
+      {tab === "feed" ? <PostsFeed me={me} /> : <ConfessionsList me={me} />}
     </div>
   );
 }

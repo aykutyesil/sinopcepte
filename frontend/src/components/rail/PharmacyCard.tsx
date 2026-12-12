@@ -2,7 +2,7 @@ import type { LoadState, Pharmacy } from "@/lib/types";
 
 export function PharmacyCard({ pharmacy, state }: { pharmacy: Pharmacy | null; state: LoadState }) {
   return (
-    <div className="rounded-xl p-4 bg-[#111318] border border-slate-800/80 hover:border-slate-700 transition">
+    <div className="rounded-xl p-4 bg-[#12212b] border border-slate-800/80 hover:border-slate-700 transition">
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />

@@ -11,7 +11,7 @@ import {
 } from "@/lib/marketplace";
 
 const INPUT =
-  "w-full bg-[#0a0d1d] border border-slate-800 rounded-2xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-cyan-500 transition font-medium";
+  "w-full bg-[#0a141b] border border-slate-800 rounded-2xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-cyan-500 transition font-medium";
 
 export function CreateListingModal({
   me,
@@ -80,7 +80,7 @@ export function CreateListingModal({
       role="dialog"
       aria-modal="true"
     >
-      <div className="bg-[#0f1428] border border-slate-800 rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div className="bg-[#12212b] border border-slate-800 rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl">
         <div className="flex justify-between items-center pb-3 border-b border-slate-800">
           <div>
             <h3 className="font-bold text-base sm:text-lg text-white font-display flex items-center gap-2">

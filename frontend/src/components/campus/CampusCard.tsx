@@ -75,7 +75,7 @@ export function CampusCard({
           : "bg-cyan-100 text-cyan-800 border-cyan-300 dark:bg-cyan-500/20 dark:text-cyan-300 dark:border-cyan-500/40";
 
   return (
-    <article className="rounded-xl p-4 sm:p-5 bg-[#111318] border border-slate-800/80 hover:border-slate-700 transition space-y-3">
+    <article className="rounded-xl p-4 sm:p-5 bg-[#12212b] border border-slate-800/80 hover:border-slate-700 transition space-y-3">
       {/* Üst Kısım: Fakülte, Bölüm & Sınav Türü */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-1.5 flex-wrap min-w-0">

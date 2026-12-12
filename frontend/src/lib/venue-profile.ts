@@ -80,41 +80,49 @@ export function slugifyVenue(text: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-// Kaliteli yüksek çözünürlüklü Unsplash görselleri
+// Unsplash görselleri; her biri indirilip konusu gözle kontrol edildi (2026-12-11).
 const DEFAULT_PHOTOS: Record<string, string[]> = {
   social: [
     "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1516997121675-4c2d1684aa3e?auto=format&fit=crop&w=1000&q=80",
   ],
   pub: [
-    "https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1000&q=80",
-    "https://images.unsplash.com/photo-1538488881522-4306c3c97165?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1436018626274-89acd1d6ec9d?auto=format&fit=crop&w=1000&q=80",
   ],
   burger: [
     "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1000&q=80",
-    "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=1000&q=80",
   ],
   cafe: [
     "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80",
+  ],
+  cicek: [
+    "https://images.unsplash.com/photo-1487070183336-b863922373d4?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=80",
+  ],
+  taksi: [
+    "https://images.unsplash.com/photo-1556122071-e404eaedb77f?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1000&q=80",
+  ],
+  eczane: [
+    "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1000&q=80",
+  ],
+  tekel: [
+    "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=1000&q=80",
   ],
   default: [
     "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=1000&q=80",
   ],
 };
-
-function getCategoryDefaultPhotos(category: string): string[] {
-  const cat = category.toLowerCase();
-  if (cat.includes("pub") || cat.includes("bar")) return DEFAULT_PHOTOS.pub;
-  if (cat.includes("burger") || cat.includes("yemek")) return DEFAULT_PHOTOS.burger;
-  if (cat.includes("kahve") || cat.includes("cafe")) return DEFAULT_PHOTOS.cafe;
-  if (cat.includes("social") || cat.includes("lounge")) return DEFAULT_PHOTOS.social;
-  return DEFAULT_PHOTOS.default;
-}
 
 function getCategoryDefaultMenu(category: string): MenuItem[] {
   return [
@@ -161,6 +169,38 @@ async function getCsrfToken(): Promise<string | null> {
   return null;
 }
 
+/**
+ * Grid kartı için kapak fotoğrafı. Mekanın kendi fotoğrafı yoksa havuzdan id'ye göre sabit bir
+ * görsel seçilir; böylece aynı kategorideki mekanlar birbirinin aynısı görünmez.
+ * `withStorage` false iken localStorage okunmaz (sunucu ile ilk istemci çizimi aynı kalsın).
+ */
+/** Mekanın türüne uygun görsel havuzu: kategori, sonra başlık/rozet anahtar kelimeleri. */
+function venuePhotoPool(item: Item): string[] {
+  const cat = String(item.category);
+  if (DEFAULT_PHOTOS[cat] && cat !== "mekan") return DEFAULT_PHOTOS[cat];
+  const t = `${item.title} ${item.badge ?? ""}`.toLocaleLowerCase("tr");
+  if (t.includes("burger")) return DEFAULT_PHOTOS.burger;
+  if (t.includes("kokteyl") || t.includes("dj") || t.includes("social")) return DEFAULT_PHOTOS.social;
+  if (t.includes("pub") || t.includes("bar") || t.includes("bira")) return DEFAULT_PHOTOS.pub;
+  if (t.includes("kafe") || t.includes("cafe") || t.includes("kahve")) return DEFAULT_PHOTOS.cafe;
+  if (t.includes("çiçek")) return DEFAULT_PHOTOS.cicek;
+  if (t.includes("market") || t.includes("tekel") || t.includes("büfe")) return DEFAULT_PHOTOS.tekel;
+  return DEFAULT_PHOTOS.default;
+}
+
+export function venueCoverPhoto(item: Item, withStorage = true): string {
+  if (withStorage) {
+    const own = getVenueProfile(item).photos;
+    const itemPhotos = (item as unknown as { photos?: string[] }).photos;
+    const overrides = readStorage<Record<string, Partial<VenueProfileData>>>(STORAGE_KEYS.OVERRIDES, {});
+    if (overrides[item.id]?.photos?.length || itemPhotos?.length) return own[0];
+  }
+  const pool = venuePhotoPool(item);
+  let h = 0;
+  for (const ch of item.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return pool[h % pool.length];
+}
+
 export function getVenueProfile(item: Item): VenueProfileData {
   const overrides = readStorage<Record<string, Partial<VenueProfileData>>>(STORAGE_KEYS.OVERRIDES, {});
   const owners = readStorage<Record<string, string>>(STORAGE_KEYS.OWNERS, {});
@@ -176,7 +216,7 @@ export function getVenueProfile(item: Item): VenueProfileData {
     ? itemOverride.photos
     : itemPhotos?.length
     ? itemPhotos
-    : getCategoryDefaultPhotos(item.category);
+    : venuePhotoPool(item);
 
   const itemMenu = (item as unknown as { menu?: MenuItem[] }).menu;
   const menu = itemOverride.menu?.length

@@ -79,7 +79,7 @@ export function NotificationsModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
-      <div className="bg-[#0b0e1e] border border-cyan-500/30 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl relative max-h-[88vh] flex flex-col">
+      <div className="bg-[#0e1b24] border border-cyan-500/30 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl relative max-h-[88vh] flex flex-col">
         {/* Kapat butonu */}
         <button
           onClick={onClose}
@@ -191,8 +191,8 @@ export function NotificationsModal({
                 onClick={() => handleClickItem(notif)}
                 className={`p-3.5 rounded-2xl border transition cursor-pointer flex items-start gap-3 relative group ${
                   notif.read
-                    ? "bg-[#080b18]/70 border-slate-800/80 hover:border-slate-700 opacity-80 hover:opacity-100"
-                    : "bg-[#0e1428] border-cyan-500/40 hover:border-cyan-400 shadow-md shadow-cyan-950/20"
+                    ? "bg-[#0a141b]/70 border-slate-800/80 hover:border-slate-700 opacity-80 hover:opacity-100"
+                    : "bg-[#12212b] border-cyan-500/40 hover:border-cyan-400 shadow-md shadow-cyan-950/20"
                 }`}
               >
                 {/* Okunmadı Noktası */}

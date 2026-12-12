@@ -13,7 +13,7 @@ export function GuestWelcomeBanner({
   if (dismissed) return null;
 
   return (
-    <section className="relative overflow-hidden rounded-xl bg-[#111318] border border-slate-800/80 p-4 sm:p-5 mb-4">
+    <section className="relative overflow-hidden rounded-xl bg-[#12212b] border border-slate-800/80 p-4 sm:p-5 mb-4">
       {/* Kapat butonu */}
       <button
         type="button"

@@ -5,7 +5,7 @@ import { venueHref } from "@/lib/venue-profile";
 
 export function EventCard({ ev }: { ev: LiveEvent }) {
   return (
-    <article className="rounded-xl p-4 sm:p-5 bg-[#111318] border border-slate-800/80 hover:border-slate-700 transition relative overflow-hidden group min-w-0">
+    <article className="rounded-xl p-4 sm:p-5 bg-[#12212b] border border-slate-800/80 hover:border-slate-700 transition relative overflow-hidden group min-w-0">
       <div className="relative z-10 min-w-0">
         <div className="flex items-center justify-between gap-1.5 mb-2.5">
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">

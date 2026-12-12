@@ -72,7 +72,7 @@ export function CampusNotesFeed({ me }: { me?: AuthUser | null }) {
   return (
     <div className="space-y-4">
       {/* 🎓 Kampüs Karşılama & Paylaş Bannerı */}
-      <section className="rounded-xl p-4 sm:p-5 bg-[#111318] border border-slate-800/80 space-y-3">
+      <section className="rounded-xl p-4 sm:p-5 bg-[#12212b] border border-slate-800/80 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
@@ -103,7 +103,7 @@ export function CampusNotesFeed({ me }: { me?: AuthUser | null }) {
       </section>
 
       {/* 🔍 Filtreler: Fakülte, Bölüm & Arama */}
-      <div className="p-3.5 rounded-2xl bg-white dark:bg-[#0c0f17] border border-slate-200 dark:border-slate-800/80 shadow-xs dark:shadow-none space-y-2.5">
+      <div className="p-3.5 rounded-2xl bg-white dark:bg-[#12212b] border border-slate-200 dark:border-slate-800/80 shadow-xs dark:shadow-none space-y-2.5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
           {/* Fakülte Seçimi */}
           <div>
@@ -190,11 +190,11 @@ export function CampusNotesFeed({ me }: { me?: AuthUser | null }) {
       {/* Akış / Ders Notları Listesi */}
       <div className="space-y-3">
         {loading ? (
-          <div className="p-12 text-center text-slate-500 text-xs bg-white dark:bg-[#0c0f17] rounded-2xl border border-slate-200 dark:border-slate-800">
+          <div className="p-12 text-center text-slate-500 text-xs bg-white dark:bg-[#12212b] rounded-2xl border border-slate-200 dark:border-slate-800">
             Ders notları yükleniyor...
           </div>
         ) : notes.length === 0 ? (
-          <div className="p-10 rounded-2xl bg-white dark:bg-[#0c0f17] border border-slate-200 dark:border-slate-800 text-center space-y-2.5">
+          <div className="p-10 rounded-2xl bg-white dark:bg-[#12212b] border border-slate-200 dark:border-slate-800 text-center space-y-2.5">
             <span className="text-3xl block">📚</span>
             <p className="text-sm font-bold text-slate-900 dark:text-white">
               Aradığınız kriterde ders notu veya sınav sorusu bulunamadı

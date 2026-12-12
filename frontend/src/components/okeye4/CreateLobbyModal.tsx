@@ -149,7 +149,7 @@ export function CreateLobbyModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-fade-in">
-      <div className="relative w-full max-w-lg bg-[#0c1022] border border-slate-700 rounded-3xl p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-lg bg-[#0e1b24] border border-slate-700 rounded-3xl p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2.5">
@@ -222,7 +222,7 @@ export function CreateLobbyModal({
                     className={`p-2.5 rounded-xl border text-left transition flex items-center gap-2 ${
                       isSelected
                         ? "bg-rose-600 text-white border-rose-500 shadow-md font-bold"
-                        : "bg-[#080b18] text-slate-300 border-slate-800 hover:border-slate-700"
+                        : "bg-[#0a141b] text-slate-300 border-slate-800 hover:border-slate-700"
                     }`}
                   >
                     <span className="text-base">{info.icon}</span>
@@ -243,7 +243,7 @@ export function CreateLobbyModal({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Örn: 101 Okey'e Acil 4. Lazım, Çaylar Bizden!"
-              className="w-full p-2.5 rounded-xl bg-[#080b18] border border-slate-800 focus:border-rose-500 focus:outline-hidden text-white"
+              className="w-full p-2.5 rounded-xl bg-[#0a141b] border border-slate-800 focus:border-rose-500 focus:outline-hidden text-white"
             />
           </div>
 
@@ -288,7 +288,7 @@ export function CreateLobbyModal({
                 value={customVenue}
                 onChange={(e) => setCustomVenue(e.target.value)}
                 placeholder="Mekan veya cadde adı yazın (Örn: Aşıklar Parkı)..."
-                className="w-full p-2.5 rounded-xl bg-[#080b18] border border-slate-800 focus:border-rose-500 focus:outline-hidden text-white mb-2"
+                className="w-full p-2.5 rounded-xl bg-[#0a141b] border border-slate-800 focus:border-rose-500 focus:outline-hidden text-white mb-2"
                 required
               />
             )}
@@ -297,7 +297,7 @@ export function CreateLobbyModal({
               value={locationDetails}
               onChange={(e) => setLocationDetails(e.target.value)}
               placeholder="Masa konumu (Örn: 8 no'lu masa, alt kat, cam kenarı)..."
-              className="w-full p-2.5 rounded-xl bg-[#080b18] border border-slate-800 focus:border-rose-500 focus:outline-hidden text-white"
+              className="w-full p-2.5 rounded-xl bg-[#0a141b] border border-slate-800 focus:border-rose-500 focus:outline-hidden text-white"
             />
           </div>
 
@@ -314,7 +314,7 @@ export function CreateLobbyModal({
                   setTotalCount(val);
                   if (neededCount >= val) setNeededCount(1);
                 }}
-                className="w-full p-2.5 rounded-xl bg-[#080b18] border border-slate-800 text-white"
+                className="w-full p-2.5 rounded-xl bg-[#0a141b] border border-slate-800 text-white"
               >
                 <option value={2}>2 Kişilik</option>
                 <option value={4}>4 Kişilik (Standart)</option>
@@ -329,7 +329,7 @@ export function CreateLobbyModal({
               <select
                 value={neededCount}
                 onChange={(e) => setNeededCount(Number(e.target.value))}
-                className="w-full p-2.5 rounded-xl bg-[#080b18] border border-slate-800 text-amber-400 font-bold"
+                className="w-full p-2.5 rounded-xl bg-[#0a141b] border border-slate-800 text-amber-400 font-bold"
               >
                 <option value={1}>1 Kişi Eksik</option>
                 <option value={2}>2 Kişi Aranıyor</option>
@@ -343,7 +343,7 @@ export function CreateLobbyModal({
               <select
                 value={durationMinutes}
                 onChange={(e) => setDurationMinutes(Number(e.target.value))}
-                className="w-full p-2.5 rounded-xl bg-[#080b18] border border-slate-800 text-white"
+                className="w-full p-2.5 rounded-xl bg-[#0a141b] border border-slate-800 text-white"
               >
                 <option value={45}>45 Dakika</option>
                 <option value={90}>1.5 Saat</option>
@@ -363,12 +363,12 @@ export function CreateLobbyModal({
               onChange={(e) => setNote(e.target.value)}
               rows={2}
               placeholder="Örn: Arkadaş son anda sattı, 3 kişiyiz hemen başlayacağız. Çaylar kaybedenden!"
-              className="w-full p-2.5 rounded-xl bg-[#080b18] border border-slate-800 focus:border-rose-500 focus:outline-hidden text-white"
+              className="w-full p-2.5 rounded-xl bg-[#0a141b] border border-slate-800 focus:border-rose-500 focus:outline-hidden text-white"
             />
           </div>
 
           {/* Profil & İletişim Bilgileri */}
-          <div className="p-3.5 rounded-2xl bg-[#070914] border border-slate-800 space-y-2.5">
+          <div className="p-3.5 rounded-2xl bg-[#0a141b] border border-slate-800 space-y-2.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5">
                 <span className="text-[11px] font-bold text-slate-200 uppercase tracking-wider">
@@ -414,7 +414,7 @@ export function CreateLobbyModal({
                     setHostName(e.target.value);
                   }}
                   placeholder="Rumuz (@aykut)"
-                  className="w-full p-2 rounded-lg bg-[#0b0f20] border border-slate-800 text-white text-[11px] focus:border-rose-500 focus:outline-hidden"
+                  className="w-full p-2 rounded-lg bg-[#0e1b24] border border-slate-800 text-white text-[11px] focus:border-rose-500 focus:outline-hidden"
                   required
                 />
               </div>
@@ -427,7 +427,7 @@ export function CreateLobbyModal({
                   value={hostPhone}
                   onChange={(e) => setHostPhone(e.target.value)}
                   placeholder="05xx xxx xx xx"
-                  className="w-full p-2 rounded-lg bg-[#0b0f20] border border-slate-800 text-white text-[11px] focus:border-rose-500 focus:outline-hidden"
+                  className="w-full p-2 rounded-lg bg-[#0e1b24] border border-slate-800 text-white text-[11px] focus:border-rose-500 focus:outline-hidden"
                 />
               </div>
             </div>

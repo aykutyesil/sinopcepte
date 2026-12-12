@@ -1,35 +1,33 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { avatarEmoji } from "@/lib/avatars";
-import type { AuthUser, Item, LiveEvent } from "@/lib/types";
-import { ItemCard } from "@/components/ItemCard";
-import { EventCard } from "@/components/EventCard";
+import type { AuthUser, Item } from "@/lib/types";
+import Link from "next/link";
+import { venueCoverPhoto, venueHref } from "@/lib/venue-profile";
 import { CheckInModal } from "@/components/CheckInModal";
 import { SelectVenueModal } from "./SelectVenueModal";
-import { sortEventsNewestFirst } from "@/lib/feed";
 
-type VenueSubFilter = "all" | "pub" | "kafe" | "etkinlik" | "tekel" | "eczane" | "taksi";
+type VenueSubFilter = "all" | "pub" | "kafe" | "tekel" | "eczane" | "taksi";
 
 const SUB_FILTERS: { key: VenueSubFilter; label: string }[] = [
   { key: "all", label: "Tümü" },
   { key: "pub", label: "Pub & Bar" },
   { key: "kafe", label: "Kafe & Bistro" },
-  { key: "etkinlik", label: "Canlı Sahne & Maç" },
   { key: "tekel", label: "Gece Tekel" },
   { key: "eczane", label: "Nöbetçi Eczane" },
   { key: "taksi", label: "Taksi" },
 ];
 
+const noopSubscribe = () => () => {};
+
 export function VenueFeed({
   items,
-  events,
   me,
   query = "",
 }: {
   items: readonly Item[];
-  events: readonly LiveEvent[];
   me?: AuthUser | null;
   query?: string;
 }) {
@@ -46,24 +44,12 @@ export function VenueFeed({
     setIsVenueSelectorOpen(true);
   };
 
+  // İlk çizim sunucuyla aynı (havuz görseli); mount sonrası mekan sahibinin yüklediği foto gelir.
+  const useStorage = useSyncExternalStore(noopSubscribe, () => true, () => false);
+
   const cleanQ = query.toLowerCase().trim();
 
-  // Etkinlikler sondan başa doğru (en yeni eklenen / en yeni tarihliler en başta) sıralanır
-  const sortedEvents = useMemo(() => sortEventsNewestFirst(events), [events]);
-
-  const filteredEvents = sortedEvents.filter((e) => {
-    if (subFilter !== "all" && subFilter !== "etkinlik") return false;
-    if (!cleanQ) return true;
-    return (
-      e.title.toLowerCase().includes(cleanQ) ||
-      e.venue.toLowerCase().includes(cleanQ) ||
-      e.desc.toLowerCase().includes(cleanQ)
-    );
-  });
-
   const filteredItems = items.filter((item) => {
-    if (subFilter === "etkinlik") return false;
-
     if (subFilter === "pub") {
       if (item.category !== "mekan") return false;
       const text = `${item.title} ${item.desc} ${item.badge || ""}`.toLowerCase();
@@ -90,14 +76,14 @@ export function VenueFeed({
   return (
     <div className="space-y-4">
       {/* Twitter (X) Tarzı Sade Check-In Kutusu */}
-      <section className="p-3 sm:p-4 rounded-xl bg-[#111318] border border-slate-800/80 flex items-center gap-3">
+      <section className="p-3 sm:p-4 rounded-xl bg-[#12212b] border border-slate-800/80 flex items-center gap-3">
         <div className="w-9 h-9 rounded-full bg-slate-800 text-slate-300 border border-slate-700 flex items-center justify-center text-base shrink-0 select-none">
           {me ? avatarEmoji(me.avatar) : "👤"}
         </div>
         <button
           type="button"
           onClick={handleQuickCheckinClick}
-          className="flex-1 text-left px-3.5 py-2 rounded-lg bg-[#0c0e14] hover:bg-slate-900 border border-slate-800/80 text-xs sm:text-sm text-slate-400 hover:text-slate-300 transition flex items-center justify-between"
+          className="flex-1 text-left px-3.5 py-2 rounded-lg bg-[#0e1b24] hover:bg-slate-900 border border-slate-800/80 text-xs sm:text-sm text-slate-400 hover:text-slate-300 transition flex items-center justify-between"
         >
           <span className="truncate">📍 Şu an hangi mekandasın? Bir check-in bırak...</span>
           <span className="hidden xs:inline-block px-2.5 py-1 rounded-md bg-white text-slate-950 font-bold text-xs shrink-0 ml-2">
@@ -127,31 +113,37 @@ export function VenueFeed({
         })}
       </div>
 
-      {/* Akış (Feed) */}
-      <div className="space-y-3">
-        {/* Canlı Etkinlikler (Üstte) */}
-        {filteredEvents.length > 0 && (
-          <div className="space-y-3">
-            {filteredEvents.map((ev) => (
-              <EventCard key={ev.id} ev={ev} />
-            ))}
-          </div>
-        )}
-
-        {/* Mekanlar */}
-        {filteredItems.length > 0 ? (
-          <div className="space-y-3">
-            {filteredItems.map((item) => (
-              <ItemCard key={item.id} item={item} currentUser={me} />
-            ))}
-          </div>
-        ) : filteredEvents.length === 0 ? (
-          <div className="p-8 rounded-2xl bg-white dark:bg-[#0c0f17] border border-slate-200 dark:border-slate-800/80 text-center space-y-2 shadow-xs">
-            <p className="text-sm font-semibold text-slate-900 dark:text-white">Aradığınız kriterde mekan veya etkinlik bulunamadı</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Filtreleri değiştirmeyi veya aramayı temizlemeyi deneyin.</p>
-          </div>
-        ) : null}
-      </div>
+      {/* Mekan isimleri: sade grid, tıklayınca mekan profili */}
+      {filteredItems.length > 0 ? (
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2" data-testid="venue-grid">
+          {filteredItems.map((item) => (
+            <Link
+              key={item.id}
+              href={venueHref(item.id, items)}
+              className="group relative h-28 sm:h-32 rounded-xl overflow-hidden border border-slate-800/80 hover:border-rose-500/60 transition min-w-0 flex items-end"
+              title={`${item.title} profili`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={venueCoverPhoto(item, useStorage)}
+                alt=""
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover transition duration-300 group-hover:scale-105"
+              />
+              <span className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-black/10" />
+              <span className="relative p-2.5 min-w-0 w-full">
+                <span className="block text-sm font-bold text-white truncate drop-shadow">{item.title}</span>
+                <span className="block text-[11px] text-slate-300 truncate mt-0.5">{item.location}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <div className="p-8 rounded-2xl bg-[#12212b] border border-slate-800/80 text-center space-y-2">
+          <p className="text-sm font-semibold text-white">Aradığınız kriterde mekan bulunamadı</p>
+          <p className="text-xs text-slate-400">Filtreleri değiştirmeyi veya aramayı temizlemeyi deneyin.</p>
+        </div>
+      )}
 
       {/* Mekan Seçim Modalı */}
       <SelectVenueModal

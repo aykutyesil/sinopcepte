@@ -44,7 +44,7 @@ export function CreateVenueEventModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-fade-in">
-      <div className="relative w-full max-w-md bg-[#0c1022] border border-rose-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-md bg-[#0e1b24] border border-rose-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl">🎉</span>
@@ -75,7 +75,7 @@ export function CreateVenueEventModal({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Örn: Akustik Rock Gecesi & DJ Set"
-              className="w-full p-2.5 rounded-xl bg-[#080b18] border border-slate-800 text-white focus:border-rose-500 focus:outline-hidden"
+              className="w-full p-2.5 rounded-xl bg-[#0a141b] border border-slate-800 text-white focus:border-rose-500 focus:outline-hidden"
               required
             />
           </div>
@@ -90,7 +90,7 @@ export function CreateVenueEventModal({
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
                 placeholder="Örn: Bu Akşam • 20:30"
-                className="w-full p-2.5 rounded-xl bg-[#080b18] border border-slate-800 text-white focus:border-rose-500 focus:outline-hidden"
+                className="w-full p-2.5 rounded-xl bg-[#0a141b] border border-slate-800 text-white focus:border-rose-500 focus:outline-hidden"
                 required
               />
             </div>
@@ -103,7 +103,7 @@ export function CreateVenueEventModal({
                 value={badge}
                 onChange={(e) => setBadge(e.target.value)}
                 placeholder="Örn: 🎸 CANLI SAHNE"
-                className="w-full p-2.5 rounded-xl bg-[#080b18] border border-slate-800 text-white focus:border-rose-500 focus:outline-hidden"
+                className="w-full p-2.5 rounded-xl bg-[#0a141b] border border-slate-800 text-white focus:border-rose-500 focus:outline-hidden"
               />
             </div>
           </div>
@@ -117,7 +117,7 @@ export function CreateVenueEventModal({
               onChange={(e) => setDesc(e.target.value)}
               rows={3}
               placeholder="Giriş şartları, rezervasyon uyarısı, özel indirimler vb..."
-              className="w-full p-2.5 rounded-xl bg-[#080b18] border border-slate-800 text-white focus:border-rose-500 focus:outline-hidden"
+              className="w-full p-2.5 rounded-xl bg-[#0a141b] border border-slate-800 text-white focus:border-rose-500 focus:outline-hidden"
             />
           </div>
 
@@ -130,7 +130,7 @@ export function CreateVenueEventModal({
               value={wa}
               onChange={(e) => setWa(e.target.value)}
               placeholder="905xxxxxxxxx"
-              className="w-full p-2.5 rounded-xl bg-[#080b18] border border-slate-800 text-white focus:border-rose-500 focus:outline-hidden"
+              className="w-full p-2.5 rounded-xl bg-[#0a141b] border border-slate-800 text-white focus:border-rose-500 focus:outline-hidden"
             />
           </div>
 

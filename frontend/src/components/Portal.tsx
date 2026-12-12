@@ -19,8 +19,9 @@ import { VenueFeed } from "./venue/VenueFeed";
 import { MarketplaceFeed } from "./marketplace/MarketplaceFeed";
 import { CampusNotesFeed } from "./campus/CampusNotesFeed";
 import { DolmusFeed } from "./dolmus/DolmusFeed";
+import { JobsFeed } from "./jobs/JobsFeed";
 import { SharedTaxiFeed } from "./taxi/SharedTaxiFeed";
-import { GuestWelcomeBanner } from "./guest/GuestWelcomeBanner";
+import { LoginWall } from "./guest/LoginWall";
 import { FeaturesHub } from "./guest/FeaturesHub";
 import { NotificationsModal } from "./notifications/NotificationsModal";
 import { getVenueEvents, toLiveEvent, VENUE_UPDATED_EVENT } from "@/lib/venue-profile";
@@ -97,6 +98,8 @@ export function Portal({ data }: { data: PortalData | null }) {
       setActiveTab("kampus");
     } else if (f === "taksi") {
       setActiveTab("taksi");
+    } else if (f === "isler") {
+      setActiveTab("isler");
     } else if (f === "dolmus") {
       setActiveTab("dolmus");
     } else if (f === "kesfet") {
@@ -116,6 +119,7 @@ export function Portal({ data }: { data: PortalData | null }) {
     else if (tab === "kampus") setFilter("kampus");
     else if (tab === "taksi") setFilter("taksi");
     else if (tab === "dolmus") setFilter("dolmus");
+    else if (tab === "isler") setFilter("isler");
     else if (tab === "kesfet") setFilter("kesfet");
   };
 
@@ -146,17 +150,22 @@ export function Portal({ data }: { data: PortalData | null }) {
     window.location.href = "/";
   };
 
+  // Giriş yoksa içerik hiç gösterilmez; oturum henüz bilinmiyorsa boş zemin (içerik sızmasın).
+  if (me === null) return <LoginWall />;
+  if (me === undefined) return <div className="min-h-screen bg-[#0a141b]" aria-busy="true" />;
+
   const isAdmin = hasAdminRole(me ?? null);
 
   return (
     <>
-      <div className="max-w-7xl mx-auto flex min-h-screen w-full overflow-x-clip bg-[#090a0f]">
+      <div className="max-w-7xl mx-auto flex min-h-screen w-full overflow-x-clip bg-[#0a141b]">
         <Dock
           filter={filter}
           onFilter={handleFilter}
           onSecretTrigger={openAdmin}
           onOpenNotifications={() => setNotifOpen(true)}
           me={me}
+          events={events}
         />
 
         <main className="flex-1 min-w-0 w-full max-w-2xl border-r border-slate-800/80 p-2.5 xs:p-3 sm:p-6 pb-20 overflow-x-clip">
@@ -172,12 +181,10 @@ export function Portal({ data }: { data: PortalData | null }) {
           />
 
           {/* Giriş yapmamış misafirler için şık vitrin bannerı */}
-          {me === null && <GuestWelcomeBanner />}
 
           {activeTab === "mekan" ? (
             <VenueFeed
               items={items}
-              events={events}
               me={me}
               query={query}
             />
@@ -191,6 +198,8 @@ export function Portal({ data }: { data: PortalData | null }) {
             <CampusNotesFeed me={me} />
           ) : activeTab === "taksi" ? (
             <SharedTaxiFeed currentUser={me} />
+          ) : activeTab === "isler" ? (
+            <JobsFeed me={me} />
           ) : activeTab === "dolmus" ? (
             <DolmusFeed />
           ) : activeTab === "kesfet" ? (
@@ -201,6 +210,8 @@ export function Portal({ data }: { data: PortalData | null }) {
         </main>
 
         <RightRail
+          query={query}
+          onQuery={setQuery}
           weather={weather}
           pharmacy={data?.pharmacy ?? null}
           pharmacyState={loading ? "loading" : data.pharmacy ? "ok" : data.pharmacyError ? "error" : "none"}

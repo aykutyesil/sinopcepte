@@ -23,7 +23,7 @@ export function TaxiCard({
   };
 
   return (
-    <div className="rounded-xl p-4 bg-[#111318] border border-slate-800/80 hover:border-slate-700 transition space-y-3">
+    <div className="rounded-xl p-4 bg-[#12212b] border border-slate-800/80 hover:border-slate-700 transition space-y-3">
       <div className="flex items-center justify-between">
         <h4 className="font-bold text-xs text-white">🚖 7/24 Taksi Durakları</h4>
         <span className="text-[10px] font-mono text-amber-400 font-bold">HAZIR</span>
@@ -46,7 +46,7 @@ export function TaxiCard({
           taxis.map((t) => (
             <div
               key={t.id}
-              className="p-2 rounded-lg bg-[#0c0e14] hover:bg-slate-900 text-slate-300 border border-slate-800/60 transition flex justify-between items-center gap-2 group"
+              className="p-2 rounded-lg bg-[#0e1b24] hover:bg-slate-900 text-slate-300 border border-slate-800/60 transition flex justify-between items-center gap-2 group"
             >
               <Link
                 href={`/mekan/${t.id}`}

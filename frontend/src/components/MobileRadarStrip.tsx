@@ -35,12 +35,12 @@ export function MobileRadarStrip({
   );
 
   const cardClass =
-    "rounded-xl p-2 sm:p-2.5 bg-[#111318] border border-slate-800/80 hover:border-slate-700 relative flex items-center justify-between gap-1 group cursor-pointer transition min-w-0";
+    "rounded-xl p-2 sm:p-2.5 bg-[#12212b] border border-slate-800/80 hover:border-slate-700 relative flex items-center justify-between gap-1 group cursor-pointer transition min-w-0";
 
   return (
     <div className="lg:hidden mt-2.5 grid grid-cols-2 gap-1.5 sm:gap-2">
       {/* 1. Mobil Canlı Hava Durumu Kartı */}
-      <div className="rounded-xl p-2 sm:p-2.5 bg-[#111318] border border-slate-800/80 hover:border-slate-700 relative overflow-hidden min-w-0 flex flex-col justify-between">
+      <div className="rounded-xl p-2 sm:p-2.5 bg-[#12212b] border border-slate-800/80 hover:border-slate-700 relative overflow-hidden min-w-0 flex flex-col justify-between">
         <div className="flex items-center justify-between gap-1 mb-1">
           <span className="text-[9px] font-bold text-cyan-400 uppercase tracking-tight truncate">
             {weather?.condition || "Sinop Hava"}

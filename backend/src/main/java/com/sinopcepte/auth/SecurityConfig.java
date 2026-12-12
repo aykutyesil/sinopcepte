@@ -77,7 +77,7 @@ public class SecurityConfig {
                                 "/api/auth/csrf", "/api/venues", "/api/venues/**",
                                 "/api/checkins", "/api/checkins/**", "/api/okeye4/**",
                                 "/api/confessions", "/api/confessions/**",
-                                "/api/campus/**", "/api/taxi/lobbies/**", "/api/taxi/**",
+                                "/api/campus/**", "/api/taxi/lobbies/**", "/api/taxi/**", "/api/jobs", "/api/posts", "/api/posts/*/replies",
                                 "/api/auth/validate-reset-token").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/register",
                                 "/api/auth/forgot-password", "/api/auth/reset-password",
