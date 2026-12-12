@@ -18,7 +18,7 @@ const LABELS: { text: string; lat: number; lng: number; sea?: boolean; size?: nu
   { text: "Liman", lat: 42.0175, lng: 35.158, sea: true },
 ];
 
-/** Pinleri kapsayan görünüm; çok yakın pinlerde bile en az 140 birim genişlik bırakır. */
+/** Pinleri kapsayan görünüm; çok yakın pinlerde bile en az 70 birim genişlik bırakır. */
 function fitView(all: [number, number][]): View {
   // Şehirden çok uzak tek tük yerler görünümü küçültmesin: varsayılan çerçevenin çevresindekileri al.
   const [dx, dy, dw, dh] = DEFAULT_VIEW;
@@ -33,7 +33,7 @@ function fitView(all: [number, number][]): View {
   let y0 = Math.min(...ys) - pad;
   const y1 = Math.max(...ys) + pad;
   const ratio = DEFAULT_VIEW[2] / DEFAULT_VIEW[3];
-  let w = Math.max(x1 - x0, 140);
+  let w = Math.max(x1 - x0, 70);
   const h = Math.max(y1 - y0, w / ratio);
   w = Math.max(w, h * ratio);
   const cx = (x0 + x1) / 2;
@@ -86,12 +86,17 @@ export function SinopMap({ items, allItems }: { items: readonly Item[]; allItems
   const target = zoom?.key === key ? zoom.view : fitted;
   const view = useAnimatedView(target);
   const zoomed = zoom?.key === key;
+  // En fazla yakınlaşmada bile ayrılmayan küme: pinleri çember şeklinde yay.
+  const [spread, setSpread] = useState<{ key: string; ids: string } | null>(null);
 
+  const spreadKey = spread?.key === key ? spread.ids : "";
   // Ekranda birbirine 26 pikselden yakın pinleri tek sayılı balonda topla.
   const clusters = useMemo(() => {
     const r = 26 * (target[2] / 700);
     const out: { x: number; y: number; members: typeof located }[] = [];
+    const spreadIds = spreadKey ? new Set(spreadKey.split(",")) : null;
     for (const l of located) {
+      if (spreadIds?.has(l.it.id)) continue;
       const c = out.find((o) => Math.hypot(o.x - l.p[0], o.y - l.p[1]) < r);
       if (c) {
         c.members.push(l);
@@ -100,7 +105,7 @@ export function SinopMap({ items, allItems }: { items: readonly Item[]; allItems
       } else out.push({ x: l.p[0], y: l.p[1], members: [l] });
     }
     return out;
-  }, [located, target]);
+  }, [located, target, spreadKey]);
   const unit = view[2] / 700; // pin ve yazı boyutu yakınlaşmada sabit görünsün
 
   return (
@@ -183,6 +188,40 @@ export function SinopMap({ items, allItems }: { items: readonly Item[]; allItems
             );
           })()}
 
+          {spread?.key === key &&
+            (() => {
+              const ms = located.filter((l) => spread.ids.split(",").includes(l.it.id));
+              const cx = ms.reduce((a, m) => a + m.p[0], 0) / ms.length;
+              const cy = ms.reduce((a, m) => a + m.p[1], 0) / ms.length;
+              const rad = (ms.length > 6 ? 40 : 28) * unit;
+              return ms.map(({ it }, i) => {
+                const ang = (i / ms.length) * Math.PI * 2 - Math.PI / 2;
+                const x = cx + Math.cos(ang) * rad;
+                const y = cy + Math.sin(ang) * rad + 10 * unit;
+                const color = categoryColor(it.category);
+                const active = it.id === selected;
+                return (
+                  <g key={it.id}>
+                    <line x1={cx} y1={cy} x2={x} y2={y} stroke="#0B3A4A" strokeOpacity="0.35" strokeWidth={1.2 * unit} />
+                    <g
+                      transform={`translate(${x} ${y}) scale(${unit * (active ? 1.35 : 1)})`}
+                      className="cursor-pointer"
+                      role="button"
+                      aria-label={it.title}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelected(it.id);
+                      }}
+                    >
+                      <g className="sinop-pin">
+                        <path d="M0 0 C-7 -9 -9 -13 -9 -17 A9 9 0 1 1 9 -17 C9 -13 7 -9 0 0 Z" fill={color} stroke="#fff" strokeWidth="1.5" />
+                        <circle cx="0" cy="-17" r="3.2" fill="#fff" />
+                      </g>
+                    </g>
+                  </g>
+                );
+              });
+            })()}
           {clusters.map((c, i) => {
             if (c.members.length > 1) {
               const colors = [...new Set(c.members.map((m) => categoryColor(m.it.category)))];
@@ -196,7 +235,13 @@ export function SinopMap({ items, allItems }: { items: readonly Item[]; allItems
                   onClick={(e) => {
                     e.stopPropagation();
                     setSelected(null);
-                    setZoom({ key, view: fitView(c.members.map((m) => m.p)) });
+                    const next = fitView(c.members.map((m) => m.p));
+                    // Daha fazla yakınlaşma ayırmayacaksa (aynı/çok yakın konum) yay.
+                    if (next[2] >= target[2] * 0.85 || next[2] <= 71) {
+                      setSpread({ key, ids: c.members.map((m) => m.it.id).join(",") });
+                    } else {
+                      setZoom({ key, view: next });
+                    }
                   }}
                 >
                   <g className="sinop-pin" style={{ animationDelay: `${Math.min(i, 30) * 25}ms` }}>
@@ -247,7 +292,10 @@ export function SinopMap({ items, allItems }: { items: readonly Item[]; allItems
         {zoomed && (
           <button
             type="button"
-            onClick={() => setZoom(null)}
+            onClick={() => {
+              setZoom(null);
+              setSpread(null);
+            }}
             className="absolute right-3 top-3 z-10 rounded-full bg-[#0B3A4A] px-3 py-1.5 text-xs font-semibold text-[#fff] shadow"
           >
             Tümünü göster
