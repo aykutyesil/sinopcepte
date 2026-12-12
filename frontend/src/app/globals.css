@@ -271,3 +271,6 @@ body {
 @keyframes sinopBoat { 0%, 100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(4deg) translateY(1.5px); } }
 .sinop-pin { animation: sinopPin 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
 @keyframes sinopPin { from { transform: translateY(-28px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.sinop-ping { animation: sinopPing 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes sinopPing { 0% { transform: scale(0.4); opacity: 0.45; } 100% { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sinop-ping, .sinop-waves, .sinop-boat, .sinop-pin { animation: none; } }

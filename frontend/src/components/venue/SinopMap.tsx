@@ -68,7 +68,16 @@ function useAnimatedView(target: View, instant: boolean): View {
 }
 
 /** Sinop'un çizim haritası: gerçek kıyı çizgisi, kategori renginde pinler. */
-export function SinopMap({ items, allItems }: { items: readonly Item[]; allItems: readonly Item[] }) {
+export function SinopMap({
+  items,
+  allItems,
+  focus = null,
+}: {
+  items: readonly Item[];
+  allItems: readonly Item[];
+  /** Karttaki "Haritada" düğmesi: bu yere yakınlaş ve seç. `n` her basışta değişir. */
+  focus?: { id: string; n: number } | null;
+}) {
   const located = useMemo(
     () => items.filter(hasLocation).map((it) => ({ it, p: project(it.lat, it.lng) })),
     [items],
@@ -162,6 +171,18 @@ export function SinopMap({ items, allItems }: { items: readonly Item[]; allItems
     // zoomAt yalnız ref ve setState kullanır; bir kez bağlamak yeterli.
   }, []);
   const zoomed = zoom?.key === key;
+
+  // Odak isteği geldiğinde (render sırasında, bir kez) yakınlaş ve seç.
+  const [handledFocus, setHandledFocus] = useState<number | null>(null);
+  if (focus && focus.n !== handledFocus) {
+    setHandledFocus(focus.n);
+    const hit = located.find((l) => l.it.id === focus.id);
+    if (hit) {
+      const [px, py] = hit.p;
+      setZoom({ key, view: [px - 50, py - 30, 100, 60] });
+      setPick({ key, id: hit.it.id });
+    }
+  }
   // En fazla yakınlaşmada bile ayrılmayan küme: pinleri çember şeklinde yay.
   const [spread, setSpread] = useState<{ key: string; ids: string } | null>(null);
 

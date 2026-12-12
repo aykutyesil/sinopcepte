@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { avatarEmoji } from "@/lib/avatars";
 import type { AuthUser, Item } from "@/lib/types";
@@ -10,7 +10,8 @@ import { CheckInModal } from "@/components/CheckInModal";
 import { useFeatures } from "@/hooks/useFeatures";
 import { SelectVenueModal } from "./SelectVenueModal";
 import { SinopMap } from "./SinopMap";
-import { PLACE_CATEGORIES, categoryColor, categoryLabel, isOsmPlace, type PlaceCategory } from "@/lib/places";
+import { PLACE_CATEGORIES, categoryColor, categoryLabel, hasLocation, isOsmPlace, type PlaceCategory } from "@/lib/places";
+import { MapSymbols, MiniMap } from "./MiniMap";
 
 type VenueSubFilter = "all" | PlaceCategory;
 
@@ -46,6 +47,14 @@ export function VenueFeed({
 
   // İlk çizim sunucuyla aynı (havuz görseli); mount sonrası mekan sahibinin yüklediği foto gelir.
   const useStorage = useSyncExternalStore(noopSubscribe, () => true, () => false);
+
+  // "Haritada" düğmesi: haritayı o yere yakınlaştır ve görünür alana kaydır.
+  const [mapFocus, setMapFocusState] = useState<{ id: string; n: number } | null>(null);
+  const mapRef = useRef<HTMLDivElement>(null);
+  const setMapFocus = (f: { id: string; n: number }) => {
+    setMapFocusState(f);
+    mapRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
 
   const cleanQ = query.toLowerCase().trim();
 
@@ -105,43 +114,76 @@ export function VenueFeed({
 
       {/* Mekan isimleri: sade grid, tıklayınca mekan profili */}
       {filteredItems.length > 0 ? (
-        <div className="grid grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-2 sm:gap-3" data-testid="venue-grid">
-          {filteredItems.map((item) => (
-            <Link
-              key={item.id}
-              href={venueHref(item.id, items)}
-              className="group rounded-2xl overflow-hidden border border-[#D6E4EA] bg-[#FFFFFF] hover:border-[#0B3A4A]/40 hover:shadow-md transition min-w-0 flex flex-col"
-              title={`${item.title} profili`}
-            >
-              {isOsmPlace(item) ? (
-                <span
-                  className="flex h-14 items-center px-3"
-                  style={{ backgroundColor: `${categoryColor(item.category)}1A` }}
-                >
+        <div className="grid grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-2.5 sm:gap-4" data-testid="venue-grid">
+          {filteredItems.map((item) => {
+            const color = categoryColor(item.category);
+            const phone = (item.phone ?? "").replace(/\s/g, "");
+            const rating = item.rating ? Number(item.rating) : null;
+            const desc = (item.desc ?? "").trim();
+            return (
+              <article
+                key={item.id}
+                className="group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#D6E4EA] bg-[#FFFFFF] transition hover:-translate-y-0.5 hover:border-[#0B3A4A]/30 hover:shadow-[0_10px_24px_-12px_rgba(11,58,74,0.35)]"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#E8F0F3]">
+                  {isOsmPlace(item) && hasLocation(item) ? (
+                    <MiniMap lat={item.lat} lng={item.lng} color={color} />
+                  ) : (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={venueCoverPhoto(item, useStorage)}
+                      alt=""
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  )}
                   <span
-                    className="rounded-full px-2.5 py-1 text-xs font-semibold text-[#fff]"
-                    style={{ backgroundColor: categoryColor(item.category) }}
+                    className="absolute left-2.5 top-2.5 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#fff] shadow-sm"
+                    style={{ backgroundColor: color }}
                   >
                     {categoryLabel(item.category)}
                   </span>
-                </span>
-              ) : (
-                <span className="block aspect-[4/3] overflow-hidden bg-[#E8F0F3]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={venueCoverPhoto(item, useStorage)}
-                    alt=""
-                    loading="lazy"
-                    className="w-full h-full object-cover transition duration-300 group-hover:scale-105"
-                  />
-                </span>
-              )}
-              <span className="block p-3 min-w-0">
-                <span className="block font-display text-base font-bold text-[#0B3A4A] leading-tight truncate">{item.title}</span>
-                <span className="block text-xs text-[#45636F] truncate mt-1">{item.location}</span>
-              </span>
-            </Link>
-          ))}
+                  {rating !== null && !Number.isNaN(rating) && (
+                    <span className="absolute right-2.5 top-2.5 rounded-full bg-[#FFFFFF]/95 px-2 py-0.5 text-[11px] font-bold text-[#0B3A4A] shadow-sm">
+                      <span className="text-[#E39A22]">★</span> {rating.toFixed(1)}
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex flex-1 flex-col gap-1 p-3">
+                  <Link
+                    href={venueHref(item.id, items)}
+                    className="font-display text-[15px] font-bold leading-snug text-[#0B3A4A] after:absolute after:inset-0 after:content-[''] line-clamp-2"
+                  >
+                    {item.title}
+                  </Link>
+                  <span className="truncate text-xs text-[#45636F]">{item.location.replace(/^📍\s*/, "")}</span>
+                  {desc && <span className="line-clamp-2 text-xs leading-relaxed text-[#5E7E8B]">{desc}</span>}
+
+                  <div className="relative z-10 mt-auto flex gap-1.5 pt-2">
+                    {hasLocation(item) && (
+                      <button
+                        type="button"
+                        onClick={() => setMapFocus({ id: item.id, n: Date.now() })}
+                        className="flex-1 rounded-lg bg-[#E8F0F3] px-2 py-1.5 text-xs font-semibold text-[#0B3A4A] transition hover:bg-[#D6E4EA]"
+                      >
+                        Haritada
+                      </button>
+                    )}
+                    {phone && (
+                      <a
+                        href={`tel:${phone}`}
+                        className="flex-1 rounded-lg px-2 py-1.5 text-center text-xs font-semibold text-[#fff] transition hover:opacity-90"
+                        style={{ backgroundColor: color }}
+                      >
+                        Ara
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       ) : (
         <div className="p-8 rounded-2xl bg-[#FFFFFF] border border-slate-800/80 text-center space-y-2">
@@ -150,7 +192,10 @@ export function VenueFeed({
         </div>
       )}
 
-      <SinopMap items={filteredItems} allItems={items} />
+      <div ref={mapRef}>
+        <SinopMap items={filteredItems} allItems={items} focus={mapFocus} />
+      </div>
+      <MapSymbols />
 
       {/* Mekan Seçim Modalı */}
       <SelectVenueModal
