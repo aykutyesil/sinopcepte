@@ -17,7 +17,7 @@ export function CreateVenueEventModal({
 }) {
   const [title, setTitle] = useState("");
   const [date, setDate] = useState("Bu Akşam • 21:00");
-  const [badge, setBadge] = useState("⚡ CANLI PROGRAM");
+  const [badge, setBadge] = useState("⚡ PROGRAM");
   const [desc, setDesc] = useState("");
   const [wa, setWa] = useState(profile.wa || "");
 
@@ -32,9 +32,9 @@ export function CreateVenueEventModal({
       venue: profile.title,
       location: profile.location,
       title: title.trim(),
-      date: date.trim() || "Canlı Etkinlik",
-      badge: badge.trim() || "⚡ CANLI PROGRAM",
-      desc: desc.trim() || `${profile.title} mekanında özel etkinlik ve canlı yayın.`,
+      date: date.trim() || "Etkinlik",
+      badge: badge.trim() || "⚡ PROGRAM",
+      desc: desc.trim() || `${profile.title} mekanında özel etkinlik.`,
       wa: wa.trim() || profile.wa || "",
     });
 
@@ -68,7 +68,7 @@ export function CreateVenueEventModal({
         <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
           <div>
             <label className="block text-[11px] font-bold text-slate-300 mb-1">
-              Etkinlik / Canlı Yayın Başlığı
+              Etkinlik Başlığı
             </label>
             <input
               type="text"

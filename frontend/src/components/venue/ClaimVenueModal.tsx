@@ -124,7 +124,7 @@ export function ClaimVenueModal({
               <ul className="list-disc list-inside mt-1 space-y-0.5 text-[11px] text-amber-300/90">
                 <li>Mekan menüsünü ve fiyatlarını dilediğiniz gibi güncelleyin.</li>
                 <li>Fotoğraf galerisi ekleyin veya düzenleyin.</li>
-                <li>Mekanınızda gerçekleşecek canlı etkinlikleri ve yayınları duyurun.</li>
+                <li>Mekanınızda gerçekleşecek etkinlikleri duyurun.</li>
               </ul>
             </div>
 

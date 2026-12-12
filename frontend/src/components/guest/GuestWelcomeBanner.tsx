@@ -30,11 +30,11 @@ export function GuestWelcomeBanner({
 
       <div className="space-y-2.5 pr-6">
         <h2 className="text-base sm:text-lg font-bold text-white font-display tracking-tight">
-          Sinop&apos;un Canlı Şehir &amp; Gençlik Portalı
+          Sinop&apos;un Şehir &amp; Gençlik Portalı
         </h2>
 
         <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-xl">
-          Mekanlar, canlı etkinlikler, gece itirafları, okey masaları ve öğrenci pazarı tek ekranda.
+          Mekanlar, etkinlikler, gece itirafları, okey masaları ve öğrenci pazarı tek ekranda.
         </p>
 
         {/* Sade Minimalist Gri Haplar */}

@@ -77,7 +77,7 @@ export function SharedTaxiFeed({ currentUser }: { currentUser?: AuthUser | null 
           <div className="flex items-center gap-2">
             <span className="text-xl">🚖</span>
             <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-              Canlı Taksi Lobisi &amp; Masraf Paylaşımı
+              Ortak Taksi &amp; Masraf Paylaşımı
             </h2>
           </div>
           <p className="text-xs text-slate-600 dark:text-slate-400 max-w-lg leading-relaxed">

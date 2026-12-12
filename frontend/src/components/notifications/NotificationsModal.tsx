@@ -102,7 +102,7 @@ export function NotificationsModal({
                   </span>
                 )}
               </h3>
-              <p className="text-[11px] text-slate-400">İşlemlerine ve şehre dair canlı anlık bildirimler</p>
+              <p className="text-[11px] text-slate-400">İşlemlerine ve şehre dair bildirimler</p>
             </div>
           </div>
         </div>
@@ -238,7 +238,7 @@ export function NotificationsModal({
 
         {/* Alt Kısım */}
         <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
-          <span>SinopCepte Canlı Bildirim Merkezi</span>
+          <span>SinopCepte Bildirimler</span>
           <button
             onClick={onClose}
             className="text-xs font-bold text-white hover:text-rose-400 transition"

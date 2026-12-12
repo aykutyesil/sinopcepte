@@ -17,7 +17,7 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "SinopCepte | Canlı Şehir Rehberi & Dikey Akış Portalı",
+  title: "SinopCepte | Sinop Şehir Rehberi",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

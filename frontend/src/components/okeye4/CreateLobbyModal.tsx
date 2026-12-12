@@ -446,7 +446,7 @@ export function CreateLobbyModal({
               type="submit"
               className="flex-2 py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 hover:opacity-95 text-white font-black shadow-lg shadow-rose-950/40 transition flex items-center justify-center gap-2"
             >
-              <span>🚀 Masayı Canlıya Al</span>
+              <span>Masayı Aç</span>
             </button>
           </div>
         </form>

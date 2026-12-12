@@ -372,14 +372,14 @@ export function VenueProfileClient({
                   onClick={() => setEventOpen(true)}
                   className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition flex items-center gap-2 shadow"
                 >
-                  <span>➕ Yeni Canlı Program / Etkinlik Ekle</span>
+                  <span>➕ Etkinlik Ekle</span>
                 </button>
               </div>
             )}
 
             {venueEvents.length === 0 ? (
               <div className="p-12 text-center bg-[#0a141b] rounded-3xl border border-slate-800 text-slate-400 text-xs">
-                Bu mekana ait planlanmış canlı yayın veya etkinlik bulunmuyor.
+                Bu mekana ait planlanmış etkinlik bulunmuyor.
               </div>
             ) : (
               venueEvents.map((ev) => (

@@ -21,6 +21,18 @@ export const MAIN_TABS: { key: MainTab; label: string }[] = [
   { key: "kesfet", label: "Keşfet & Rehber" },
 ];
 
+const PAGE_TITLES: Record<MainTab, string> = {
+  mekan: "Mekanlar",
+  sosyal: "Akış",
+  oyunlar: "Okey Masaları",
+  ilanlar: "2. El İlanlar",
+  kampus: "SNÜ Notlar",
+  taksi: "Ortak Taksi",
+  dolmus: "Dolmuş Saatleri",
+  isler: "İş & Usta",
+  kesfet: "Keşfet",
+};
+
 export function FeedHeader({
   query,
   onQuery,
@@ -28,6 +40,7 @@ export function FeedHeader({
   pharmacy,
   pharmacyState,
   onOpenNotifications,
+  activeTab,
 }: {
   query: string;
   onQuery: (q: string) => void;
@@ -43,11 +56,10 @@ export function FeedHeader({
   return (
     <div className="sticky top-0 z-20 backdrop-blur-xl bg-[#0a141b]/90 pb-2 mb-3 border-b border-slate-800/80">
       <div className="flex items-center justify-between gap-2 mb-2.5">
-        {/* Sol: Başlık + Minik Canlı Noktası */}
+        {/* Sol: Başlık (açık sekmenin adı) */}
         <div className="min-w-0 flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" title="Canlı Akış Aktif" />
           <h1 className="text-base sm:text-lg font-bold text-white tracking-tight truncate">
-            Sinop Canlı Akışı
+            {PAGE_TITLES[activeTab ?? "mekan"]}
           </h1>
         </div>
 
@@ -56,7 +68,7 @@ export function FeedHeader({
           {/* Hava Durumu Sade Text Rozet */}
           <div
             className="lg:hidden inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-slate-800 bg-[#12212b] text-slate-300 font-mono text-[11px]"
-            title={weather ? `${weather.condition} • Rüzgar: ${weather.windSpeed} km/s • Nem: %${weather.humidity}` : "Sinop Canlı Hava Durumu"}
+            title={weather ? `${weather.condition} • Rüzgar: ${weather.windSpeed} km/s • Nem: %${weather.humidity}` : "Sinop Hava Durumu"}
           >
             <span>{weatherTemp(weather)}</span>
             <span>{weatherIconOf(weather)}</span>

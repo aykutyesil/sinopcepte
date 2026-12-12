@@ -22,7 +22,7 @@ export function FeaturesHub({
           SinopCepte Özellikler &amp; Şehir Rehberi
         </h2>
         <p className="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-xl">
-          Şehir veritabanı, mekanlar, itiraflar, canlı oyun masaları, kampüs notları ve ortak taksi tek ekranda.
+          Şehir veritabanı, mekanlar, itiraflar, okey masaları, kampüs notları ve ortak taksi tek ekranda.
         </p>
       </section>
 
@@ -136,7 +136,7 @@ export function FeaturesHub({
         <div className="p-4 sm:p-5 rounded-xl bg-[#12212b] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between space-y-3">
           <div className="space-y-1.5">
             <span className="text-[10px] font-mono text-amber-400 font-semibold tracking-wider">06 / TAKSİ</span>
-            <h3 className="text-sm sm:text-base font-bold text-white">🚖 Canlı Ortak Taksi Lobisi</h3>
+            <h3 className="text-sm sm:text-base font-bold text-white">🚖 Ortak Taksi</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
               Havalimanı, Otogar ve Kampüs güzergahlarında taksi masrafını bölüş. Taksiye kişi ara veya açık lobilerden birine katıl.
             </p>

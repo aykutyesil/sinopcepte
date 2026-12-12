@@ -17,7 +17,7 @@ import { FILTER_FEATURE, isOn } from "@/lib/features";
 
 const NAV: { filter: FeedFilter; icon: string; label: string; badge?: string }[] = [
   { filter: "mekan", icon: "🍸", label: "Mekan Rehberi", badge: "ANA" },
-  { filter: "itiraf", icon: "🤫", label: "Akış", badge: "CANLI" },
+  { filter: "itiraf", icon: "🤫", label: "Akış" },
   { filter: "okeye4", icon: "🀄", label: "Okeye 4. Masaları" },
   { filter: "ilan", icon: "🏷️", label: "2. El & Öğrenci Pazarı" },
   { filter: "kampus", icon: "🎓", label: "SNÜ Kampüs & Notlar", badge: "YENİ" },
@@ -72,7 +72,7 @@ export function Dock({
             <span className="text-lg font-black tracking-tight text-slate-900 dark:text-white font-display">
               Sinop<span className="text-rose-500">Cepte</span>
             </span>
-            <span className="block text-[9px] font-mono text-cyan-600 dark:text-cyan-400 font-bold uppercase">Canlı Şehir Akışı</span>
+            <span className="block text-[9px] font-mono text-cyan-600 dark:text-cyan-400 font-bold uppercase">Sinop Şehir Rehberi</span>
           </div>
         </div>
 
@@ -97,7 +97,7 @@ export function Dock({
             type="button"
             onClick={onOpenNotifications}
             className="w-full p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-gradient-to-r from-rose-50/80 via-purple-50/60 to-slate-100 dark:from-rose-950/80 dark:via-purple-950/50 dark:to-slate-900 border border-rose-200 dark:border-rose-500/50 hover:border-rose-300 dark:hover:border-rose-400 text-slate-800 dark:text-slate-100 font-bold text-xs flex items-center justify-center md:justify-between transition group shadow-xs active:scale-98"
-            title="Canlı Bildirimler"
+            title="Bildirimler"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="text-base sm:text-lg group-hover:scale-110 transition shrink-0">🔔</span>
@@ -206,7 +206,7 @@ function AccountButton({ me }: { me: AuthUser | null | undefined }) {
   );
 }
 
-/** Sol menüde sade "Canlı Akış": yalnız etkinlik adı + tarih; tıklayınca detay penceresi. */
+/** Sol menüde sade "Yaklaşan Etkinlikler": yalnız etkinlik adı + tarih; tıklayınca detay penceresi. */
 function LiveEventsList({ events }: { events: readonly LiveEvent[] }) {
   const [open, setOpen] = useState<LiveEvent | null>(null);
   if (events.length === 0) return null;
@@ -214,8 +214,7 @@ function LiveEventsList({ events }: { events: readonly LiveEvent[] }) {
   return (
     <section className="hidden md:block mt-5 pt-4 border-t border-slate-800/80" data-testid="live-events">
       <h2 className="px-2 mb-2 text-[11px] font-bold text-slate-400 flex items-center gap-1.5">
-        <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
-        Canlı Akış
+        Yaklaşan Etkinlikler
       </h2>
       <ul className="space-y-0.5">
         {list.map((ev) => (

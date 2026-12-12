@@ -73,8 +73,8 @@ export function Okeye4Feed({ me }: { me?: AuthUser | null }) {
                   <h2 className="text-base sm:text-xl font-black text-white font-display">
                     Okeye 4. Aranıyor
                   </h2>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-rose-500 text-white animate-pulse">
-                    CANLI EŞLEŞME
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-rose-500 text-white">
+                    EŞLEŞME AÇIK
                   </span>
                 </div>
                 <p className="text-xs text-slate-300 mt-0.5">

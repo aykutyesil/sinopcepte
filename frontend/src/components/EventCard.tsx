@@ -37,7 +37,7 @@ export function EventCard({ ev }: { ev: LiveEvent }) {
         <p className="text-xs text-slate-300 mt-2 leading-relaxed break-words">{ev.desc}</p>
 
         <div className="mt-3.5 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2.5">
-          <span className="text-[11px] font-mono font-medium text-emerald-400 truncate">● Canlı Yayın &amp; Rezervasyon</span>
+          <span className="text-[11px] font-mono font-medium text-emerald-400 truncate">Etkinlik &amp; Rezervasyon</span>
           <a
             href={eventReserveHref(ev)}
             target="_blank"
