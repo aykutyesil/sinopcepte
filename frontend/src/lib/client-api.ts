@@ -143,3 +143,18 @@ export async function deleteItem(id: string): Promise<void> {
 export async function deleteEvent(id: string): Promise<void> {
   await write("DELETE", `/api/admin/events/${encodeURIComponent(id)}`);
 }
+
+// --- Özellik bayrakları (admin) ---
+
+export type AdminFeatureFlag = { key: string; enabled: boolean; updatedBy: string | null; updatedAt: string };
+
+export async function fetchAdminFeatures(): Promise<AdminFeatureFlag[]> {
+  const res = await fetch("/api/admin/features", { credentials: "same-origin", cache: "no-store" });
+  if (!res.ok) throw await toApiError(res, "GET /api/admin/features");
+  return (await res.json()) as AdminFeatureFlag[];
+}
+
+export async function setFeatureFlag(key: string, enabled: boolean): Promise<AdminFeatureFlag> {
+  const res = await write("PUT", `/api/admin/features/${encodeURIComponent(key)}`, { enabled });
+  return (await res.json()) as AdminFeatureFlag;
+}

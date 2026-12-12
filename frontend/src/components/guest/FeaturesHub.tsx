@@ -3,6 +3,8 @@
 import Link from "next/link";
 import type { AuthUser } from "@/lib/types";
 import type { MainTab } from "@/components/FeedHeader";
+import { useFeatures } from "@/hooks/useFeatures";
+import { TAB_FEATURE, isOn } from "@/lib/features";
 
 export function FeaturesHub({
   me,
@@ -11,6 +13,7 @@ export function FeaturesHub({
   me?: AuthUser | null;
   onSwitchTab?: (tab: MainTab) => void;
 }) {
+  const features = useFeatures();
   return (
     <div className="space-y-4">
       {/* Başlık Banner */}
@@ -45,6 +48,7 @@ export function FeaturesHub({
         </div>
 
         {/* 2. Gece İtirafları */}
+        {isOn(features, TAB_FEATURE["sosyal"]) && (
         <div className="p-4 sm:p-5 rounded-xl bg-[#12212b] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between space-y-3">
           <div className="space-y-1.5">
             <span className="text-[10px] font-mono text-slate-500 font-semibold tracking-wider">02 / SOSYAL</span>
@@ -62,8 +66,10 @@ export function FeaturesHub({
             <span>→</span>
           </button>
         </div>
+        )}
 
         {/* 3. Okeye 4. Aranıyor */}
+        {isOn(features, TAB_FEATURE["oyunlar"]) && (
         <div className="p-4 sm:p-5 rounded-xl bg-[#12212b] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between space-y-3">
           <div className="space-y-1.5">
             <span className="text-[10px] font-mono text-slate-500 font-semibold tracking-wider">03 / OYUNLAR</span>
@@ -81,8 +87,10 @@ export function FeaturesHub({
             <span>→</span>
           </button>
         </div>
+        )}
 
         {/* 4. 2. El & Öğrenci Pazarı */}
+        {isOn(features, TAB_FEATURE["ilanlar"]) && (
         <div className="p-4 sm:p-5 rounded-xl bg-[#12212b] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between space-y-3">
           <div className="space-y-1.5">
             <span className="text-[10px] font-mono text-slate-500 font-semibold tracking-wider">04 / PAZAR</span>
@@ -100,8 +108,10 @@ export function FeaturesHub({
             <span>→</span>
           </button>
         </div>
+        )}
 
         {/* 5. SNÜ Notlar */}
+        {isOn(features, TAB_FEATURE["kampus"]) && (
         <div className="p-4 sm:p-5 rounded-xl bg-[#12212b] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between space-y-3">
           <div className="space-y-1.5">
             <span className="text-[10px] font-mono text-slate-500 font-semibold tracking-wider">05 / KAMPÜS</span>
@@ -119,8 +129,10 @@ export function FeaturesHub({
             <span>→</span>
           </button>
         </div>
+        )}
 
         {/* 6. Ortak Taksi */}
+        {isOn(features, TAB_FEATURE["taksi"]) && (
         <div className="p-4 sm:p-5 rounded-xl bg-[#12212b] border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between space-y-3">
           <div className="space-y-1.5">
             <span className="text-[10px] font-mono text-amber-400 font-semibold tracking-wider">06 / TAKSİ</span>
@@ -138,6 +150,7 @@ export function FeaturesHub({
             <span>→</span>
           </button>
         </div>
+        )}
       </div>
 
       {/* Giriş & Kayıt Çağrısı (Misafirler için) */}

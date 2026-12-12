@@ -7,6 +7,7 @@ import type { AuthUser, Item } from "@/lib/types";
 import Link from "next/link";
 import { venueCoverPhoto, venueHref } from "@/lib/venue-profile";
 import { CheckInModal } from "@/components/CheckInModal";
+import { useFeatures } from "@/hooks/useFeatures";
 import { SelectVenueModal } from "./SelectVenueModal";
 
 type VenueSubFilter = "all" | "pub" | "kafe" | "tekel" | "eczane" | "taksi";
@@ -35,6 +36,7 @@ export function VenueFeed({
   const [subFilter, setSubFilter] = useState<VenueSubFilter>("all");
   const [isVenueSelectorOpen, setIsVenueSelectorOpen] = useState(false);
   const [selectedVenueForCheckin, setSelectedVenueForCheckin] = useState<Item | null>(null);
+  const checkinOn = useFeatures().checkin === true;
 
   const handleQuickCheckinClick = () => {
     if (!me) {
@@ -76,6 +78,7 @@ export function VenueFeed({
   return (
     <div className="space-y-4">
       {/* Twitter (X) Tarzı Sade Check-In Kutusu */}
+      {checkinOn && (
       <section className="p-3 sm:p-4 rounded-xl bg-[#12212b] border border-slate-800/80 flex items-center gap-3">
         <div className="w-9 h-9 rounded-full bg-slate-800 text-slate-300 border border-slate-700 flex items-center justify-center text-base shrink-0 select-none">
           {me ? avatarEmoji(me.avatar) : "👤"}
@@ -91,6 +94,7 @@ export function VenueFeed({
           </span>
         </button>
       </section>
+      )}
 
       {/* Alt Kategori Filtre Çipleri */}
       <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
@@ -158,7 +162,7 @@ export function VenueFeed({
       />
 
       {/* Check-In Modalı */}
-      {selectedVenueForCheckin && (
+      {selectedVenueForCheckin && checkinOn && (
         <CheckInModal
           item={selectedVenueForCheckin}
           currentUser={me}

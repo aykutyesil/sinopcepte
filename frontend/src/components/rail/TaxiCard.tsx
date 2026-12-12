@@ -4,6 +4,7 @@ import Link from "next/link";
 import { formatPhone } from "@/lib/feed";
 import type { Item, LoadState } from "@/lib/types";
 import { railListPlaceholder } from "./placeholder";
+import { useFeatures } from "@/hooks/useFeatures";
 
 export function TaxiCard({
   taxis,
@@ -14,6 +15,7 @@ export function TaxiCard({
   state: LoadState;
   onOpenTaxiLobby?: () => void;
 }) {
+  const taxiLobbyOn = useFeatures().taxi === true;
   const handleLobbyClick = () => {
     if (onOpenTaxiLobby) {
       onOpenTaxiLobby();
@@ -30,6 +32,7 @@ export function TaxiCard({
       </div>
 
       {/* 🚖 Ortak Taksi Hızlı Geçiş Butonu */}
+      {taxiLobbyOn && (
       <button
         type="button"
         onClick={handleLobbyClick}
@@ -38,6 +41,7 @@ export function TaxiCard({
         <span className="truncate">🚕 Ortak Taksi Masraf Paylaşımı</span>
         <span className="shrink-0 text-sm">→</span>
       </button>
+      )}
 
       <div className="space-y-1.5 text-xs">
         {taxis.length === 0 ? (

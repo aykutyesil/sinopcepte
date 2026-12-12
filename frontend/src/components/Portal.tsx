@@ -6,6 +6,8 @@ import { buildFeed } from "@/lib/feed";
 import { fetchMe, isAdmin as hasAdminRole, logout } from "@/lib/client-api";
 import type { AuthUser, FeedFilter, LiveEvent, PortalData } from "@/lib/types";
 import { useWeather } from "@/hooks/useWeather";
+import { useFeatures } from "@/hooks/useFeatures";
+import { TAB_FEATURE, isOn } from "@/lib/features";
 import { Dock } from "./Dock";
 import { FeedHeader, type MainTab } from "./FeedHeader";
 import { FeedStream } from "./FeedStream";
@@ -32,6 +34,7 @@ import { getVenueEvents, toLiveEvent, VENUE_UPDATED_EVENT } from "@/lib/venue-pr
 export function Portal({ data }: { data: PortalData | null }) {
   const router = useRouter();
   const weather = useWeather();
+  const features = useFeatures();
 
   const [filter, setFilter] = useState<FeedFilter>("mekan");
   const [activeTab, setActiveTab] = useState<MainTab>("mekan");
@@ -182,7 +185,7 @@ export function Portal({ data }: { data: PortalData | null }) {
 
           {/* Giriş yapmamış misafirler için şık vitrin bannerı */}
 
-          {activeTab === "mekan" ? (
+          {activeTab === "mekan" || !isOn(features, TAB_FEATURE[activeTab]) ? (
             <VenueFeed
               items={items}
               me={me}

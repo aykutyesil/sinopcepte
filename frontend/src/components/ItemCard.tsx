@@ -6,6 +6,7 @@ import { displayRating, itemPrimaryAction } from "@/lib/feed";
 import type { AuthUser, Item } from "@/lib/types";
 import { getCheckInState, getMyActiveCheckIn, formatTimeAtVenue, type MyActiveCheckIn, type VenueCheckInState } from "@/lib/checkin";
 import { CheckInModal } from "./CheckInModal";
+import { useFeatures } from "@/hooks/useFeatures";
 
 export function ItemCard({
   item,
@@ -22,6 +23,7 @@ export function ItemCard({
   const [modalOpen, setModalOpen] = useState(false);
   const [checkInState, setCheckInState] = useState<Record<string, VenueCheckInState>>({});
   const [myCheckIn, setMyCheckIn] = useState<MyActiveCheckIn | null>(null);
+  const checkinOn = useFeatures().checkin === true;
 
   const refreshState = () => {
     setCheckInState(getCheckInState());
@@ -83,7 +85,7 @@ export function ItemCard({
           <p className="text-xs text-slate-300 mt-2 leading-relaxed break-words">{item.desc}</p>
 
           {/* 📍 SWARM MEKAN CHECK-IN ROZETİ */}
-          {isMekan && (
+          {isMekan && checkinOn && (
             <div
               onClick={() => setModalOpen(true)}
               className="mt-3 p-2.5 rounded-lg bg-[#0e1b24] hover:bg-slate-900/60 border border-slate-800/80 hover:border-slate-700 cursor-pointer transition flex items-center justify-between gap-2 group/swarm"
@@ -164,7 +166,7 @@ export function ItemCard({
         </div>
       </article>
 
-      {modalOpen && (
+      {modalOpen && checkinOn && (
         <CheckInModal
           item={item}
           currentUser={currentUser}

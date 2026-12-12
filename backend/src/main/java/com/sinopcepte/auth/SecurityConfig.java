@@ -74,7 +74,7 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/api/items", "/api/events", "/api/pharmacy/today", "/api/dolmus",
-                                "/api/auth/csrf", "/api/venues", "/api/venues/**",
+                                "/api/auth/csrf", "/api/features", "/api/venues", "/api/venues/**",
                                 "/api/checkins", "/api/checkins/**", "/api/okeye4/**",
                                 "/api/confessions", "/api/confessions/**",
                                 "/api/campus/**", "/api/taxi/lobbies/**", "/api/taxi/**", "/api/jobs", "/api/posts", "/api/posts/*/replies",

@@ -2,10 +2,15 @@ package com.sinopcepte;
 
 import java.io.InputStream;
 
+import org.junit.jupiter.api.BeforeEach;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
+
+import com.sinopcepte.feature.FeatureFlagService;
 
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
@@ -26,6 +31,19 @@ public abstract class IntegrationTestBase {
 
     @LocalServerPort
     protected int port;
+
+    @Autowired
+    protected JdbcTemplate jdbc;
+
+    @Autowired
+    protected FeatureFlagService featureFlags;
+
+    /** Özellik testleri dışındaki testler tüm özellikleri açık varsayar. */
+    @BeforeEach
+    void enableAllFeatures() {
+        jdbc.update("UPDATE feature_flag SET enabled = TRUE");
+        featureFlags.reload();
+    }
 
     protected TestHttp newClient() {
         return new TestHttp("http://localhost:" + port);

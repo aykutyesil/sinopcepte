@@ -21,6 +21,7 @@ import { EditVenueModal } from "./EditVenueModal";
 import { CreateVenueEventModal } from "./CreateVenueEventModal";
 import { ClaimVenueModal } from "./ClaimVenueModal";
 import { BrandMark } from "../BrandMark";
+import { useFeatures } from "@/hooks/useFeatures";
 
 export function VenueProfileClient({
   item,
@@ -36,6 +37,7 @@ export function VenueProfileClient({
   const [profile, setProfile] = useState<VenueProfileData>(initialProfile);
   const [me, setMe] = useState<AuthUser | null>(null);
   const [activeTab, setActiveTab] = useState<"menu" | "photos" | "events" | "swarm">("menu");
+  const checkinOn = useFeatures().checkin === true;
 
   const [editOpen, setEditOpen] = useState(false);
   const [eventOpen, setEventOpen] = useState(false);
@@ -275,6 +277,7 @@ export function VenueProfileClient({
             <span>🎉</span>
             <span>Etkinlikler ({venueEvents.length})</span>
           </button>
+          {checkinOn && (
           <button
             type="button"
             onClick={() => setActiveTab("swarm")}
@@ -285,6 +288,7 @@ export function VenueProfileClient({
             <span>📍</span>
             <span>Şu An Buradalar ({activeUsers.length})</span>
           </button>
+          )}
         </div>
 
         {/* 1. SEKME: MENÜ BÖLÜMÜ */}
@@ -429,7 +433,7 @@ export function VenueProfileClient({
         )}
 
         {/* 4. SEKME: SWARM & CHECK-IN */}
-        {activeTab === "swarm" && (
+        {activeTab === "swarm" && checkinOn && (
           <section className="space-y-4">
             {/* Muhtar Kartı */}
             {mayor && (

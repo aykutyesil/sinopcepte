@@ -10,6 +10,8 @@ import { EventCard } from "./EventCard";
 import { isAdmin as hasAdminRole, logout } from "@/lib/client-api";
 import { useSecretClick } from "@/hooks/useSecretClick";
 import { useNotifications } from "@/hooks/useNotifications";
+import { useFeatures } from "@/hooks/useFeatures";
+import { FILTER_FEATURE, isOn } from "@/lib/features";
 
 // Legacy sol dock (index.html:76-139).
 
@@ -53,6 +55,7 @@ export function Dock({
   const secretClick = useSecretClick(onSecretTrigger);
   const onLogoClick = isAdmin ? onSecretTrigger : secretClick;
   const { unreadCount } = useNotifications();
+  const features = useFeatures();
 
   return (
     <aside className="w-14 sm:w-20 md:w-60 shrink-0 border-r border-slate-800/80 bg-[#0a141b] p-1.5 xs:p-2 sm:p-4 flex flex-col justify-between sticky top-0 h-screen self-start overflow-y-auto no-scrollbar z-30">
@@ -112,7 +115,7 @@ export function Dock({
 
         {/* Dikey Menü Butonları */}
         <nav className="space-y-1.5">
-          {NAV.map((n) => (
+          {NAV.filter((n) => isOn(features, FILTER_FEATURE[n.filter])).map((n) => (
             <button
               key={n.filter}
               type="button"
