@@ -8,8 +8,9 @@ import type { AuthUser, FeedFilter, LiveEvent, PortalData } from "@/lib/types";
 import { useWeather } from "@/hooks/useWeather";
 import { useFeatures } from "@/hooks/useFeatures";
 import { TAB_FEATURE, isOn } from "@/lib/features";
-import { TAB_DEFAULT_FILTER, TAB_PATHS, TAB_TITLES, tabForFilter, tabForPath } from "@/lib/tabs";
+import { TAB_DEFAULT_FILTER, TAB_META, TAB_PATHS, tabForFilter, tabForPath } from "@/lib/tabs";
 import { Dock } from "./Dock";
+import { MobileBrand } from "./MobileBrand";
 import { FeedHeader, type MainTab } from "./FeedHeader";
 import { FeedStream } from "./FeedStream";
 import { RightRail } from "./rail/RightRail";
@@ -115,7 +116,7 @@ export function Portal({ data }: { data: PortalData | null }) {
 
   // Sayfa içi geçişte (pushState) Next başlığı yenilemez; sekmenin başlığını biz yazarız.
   useEffect(() => {
-    document.title = TAB_TITLES[activeTab];
+    document.title = TAB_META[activeTab].title;
   }, [activeTab]);
 
   // Sağ raydaki kartlar sekme değiştirmek için olay yollar.
@@ -168,7 +169,8 @@ export function Portal({ data }: { data: PortalData | null }) {
           events={events}
         />
 
-        <main className="flex-1 min-w-0 w-full border-r border-slate-800/80 p-2.5 xs:p-3 sm:p-6 pb-20 overflow-x-clip">
+        <main id="icerik" tabIndex={-1} className="flex-1 min-w-0 w-full border-r border-slate-800/80 p-2.5 xs:p-3 sm:p-6 pb-20 overflow-x-clip">
+          <MobileBrand onTrigger={openAdmin} isAdmin={isAdmin} />
           <FeedHeader
             query={query}
             onQuery={setQuery}

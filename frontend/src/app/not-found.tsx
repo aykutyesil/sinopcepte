@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = { title: "Sayfa bulunamadı | SinopCepte" };
 import { AuthShell, CARD } from "@/components/auth/ui";
 
 export default function NotFound() {

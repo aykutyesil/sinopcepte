@@ -1,11 +1,5 @@
-import type { Metadata } from "next";
-import { PortalPage } from "@/components/PortalPage";
+import { tabRoute } from "@/components/TabRoute";
 
-export const metadata: Metadata = {
-  title: "Ortak taksi | SinopCepte",
-  description: "Sinop'ta aynı yöne gidenlerle taksiyi paylaş, ücreti böl.",
-};
-
-export default function TaksiPage() {
-  return <PortalPage />;
-}
+const route = tabRoute("taksi");
+export const generateMetadata = route.generateMetadata;
+export default route.Page;

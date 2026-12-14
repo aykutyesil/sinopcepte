@@ -34,6 +34,8 @@ export interface VenueClaimRequest {
   userHandle: string;
   note: string;
   phone: string;
+  /** Başvuranın yazdığı numara mekanın kayıtlı numarasıyla aynı (admin için uyarı). */
+  phoneMatchesVenue?: boolean;
   status: "PENDING" | "APPROVED" | "REJECTED";
   createdAt: string;
 }
@@ -186,6 +188,15 @@ function venuePhotoPool(item: Item): string[] {
   if (t.includes("çiçek")) return DEFAULT_PHOTOS.cicek;
   if (t.includes("market") || t.includes("tekel") || t.includes("büfe")) return DEFAULT_PHOTOS.tekel;
   return DEFAULT_PHOTOS.default;
+}
+
+/** Mekanın kendi fotoğrafı (yüklenmiş ya da düzenlenmiş) var mı? Yoksa kartta stok görsel yerine ikon/harita gösterilir. */
+export function venueHasOwnPhoto(item: Item, withStorage = true): boolean {
+  const itemPhotos = (item as unknown as { photos?: string[] }).photos;
+  if (itemPhotos?.length) return true;
+  if (!withStorage) return false;
+  const overrides = readStorage<Record<string, Partial<VenueProfileData>>>(STORAGE_KEYS.OVERRIDES, {});
+  return !!overrides[item.id]?.photos?.length;
 }
 
 export function venueCoverPhoto(item: Item, withStorage = true): string {
@@ -375,6 +386,7 @@ export function claimVenue(data: {
   userHandle: string;
   note: string;
   phone: string;
+  phoneMatchesVenue?: boolean;
 }): VenueClaimRequest {
   const claims = getVenueClaims();
   const newClaim: VenueClaimRequest = {
@@ -384,6 +396,7 @@ export function claimVenue(data: {
     userHandle: data.userHandle.replace(/^@/, "").trim(),
     note: data.note.trim(),
     phone: data.phone.trim(),
+    phoneMatchesVenue: data.phoneMatchesVenue === true,
     status: "PENDING",
     createdAt: new Date().toISOString(),
   };

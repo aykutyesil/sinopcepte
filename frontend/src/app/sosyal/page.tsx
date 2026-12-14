@@ -1,11 +1,5 @@
-import type { Metadata } from "next";
-import { PortalPage } from "@/components/PortalPage";
+import { tabRoute } from "@/components/TabRoute";
 
-export const metadata: Metadata = {
-  title: "Sosyal akış ve itiraflar | SinopCepte",
-  description: "Sinop'ta neler konuşuluyor: sosyal akış ve anonim itiraflar.",
-};
-
-export default function SosyalPage() {
-  return <PortalPage />;
-}
+const route = tabRoute("sosyal");
+export const generateMetadata = route.generateMetadata;
+export default route.Page;

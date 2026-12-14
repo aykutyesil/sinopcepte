@@ -3,6 +3,7 @@
 
 import { connection } from "next/server";
 import type { Item, LiveEvent, Pharmacy, PortalData, PublicProfile } from "./types";
+import type { FeatureFlags } from "./features";
 
 export function backendUrl(): string {
   return (process.env.BACKEND_URL || "http://localhost:8080").replace(/\/+$/, "");
@@ -61,4 +62,16 @@ export async function loadPublicProfile(handle: string): Promise<PublicProfileRe
     return { kind: "not-found" };
   }
   return { kind: "error" };
+}
+
+/** Açık özellikler (admin panelindeki bayraklar). Okunamazsa hepsi kapalı sayılır. */
+export async function loadFeatures(): Promise<FeatureFlags> {
+  await connection();
+  const res = await getJson<FeatureFlags>("/api/features");
+  return res.ok && res.data && typeof res.data === "object" ? res.data : {};
+}
+
+/** Sitemap ve paylaşım bağlantıları için sitenin kök adresi (SITE_URL ortam değişkeni). */
+export function siteUrl(): string {
+  return (process.env.SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
 }

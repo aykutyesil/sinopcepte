@@ -21,6 +21,7 @@ import {
   type CheckInUser,
 } from "@/lib/checkin";
 
+import { Modal } from "@/components/Modal";
 const AVATAR_OPTIONS = [
   "🕊️", "🐟", "🗼", "🏰", "🌊", "😎", "👑", "🎧", "⚡", "✨", "🎸", "🍕", "🍺", "☕", "🍔", "🎲"
 ];
@@ -233,7 +234,7 @@ export function CheckInModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <Modal onClose={onClose} className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
       <div className="bg-white dark:bg-[#EAF2F5] border border-slate-200 dark:border-cyan-500/30 text-slate-900 dark:text-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
         {/* Kapat butonu */}
         <button
@@ -504,6 +505,6 @@ export function CheckInModal({
           )}
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }

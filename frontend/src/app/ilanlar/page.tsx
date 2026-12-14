@@ -1,11 +1,5 @@
-import type { Metadata } from "next";
-import { PortalPage } from "@/components/PortalPage";
+import { tabRoute } from "@/components/TabRoute";
 
-export const metadata: Metadata = {
-  title: "2. el ve al-sat ilanları | SinopCepte",
-  description: "Sinop'ta ikinci el eşya, kitap ve daha fazlası için ilanlar.",
-};
-
-export default function IlanlarPage() {
-  return <PortalPage />;
-}
+const route = tabRoute("ilanlar");
+export const generateMetadata = route.generateMetadata;
+export default route.Page;

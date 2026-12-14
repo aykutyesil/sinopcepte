@@ -1,11 +1,5 @@
-import type { Metadata } from "next";
-import { PortalPage } from "@/components/PortalPage";
+import { tabRoute } from "@/components/TabRoute";
 
-export const metadata: Metadata = {
-  title: "Okeye 4. aranıyor | SinopCepte",
-  description: "Sinop'ta okey masasına eksik oyuncu bul ya da masana oyuncu çağır.",
-};
-
-export default function OkeyPage() {
-  return <PortalPage />;
-}
+const route = tabRoute("oyunlar");
+export const generateMetadata = route.generateMetadata;
+export default route.Page;

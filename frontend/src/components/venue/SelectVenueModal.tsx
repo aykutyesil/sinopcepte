@@ -10,6 +10,7 @@ import {
   formatTimeAtVenue,
 } from "@/lib/checkin";
 
+import { Modal } from "@/components/Modal";
 export function SelectVenueModal({
   isOpen,
   onClose,
@@ -40,10 +41,7 @@ export function SelectVenueModal({
   if (!isOpen) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150"
-      onClick={onClose}
-    >
+    <Modal onClose={onClose} className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150">
       <div
         className="bg-white dark:bg-[#EAF2F5] border border-slate-200 dark:border-cyan-500/30 text-slate-900 dark:text-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl relative max-h-[88vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
@@ -176,6 +174,6 @@ export function SelectVenueModal({
           )}
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }

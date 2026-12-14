@@ -28,6 +28,10 @@ public class VenueClaimRequest {
     @Column(nullable = false)
     private String status = "PENDING";
 
+    /** Başvuranın numarası mekanın kayıtlı numarasıyla aynı: büyük ihtimalle kendi numarası değil. */
+    @Column(name = "phone_matches_venue", nullable = false)
+    private boolean phoneMatchesVenue;
+
     @Column(name = "created_at", nullable = false)
     private OffsetDateTime createdAt;
 
@@ -54,5 +58,8 @@ public class VenueClaimRequest {
     public String getStatus() { return status; }
     public OffsetDateTime getCreatedAt() { return createdAt; }
 
+    public boolean isPhoneMatchesVenue() { return phoneMatchesVenue; }
+
     public void setStatus(String status) { this.status = status; }
+    public void setPhoneMatchesVenue(boolean v) { this.phoneMatchesVenue = v; }
 }

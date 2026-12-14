@@ -27,13 +27,13 @@ public class NotificationController {
     }
 
     @GetMapping
-    public List<AppNotification> list(Authentication auth) {
+    public List<NotificationDto> list(Authentication auth) {
         AppUser user = currentUser.require(auth);
         return notificationService.listForUser(user);
     }
 
     @PostMapping("/{id}/read")
-    public ResponseEntity<AppNotification> markRead(@PathVariable("id") String id, Authentication auth) {
+    public ResponseEntity<NotificationDto> markRead(@PathVariable("id") String id, Authentication auth) {
         AppUser user = currentUser.require(auth);
         return ResponseEntity.ok(notificationService.markAsRead(user, id));
     }

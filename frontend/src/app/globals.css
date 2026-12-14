@@ -27,7 +27,7 @@
   --color-slate-200: #22414C;
   --color-slate-300: #34505B;
   --color-slate-400: #45636F;
-  --color-slate-500: #5E7E8B;
+  --color-slate-500: #4F6F7C; /* yardımcı yazı: açık zeminde en az 4.5:1 */
   --color-slate-600: #86A3AF;
   --color-slate-700: #B2C8D1;
   --color-slate-800: #D6E4EA;
@@ -255,9 +255,10 @@ body {
   }
 }
 
-/* Klavye odağı her yerde görünür (şamandıra sarısı). */
+/* Klavye odağı her yerde görünür: marka petrol mavisi, 2px, 2px boşluk.
+   Katmansız kural olduğu için focus:outline-none / outline-hidden yardımcılarını ezer. */
 :focus-visible {
-  outline: 2px solid #F2B33D;
+  outline: 2px solid #0B3A4A;
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {

@@ -7,7 +7,7 @@ import { BrandMark } from "../BrandMark";
  */
 export function LoginWall() {
   return (
-    <main className="min-h-screen w-full bg-[#F4F8FA] text-slate-100 flex flex-col" data-testid="login-wall">
+    <main id="icerik" tabIndex={-1} className="min-h-screen w-full bg-[#F4F8FA] text-slate-100 flex flex-col" data-testid="login-wall">
       <div className="flex-1 grid lg:grid-cols-2 items-center max-w-6xl w-full mx-auto px-6 py-10 gap-10">
         <div className="flex lg:justify-center">
           <BrandMark size={320} className="w-16 h-16 lg:w-80 lg:h-80" />
@@ -20,7 +20,7 @@ export function LoginWall() {
           <div className="mt-6 flex flex-col gap-3 w-full max-w-xs">
             <Link
               href="/kayit"
-              className="text-center px-5 py-3 rounded-full bg-rose-500 hover:bg-rose-400 text-slate-950 font-bold transition"
+              className="text-center px-5 py-3 rounded-full bg-[#B02E25] hover:bg-[#962219] text-[#fff] font-bold transition"
             >
               Hesap oluştur
             </Link>

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { useFeatures } from "@/hooks/useFeatures";
 import { ApiError, submitBusinessLead, type BusinessService } from "@/lib/client-api";
 import type { Item } from "@/lib/types";
 
@@ -29,7 +28,6 @@ const input =
   "w-full rounded-xl border border-[#D6E4EA] bg-[#FFFFFF] px-3 py-2.5 text-sm text-[#0B3A4A] placeholder:text-[#8AA3AD] focus:border-[#0B3A4A] focus:outline-none focus:ring-2 focus:ring-[#0B3A4A]/15";
 
 export function BusinessPage() {
-  const features = useFeatures();
   const params = useSearchParams();
   const itemId = params.get("mekan") ?? "";
 
@@ -57,17 +55,6 @@ export function BusinessPage() {
     };
   }, [itemId]);
 
-  if (features.business !== true) {
-    return (
-      <main className="mx-auto max-w-xl px-5 py-20 text-center">
-        <p className="text-sm text-[#45636F]">Bu sayfa henüz açık değil.</p>
-        <Link href="/" className="mt-3 inline-block text-sm font-semibold text-[#0B3A4A] hover:underline">
-          Ana sayfaya dön
-        </Link>
-      </main>
-    );
-  }
-
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -88,7 +75,7 @@ export function BusinessPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F3F8FA] text-[#0B3A4A]">
+    <main id="icerik" tabIndex={-1} className="min-h-screen bg-[#F3F8FA] text-[#0B3A4A]">
       <div className="mx-auto max-w-5xl px-5 py-10 sm:py-16">
         <Link href="/" className="text-sm text-[#45636F] hover:text-[#0B3A4A]">
           ← SinopCepte
@@ -113,7 +100,7 @@ export function BusinessPage() {
               ))}
             </ul>
 
-            <p className="mt-6 max-w-prose text-xs leading-relaxed text-[#5E7E8B]">
+            <p className="mt-6 max-w-prose text-xs leading-relaxed text-[#4F6F7C]">
               Haritada sade bir pin olarak görünmek ücretsiz; her işletmenin konumunu biz giriyoruz. Google ile resmi bir
               ortaklığımız yok, kurulumu işletme adına yapıyoruz. Sahte yorum ya da sıralama vaadi yok.
             </p>
@@ -203,7 +190,7 @@ export function BusinessPage() {
                 >
                   {state === "sending" ? "Gönderiliyor..." : "Başvuruyu gönder"}
                 </button>
-                <p className="text-[11px] leading-relaxed text-[#5E7E8B]">
+                <p className="text-[11px] leading-relaxed text-[#4F6F7C]">
                   Bilgilerin yalnızca seninle iletişim için kullanılır.{" "}
                   <Link href="/kvkk" className="underline">
                     KVKK aydınlatma metni

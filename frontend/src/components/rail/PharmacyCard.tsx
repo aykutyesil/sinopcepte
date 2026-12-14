@@ -1,6 +1,8 @@
 import type { LoadState, Pharmacy } from "@/lib/types";
 
 export function PharmacyCard({ pharmacy, state }: { pharmacy: Pharmacy | null; state: LoadState }) {
+  // Veri yoksa kart hiç gösterilmez ("henüz yüklenmedi" kutusu kullanıcıya bir şey söylemiyor).
+  if (!pharmacy && state !== "loading") return null;
   return (
     <div className="rounded-xl p-4 bg-[#FFFFFF] border border-slate-800/80 hover:border-slate-700 transition">
       <div className="flex items-center justify-between mb-2">

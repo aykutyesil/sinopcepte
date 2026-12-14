@@ -1,11 +1,5 @@
-import type { Metadata } from "next";
-import { PortalPage } from "@/components/PortalPage";
+import { tabRoute } from "@/components/TabRoute";
 
-export const metadata: Metadata = {
-  title: "Dolmuş saatleri | SinopCepte",
-  description: "Sinop dolmuş hatları ve kalkış saatleri.",
-};
-
-export default function DolmusPage() {
-  return <PortalPage />;
-}
+const route = tabRoute("dolmus");
+export const generateMetadata = route.generateMetadata;
+export default route.Page;

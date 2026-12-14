@@ -6,6 +6,7 @@ import type { AuthUser } from "@/lib/types";
 import type { VenueProfileData } from "@/lib/venue-profile";
 import { claimVenue } from "@/lib/venue-profile";
 
+import { Modal } from "@/components/Modal";
 export function ClaimVenueModal({
   profile,
   currentUser,
@@ -20,10 +21,13 @@ export function ClaimVenueModal({
   onSubmitted: () => void;
 }) {
   const [note, setNote] = useState("");
-  const [phone, setPhone] = useState(profile.phone || "");
+  const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   if (!isOpen) return null;
+
+  const digits = (v: string) => v.replace(/\D/g, "").replace(/^(90|0)/, "");
+  const sameAsVenue = phone.trim() !== "" && !!profile.phone && digits(phone) === digits(profile.phone);
 
   const handleHandle = (currentUser?.handle || currentUser?.username || "").replace(/^@/, "");
 
@@ -37,6 +41,7 @@ export function ClaimVenueModal({
       userHandle: handleHandle,
       note: note.trim() || `${profile.title} işletmecisiyim / mekan sahibiyim.`,
       phone: phone.trim(),
+      phoneMatchesVenue: sameAsVenue,
     });
 
     setSubmitted(true);
@@ -44,7 +49,7 @@ export function ClaimVenueModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-fade-in">
+    <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-fade-in">
       <div className="relative w-full max-w-md bg-[#EAF2F5] border border-amber-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2.5">
@@ -139,17 +144,29 @@ export function ClaimVenueModal({
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-slate-300 mb-1">
+              <label htmlFor="claim-phone" className="block text-[11px] font-bold text-slate-300 mb-1">
                 İletişim / Teyit Telefon Numarası
               </label>
               <input
-                type="text"
+                id="claim-phone"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                aria-describedby="claim-phone-hint"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="05xx xxx xx xx"
                 className="w-full p-2.5 rounded-xl bg-[#F4F8FA] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden"
                 required
               />
+              <p id="claim-phone-hint" className="mt-1 text-[11px] text-slate-400">
+                Sana ulaşabileceğimiz kendi numaran
+              </p>
+              {sameAsVenue && (
+                <p role="alert" className="mt-1 text-[11px] font-semibold text-amber-700">
+                  Bu, mekanın kayıtlı numarası. Teyit için seni arayabileceğimiz kendi numaranı yaz.
+                </p>
+              )}
             </div>
 
             <div>
@@ -184,6 +201,6 @@ export function ClaimVenueModal({
           </form>
         )}
       </div>
-    </div>
+    </Modal>
   );
 }

@@ -5,12 +5,12 @@ import { useRouter } from "next/navigation";
 import { avatarEmoji } from "@/lib/avatars";
 import type { AuthUser, Item } from "@/lib/types";
 import Link from "next/link";
-import { venueCoverPhoto, venueHref } from "@/lib/venue-profile";
+import { venueCoverPhoto, venueHasOwnPhoto, venueHref } from "@/lib/venue-profile";
 import { CheckInModal } from "@/components/CheckInModal";
 import { useFeatures } from "@/hooks/useFeatures";
 import { SelectVenueModal } from "./SelectVenueModal";
 import { SinopMap } from "./SinopMap";
-import { PLACE_CATEGORIES, categoryColor, categoryLabel, hasLocation, isOsmPlace, type PlaceCategory } from "@/lib/places";
+import { PLACE_CATEGORIES, categoryColor, categoryIcon, categoryLabel, categoryShort, hasLocation, type PlaceCategory } from "@/lib/places";
 import { MapSymbols, MiniMap } from "./MiniMap";
 
 type VenueSubFilter = "all" | PlaceCategory;
@@ -72,6 +72,13 @@ export function VenueFeed({
     );
   });
 
+  // İlk 12 kart; "Daha fazla göster" 12'şer ekler. Filtre/arama değişince başa döner.
+  const PAGE = 12;
+  const listKey = `${subFilter}|${cleanQ}`;
+  const [shown, setShown] = useState<{ key: string; n: number }>({ key: listKey, n: PAGE });
+  const visibleCount = shown.key === listKey ? shown.n : PAGE;
+  const visibleItems = filteredItems.slice(0, visibleCount);
+
   return (
     <div className="space-y-4">
       {/* Twitter (X) Tarzı Sade Check-In Kutusu */}
@@ -121,7 +128,7 @@ export function VenueFeed({
 
       {filteredItems.length > 0 ? (
         <div className="grid grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-2.5 sm:gap-4" data-testid="venue-grid">
-          {filteredItems.map((item) => {
+          {visibleItems.map((item) => {
             const color = categoryColor(item.category);
             const phone = (item.phone ?? "").replace(/\s/g, "");
             const rating = item.rating ? Number(item.rating) : null;
@@ -132,9 +139,7 @@ export function VenueFeed({
                 className="group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#D6E4EA] bg-[#FFFFFF] transition hover:-translate-y-0.5 hover:border-[#0B3A4A]/30 hover:shadow-[0_10px_24px_-12px_rgba(11,58,74,0.35)]"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#E8F0F3]">
-                  {isOsmPlace(item) && hasLocation(item) ? (
-                    <MiniMap lat={item.lat} lng={item.lng} color={color} />
-                  ) : (
+                  {venueHasOwnPhoto(item, useStorage) ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={venueCoverPhoto(item, useStorage)}
@@ -142,12 +147,24 @@ export function VenueFeed({
                       loading="lazy"
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
+                  ) : hasLocation(item) ? (
+                    <MiniMap lat={item.lat} lng={item.lng} color={color} />
+                  ) : (
+                    // Konumu ve fotoğrafı olmayan yer: harita/stok görsel yerine kategori ikonu.
+                    <div
+                      className="flex h-full w-full items-center justify-center"
+                      style={{ backgroundColor: `${color}1A` }}
+                      aria-hidden="true"
+                    >
+                      <span className="text-4xl">{categoryIcon(item.category)}</span>
+                    </div>
                   )}
                   <span
                     className="absolute left-2.5 top-2.5 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#fff] shadow-sm"
                     style={{ backgroundColor: color }}
                   >
-                    {categoryLabel(item.category)}
+                    <span aria-hidden="true">{categoryShort(item.category)}</span>
+                    <span className="sr-only">{categoryLabel(item.category)}</span>
                   </span>
                   {rating !== null && !Number.isNaN(rating) && (
                     <span className="absolute right-2.5 top-2.5 rounded-full bg-[#FFFFFF]/95 px-2 py-0.5 text-[11px] font-bold text-[#0B3A4A] shadow-sm">
@@ -164,7 +181,7 @@ export function VenueFeed({
                     {item.title}
                   </Link>
                   <span className="truncate text-xs text-[#45636F]">{item.location.replace(/^📍\s*/, "")}</span>
-                  {desc && <span className="line-clamp-2 text-xs leading-relaxed text-[#5E7E8B]">{desc}</span>}
+                  {desc && <span className="line-clamp-2 text-xs leading-relaxed text-[#4F6F7C]">{desc}</span>}
 
                   <div className="relative z-10 mt-auto flex gap-1.5 pt-2">
                     {hasLocation(item) && (
@@ -191,7 +208,22 @@ export function VenueFeed({
             );
           })}
         </div>
-      ) : (
+      ) : null}
+      {filteredItems.length > visibleCount && (
+        <div className="flex flex-col items-center gap-1 pt-1">
+          <button
+            type="button"
+            onClick={() => setShown({ key: listKey, n: visibleCount + PAGE })}
+            className="rounded-full border border-[#0B3A4A]/25 bg-[#FFFFFF] px-5 py-2 text-sm font-semibold text-[#0B3A4A] transition hover:bg-[#E8F0F3]"
+          >
+            Daha fazla göster
+          </button>
+          <span className="text-xs text-[#45636F]">
+            {visibleCount} / {filteredItems.length} yer
+          </span>
+        </div>
+      )}
+      {filteredItems.length === 0 && (
         <div className="p-8 rounded-2xl bg-[#FFFFFF] border border-slate-800/80 text-center space-y-2">
           <p className="text-sm font-semibold text-white">Aradığınız kriterde mekan bulunamadı</p>
           <p className="text-xs text-slate-400">Filtreleri değiştirmeyi veya aramayı temizlemeyi deneyin.</p>
@@ -199,7 +231,7 @@ export function VenueFeed({
       )}
 
       {businessOn && (
-        <p className="pt-2 text-center text-xs text-[#5E7E8B]">
+        <p className="pt-2 text-center text-xs text-[#4F6F7C]">
           İşletmen mi var?{" "}
           <Link href="/isletmeler" className="font-semibold text-[#0B3A4A] underline-offset-2 hover:underline">
             SinopCepte&apos;de ve Google Haritalar&apos;da görün

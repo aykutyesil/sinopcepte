@@ -8,6 +8,7 @@ import {
   type ConfessionCategory,
 } from "@/lib/confessions";
 
+import { Modal } from "@/components/Modal";
 const ALIAS_THEMES = [
   { key: "marti", label: "🕊️ Gizli Martı" },
   { key: "hamsi", label: "🐟 Hamsi Dedektifi" },
@@ -80,11 +81,7 @@ export function CreateConfessionModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
-      role="dialog"
-      aria-modal="true"
-    >
+    <Modal onClose={onClose} className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
       <div className="bg-[#EAF2F5] border border-indigo-500/30 rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl relative max-h-[95vh] overflow-y-auto">
         {/* Başlık ve Kapat */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-800">
@@ -229,6 +226,6 @@ export function CreateConfessionModal({
           </div>
         </form>
       </div>
-    </div>
+    </Modal>
   );
 }

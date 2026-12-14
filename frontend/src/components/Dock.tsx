@@ -13,16 +13,17 @@ import { useNotifications } from "@/hooks/useNotifications";
 import { useFeatures } from "@/hooks/useFeatures";
 import { FILTER_FEATURE, isOn } from "@/lib/features";
 
+import { Modal } from "@/components/Modal";
 // Legacy sol dock (index.html:76-139).
 
-const NAV: { filter: FeedFilter; icon: string; label: string; badge?: string }[] = [
-  { filter: "mekan", icon: "🍸", label: "Mekan Rehberi", badge: "ANA" },
-  { filter: "itiraf", icon: "🤫", label: "Akış" },
-  { filter: "okeye4", icon: "🀄", label: "Okeye 4. Masaları" },
-  { filter: "ilan", icon: "🏷️", label: "2. El & Öğrenci Pazarı" },
-  { filter: "kampus", icon: "🎓", label: "SNÜ Kampüs & Notlar" },
-  { filter: "dolmus", icon: "🚐", label: "Dolmuş Saatleri" },
-  { filter: "isler", icon: "💼", label: "İş İlanları & Usta" },
+const NAV: { filter: FeedFilter; icon: string; label: string; short: string; badge?: string }[] = [
+  { filter: "mekan", icon: "🍸", label: "Mekan Rehberi", short: "Mekanlar", badge: "ANA" },
+  { filter: "itiraf", icon: "🤫", label: "Akış", short: "Akış" },
+  { filter: "okeye4", icon: "🀄", label: "Okeye 4. Masaları", short: "Okey" },
+  { filter: "ilan", icon: "🏷️", label: "2. El & Öğrenci Pazarı", short: "Pazar" },
+  { filter: "kampus", icon: "🎓", label: "SNÜ Kampüs & Notlar", short: "Kampüs" },
+  { filter: "dolmus", icon: "🚐", label: "Dolmuş Saatleri", short: "Dolmuş" },
+  { filter: "isler", icon: "💼", label: "İş İlanları & Usta", short: "İşler" },
 ];
 
 const ACTIVE =
@@ -57,7 +58,16 @@ export function Dock({
   const features = useFeatures();
 
   return (
-    <aside className="w-14 sm:w-20 md:w-60 shrink-0 border-r border-slate-800/80 bg-[#F4F8FA] p-1.5 xs:p-2 sm:p-4 flex flex-col justify-between sticky top-0 h-screen self-start overflow-y-auto no-scrollbar z-30">
+    <>
+    <MobileTabBar
+      items={NAV.filter((n) => isOn(features, FILTER_FEATURE[n.filter]))}
+      filter={filter}
+      onFilter={onFilter}
+      onOpenNotifications={onOpenNotifications}
+      unreadCount={unreadCount}
+      me={me}
+    />
+    <aside className="hidden sm:flex w-20 md:w-60 shrink-0 border-r border-slate-800/80 bg-[#F4F8FA] p-2 sm:p-4 flex-col justify-between sticky top-0 h-screen self-start overflow-y-auto no-scrollbar z-30">
       <div>
         {/* Marka / Logo (Admin için tek tık, diğerleri için 3 Tık) */}
         <div
@@ -83,6 +93,7 @@ export function Dock({
               onClick={onSecretTrigger}
               className="w-full p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-500/20 dark:via-orange-500/20 dark:to-amber-600/30 border border-amber-300 dark:border-amber-500/50 hover:border-amber-400 text-amber-800 dark:text-amber-300 font-bold text-xs flex items-center justify-center md:justify-start gap-2.5 transition group shadow-xs active:scale-98"
               title="Yönetim Panelini Aç"
+              aria-label="Yönetim Paneli"
             >
               <span className="text-base sm:text-lg group-hover:scale-110 transition shrink-0">🛡️</span>
               <span className="hidden md:inline font-bold truncate">Yönetim Paneli</span>
@@ -95,6 +106,7 @@ export function Dock({
           <button
             type="button"
             onClick={onOpenNotifications}
+            aria-label={unreadCount > 0 ? `Bildirimler, ${unreadCount} yeni` : "Bildirimler"}
             className="w-full p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-gradient-to-r from-rose-50/80 via-purple-50/60 to-slate-100 dark:from-rose-950/80 dark:via-purple-950/50 dark:to-slate-900 border border-rose-200 dark:border-rose-500/50 hover:border-rose-300 dark:hover:border-rose-400 text-slate-800 dark:text-slate-100 font-bold text-xs flex items-center justify-center md:justify-between transition group shadow-xs active:scale-98"
             title="Bildirimler"
           >
@@ -121,6 +133,7 @@ export function Dock({
               onClick={() => onFilter(n.filter)}
               className={filter === n.filter ? ACTIVE : INACTIVE}
               title={n.label}
+              aria-label={n.label}
               aria-pressed={filter === n.filter}
             >
               <span className="text-base shrink-0">{n.icon}</span>
@@ -142,6 +155,75 @@ export function Dock({
         <AccountButton me={me} />
       </div>
     </aside>
+    </>
+  );
+}
+
+/** Telefonda alt sekme çubuğu: ikon + yazı. Sol şerit telefonda gizli. */
+function MobileTabBar({
+  items,
+  filter,
+  onFilter,
+  onOpenNotifications,
+  unreadCount,
+  me,
+}: {
+  items: typeof NAV;
+  filter: FeedFilter;
+  onFilter: (f: FeedFilter) => void;
+  onOpenNotifications?: () => void;
+  unreadCount: number;
+  me: AuthUser | null | undefined;
+}) {
+  const handle = me ? me.handle || me.username : "";
+  const cell =
+    "flex min-w-[64px] flex-1 flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[11px] font-semibold leading-tight";
+  return (
+    <nav
+      aria-label="Ana menü"
+      className="sm:hidden fixed inset-x-0 bottom-0 z-40 flex overflow-x-auto no-scrollbar border-t border-slate-200 bg-[#FFFFFF] pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_-8px_rgba(11,58,74,0.25)]"
+    >
+      {items.map((n) => {
+        const active = filter === n.filter;
+        return (
+          <button
+            key={n.filter}
+            type="button"
+            onClick={() => onFilter(n.filter)}
+            aria-current={active ? "page" : undefined}
+            className={`${cell} ${active ? "text-rose-700" : "text-slate-600"}`}
+          >
+            <span aria-hidden="true" className="text-lg leading-none">{n.icon}</span>
+            <span>{n.short}</span>
+          </button>
+        );
+      })}
+      <button
+        type="button"
+        onClick={onOpenNotifications}
+        aria-label={unreadCount > 0 ? `Bildirimler, ${unreadCount} yeni` : "Bildirimler"}
+        className={`${cell} relative text-slate-600`}
+      >
+        <span aria-hidden="true" className="text-lg leading-none">🔔</span>
+        <span>Bildirim</span>
+        {unreadCount > 0 && (
+          <span aria-hidden="true" className="absolute right-3 top-1 rounded-full bg-rose-700 px-1.5 text-[10px] font-black text-[#fff]">
+            {unreadCount}
+          </span>
+        )}
+      </button>
+      {handle ? (
+        <Link href={`/u/${handle}`} className={`${cell} text-slate-600`}>
+          <span aria-hidden="true" className="text-lg leading-none">{avatarEmoji(me?.avatar)}</span>
+          <span>Profil</span>
+        </Link>
+      ) : (
+        <Link href="/giris" className={`${cell} text-slate-600`}>
+          <span aria-hidden="true" className="text-lg leading-none">🔑</span>
+          <span>Giriş</span>
+        </Link>
+      )}
+    </nav>
   );
 }
 
@@ -158,7 +240,7 @@ function AccountButton({ me }: { me: AuthUser | null | undefined }) {
   }
   if (me === null) {
     return (
-      <Link href="/giris" className={TOOL} title="Giriş Yap" data-testid="account-login">
+      <Link href="/giris" className={TOOL} title="Giriş Yap" aria-label="Giriş yap" data-testid="account-login">
         <span className="shrink-0">🔑</span>
         <span className="hidden md:inline">Giriş Yap</span>
       </Link>
@@ -178,7 +260,7 @@ function AccountButton({ me }: { me: AuthUser | null | undefined }) {
 
   return (
     <div className="space-y-1.5">
-      <Link href={`/u/${handle}`} className={TOOL} title={`@${handle} — Profilimi Görüntüle`} data-testid="account-profile">
+      <Link href={`/u/${handle}`} className={TOOL} title={`@${handle} — Profilimi Görüntüle`} aria-label={`Profilim, @${handle}`} data-testid="account-profile">
         <span className="shrink-0 text-base leading-none">{avatarEmoji(me.avatar)}</span>
         <span className="hidden md:inline truncate min-w-0 font-bold">@{handle}</span>
       </Link>
@@ -187,6 +269,7 @@ function AccountButton({ me }: { me: AuthUser | null | undefined }) {
           href="/profil"
           className="flex-1 min-w-0 p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#EAF2F5] dark:hover:bg-slate-800 text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white text-[10px] font-bold flex items-center justify-center gap-1 transition border border-slate-200 dark:border-slate-800/80"
           title="Profil Ayarlarını Düzenle"
+          aria-label="Ayarlar"
         >
           <span>⚙️</span>
           <span className="hidden md:inline truncate">Ayarlar</span>
@@ -196,6 +279,7 @@ function AccountButton({ me }: { me: AuthUser | null | undefined }) {
           onClick={handleSwitchUser}
           className="p-1.5 rounded-xl bg-slate-100 hover:bg-rose-100 dark:bg-[#EAF2F5] dark:hover:bg-rose-950/40 text-slate-600 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-300 text-[10px] font-bold flex items-center justify-center gap-1 transition border border-slate-200 dark:border-slate-800/80"
           title="Oturumu Kapat ve Farklı Kullanıcıya Geç"
+          aria-label="Çıkış yap ve kullanıcı değiştir"
         >
           <span>🚪</span>
           <span className="hidden md:inline">Değiştir</span>
@@ -232,13 +316,7 @@ function LiveEventsList({ events }: { events: readonly LiveEvent[] }) {
         ))}
       </ul>
       {open && (
-        <div
-          className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4"
-          onClick={() => setOpen(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={open.title}
-        >
+        <Modal onClose={() => setOpen(null)} className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4" aria-label={open.title}>
           <div className="w-full max-w-md relative" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
@@ -250,7 +328,7 @@ function LiveEventsList({ events }: { events: readonly LiveEvent[] }) {
             </button>
             <EventCard ev={open} />
           </div>
-        </div>
+        </Modal>
       )}
     </section>
   );

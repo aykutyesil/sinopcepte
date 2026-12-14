@@ -37,14 +37,14 @@ export function tabForFilter(f: FeedFilter): MainTab {
   return hit ? hit[0] : "mekan";
 }
 
-/** Sekme sayfalarının başlıkları (app/<sekme>/page.tsx metadata ile aynı). */
-export const TAB_TITLES: Record<MainTab, string> = {
-  mekan: "SinopCepte | Sinop Şehir Rehberi",
-  sosyal: "Sosyal akış ve itiraflar | SinopCepte",
-  oyunlar: "Okeye 4. aranıyor | SinopCepte",
-  ilanlar: "2. el ve al-sat ilanları | SinopCepte",
-  kampus: "SNÜ ders notları | SinopCepte",
-  taksi: "Ortak taksi | SinopCepte",
-  dolmus: "Dolmuş saatleri | SinopCepte",
-  isler: "İş ilanları ve ustalar | SinopCepte",
+/** Sekme sayfalarının başlık ve açıklamaları (sayfa metadata'sı ve sayfa içi geçişte document.title). */
+export const TAB_META: Record<MainTab, { title: string; description: string }> = {
+  mekan: { title: "SinopCepte | Sinop Şehir Rehberi", description: "Sinop'ta mekanlar, nöbetçi eczane, dolmuş saatleri ve şehirde olan biten." },
+  sosyal: { title: "Sosyal akış ve itiraflar | SinopCepte", description: "Sinop'ta neler konuşuluyor: sosyal akış ve anonim itiraflar." },
+  oyunlar: { title: "Okeye 4. aranıyor | SinopCepte", description: "Sinop'ta okey masasına eksik oyuncu bul ya da masana oyuncu çağır." },
+  ilanlar: { title: "2. el ve al-sat ilanları | SinopCepte", description: "Sinop'ta ikinci el eşya, kitap ve daha fazlası için ilanlar." },
+  kampus: { title: "SNÜ ders notları | SinopCepte", description: "Sinop Üniversitesi ders notları ve kampüs paylaşımları." },
+  taksi: { title: "Ortak taksi | SinopCepte", description: "Sinop'ta aynı yöne gidenlerle taksiyi paylaş, ücreti böl." },
+  dolmus: { title: "Dolmuş saatleri | SinopCepte", description: "Sinop dolmuş hatları ve kalkış saatleri." },
+  isler: { title: "İş ilanları ve ustalar | SinopCepte", description: "Sinop'ta iş ilanları, part-time işler ve usta arayanlar." },
 };

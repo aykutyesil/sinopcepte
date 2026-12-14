@@ -1,13 +1,24 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
 import { BusinessPage } from "@/components/business/BusinessPage";
+import { loadFeatures } from "@/lib/server-api";
 
-export const metadata: Metadata = {
+const META = {
   title: "İşletmeler için | SinopCepte",
   description: "Sinop'taki işletmeni SinopCepte'de öne çıkar, Google Haritalar'da doğru konum ve bilgilerle görün.",
 };
 
-export default function IsletmelerPage() {
+async function isOpen() {
+  return (await loadFeatures()).business === true;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  return (await isOpen()) ? { ...META, openGraph: META } : {};
+}
+
+export default async function IsletmelerPage() {
+  if (!(await isOpen())) redirect("/");
   return (
     <Suspense fallback={null}>
       <BusinessPage />

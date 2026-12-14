@@ -16,6 +16,7 @@ import {
   type JobListing,
 } from "@/lib/jobs";
 
+import { Modal } from "@/components/Modal";
 const KIND_ORDER: JobKind[] = ["ariyorum", "hizmet", "is_ilani"];
 const CATEGORY_KEYS = Object.keys(JOB_CATEGORIES) as JobCategory[];
 
@@ -287,7 +288,7 @@ function CreateJobModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3 overflow-y-auto" role="dialog" aria-modal="true">
+    <Modal onClose={onClose} className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3 overflow-y-auto">
       <form
         onSubmit={submit}
         className="bg-[#F4F8FA] border border-slate-800 rounded-2xl max-w-lg w-full p-5 space-y-3.5 max-h-[95vh] overflow-y-auto"
@@ -363,6 +364,6 @@ function CreateJobModal({
           </button>
         </div>
       </form>
-    </div>
+    </Modal>
   );
 }

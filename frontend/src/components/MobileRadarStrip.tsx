@@ -19,6 +19,7 @@ export function MobileRadarStrip({
   pharmacy: Pharmacy | null;
   pharmacyState: LoadState;
 }) {
+  const showPharmacy = !!pharmacy || pharmacyState === "loading";
   const pharmacyInner = (
     <>
       <div className="min-w-0 flex-1">
@@ -38,7 +39,7 @@ export function MobileRadarStrip({
     "rounded-xl p-2 sm:p-2.5 bg-[#FFFFFF] border border-slate-800/80 hover:border-slate-700 relative flex items-center justify-between gap-1 group cursor-pointer transition min-w-0";
 
   return (
-    <div className="lg:hidden mt-2.5 grid grid-cols-2 gap-1.5 sm:gap-2">
+    <div className={`lg:hidden mt-2.5 grid ${showPharmacy ? "grid-cols-2" : "grid-cols-1"} gap-1.5 sm:gap-2`}>
       {/* 1. Mobil Canlı Hava Durumu Kartı */}
       <div className="rounded-xl p-2 sm:p-2.5 bg-[#FFFFFF] border border-slate-800/80 hover:border-slate-700 relative overflow-hidden min-w-0 flex flex-col justify-between">
         <div className="flex items-center justify-between gap-1 mb-1">
@@ -77,9 +78,9 @@ export function MobileRadarStrip({
         >
           {pharmacyInner}
         </a>
-      ) : (
+      ) : showPharmacy ? (
         <div className={cardClass}>{pharmacyInner}</div>
-      )}
+      ) : null}
     </div>
   );
 }

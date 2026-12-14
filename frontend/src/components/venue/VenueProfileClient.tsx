@@ -23,6 +23,7 @@ import { ClaimVenueModal } from "./ClaimVenueModal";
 import { BrandMark } from "../BrandMark";
 import { useFeatures } from "@/hooks/useFeatures";
 
+import { Modal } from "@/components/Modal";
 export function VenueProfileClient({
   item,
   initialProfile,
@@ -148,7 +149,7 @@ export function VenueProfileClient({
         </div>
       </header>
 
-      <main className="max-w-4xl mx-auto px-3 sm:px-6 pt-5 sm:pt-7 space-y-6">
+      <main id="icerik" tabIndex={-1} className="max-w-4xl mx-auto px-3 sm:px-6 pt-5 sm:pt-7 space-y-6">
         {/* Mekan Başlık & Kahraman Kartı */}
         <section className="rounded-3xl p-5 sm:p-7 bg-white dark:bg-gradient-to-br dark:from-[#FFFFFF] dark:via-[#EAF2F5] dark:to-[#F4F8FA] border border-slate-200 dark:border-slate-800 shadow-xs dark:shadow-2xl relative overflow-hidden">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
@@ -350,10 +351,12 @@ export function VenueProfileClient({
           <section className="space-y-4">
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {profile.photos.map((url, i) => (
-                <div
+                <button
+                  type="button"
                   key={i}
                   onClick={() => setSelectedPhoto(url)}
-                  className="aspect-4/3 rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-cyan-400/50 cursor-pointer transition group relative shadow-md"
+                  aria-label="Fotoğrafı büyüt"
+                  className="block w-full aspect-4/3 rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-cyan-400/50 cursor-pointer transition group relative shadow-md"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -361,10 +364,10 @@ export function VenueProfileClient({
                     alt={`${profile.title} mekan görseli ${i + 1}`}
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
                   />
-                  <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-bold">
+                  <span aria-hidden="true" className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition flex items-center justify-center text-[#fff] text-xs font-bold">
                     🔍 Büyüt
-                  </div>
-                </div>
+                  </span>
+                </button>
               ))}
             </div>
 
@@ -541,10 +544,7 @@ export function VenueProfileClient({
 
       {/* Lightbox / Fotoğraf Büyütme Modalı */}
       {selectedPhoto && (
-        <div
-          onClick={() => setSelectedPhoto(null)}
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer"
-        >
+        <Modal onClose={() => setSelectedPhoto(null)} className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer">
           <div className="relative max-w-3xl max-h-[90vh]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -559,7 +559,7 @@ export function VenueProfileClient({
               ✕
             </button>
           </div>
-        </div>
+        </Modal>
       )}
 
       {/* Modallar */}

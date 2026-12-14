@@ -111,6 +111,17 @@ public class VenueService {
         return toDto(items.save(item));
     }
 
+    /** Rakamlar karşılaştırılır; baştaki 0 / 90 ülke kodu yok sayılır. */
+    static boolean samePhone(String a, String b) {
+        String x = normalizePhone(a);
+        String y = normalizePhone(b);
+        return !x.isEmpty() && x.equals(y);
+    }
+
+    private static String normalizePhone(String v) {
+        return v == null ? "" : v.replaceAll("\\D", "").replaceFirst("^(90|0)", "");
+    }
+
     @Transactional
     public VenueClaimRequest claimVenue(AppUser user, String id, String phone, String note) {
         Item item = items.findById(id)
@@ -125,6 +136,7 @@ public class VenueService {
                 note != null ? note.trim() : null,
                 now
         );
+        claim.setPhoneMatchesVenue(samePhone(phone, item.getPhone()));
         return claims.save(claim);
     }
 

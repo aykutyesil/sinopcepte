@@ -30,7 +30,7 @@ export function AuthShell({ children, wide = false }: { children: ReactNode; wid
           </Link>
         </div>
       </header>
-      <main className={`w-full ${wide ? "max-w-2xl" : "max-w-md"} mx-auto px-4 py-6 sm:py-10 flex-1`}>{children}</main>
+      <main id="icerik" tabIndex={-1} className={`w-full ${wide ? "max-w-2xl" : "max-w-md"} mx-auto px-4 py-6 sm:py-10 flex-1`}>{children}</main>
     </div>
   );
 }

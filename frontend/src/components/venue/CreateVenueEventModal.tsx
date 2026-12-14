@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { VenueProfileData } from "@/lib/venue-profile";
 import { createVenueEvent } from "@/lib/venue-profile";
 
+import { Modal } from "@/components/Modal";
 export function CreateVenueEventModal({
   profile,
   isOpen,
@@ -43,7 +44,7 @@ export function CreateVenueEventModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-fade-in">
+    <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-fade-in">
       <div className="relative w-full max-w-md bg-[#EAF2F5] border border-rose-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2.5">
@@ -151,6 +152,6 @@ export function CreateVenueEventModal({
           </div>
         </form>
       </div>
-    </div>
+    </Modal>
   );
 }

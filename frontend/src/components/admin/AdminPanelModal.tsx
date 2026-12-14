@@ -24,6 +24,7 @@ import {
 import { AdminFeaturesTab } from "./AdminFeaturesTab";
 import { AdminBusinessTab } from "./AdminBusinessTab";
 
+import { Modal } from "@/components/Modal";
 // Legacy "YÖNETİM PANELİ MODALI" (index.html:336-391) + saveAdminItem/deleteLiveEvent/deleteAdminItem.
 // localStorage yerine /api/admin/*; her değişiklikten sonra sunucu verisi yenilenir.
 
@@ -257,11 +258,7 @@ export function AdminPanelModal({
   const pendingClaims = claims.filter((c) => c.status === "PENDING");
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
-      role="dialog"
-      aria-modal="true"
-    >
+    <Modal onClose={onClose} className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
       <div className="bg-[#FFFFFF] border border-slate-800 rounded-3xl max-w-2xl w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-center pb-3 border-b border-slate-800">
           <div>
@@ -552,6 +549,11 @@ export function AdminPanelModal({
                             </Link>
                             <span className="text-slate-500">•</span>
                             <span className="text-slate-400">{claim.phone}</span>
+                            {claim.phoneMatchesVenue && (
+                              <span className="ml-1.5 rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-600">
+                                ⚠ mekanın numarası
+                              </span>
+                            )}
                           </div>
                         </div>
                         <div className="flex items-center gap-1.5 shrink-0">
@@ -903,6 +905,6 @@ export function AdminPanelModal({
           </div>
         )}
       </div>
-    </div>
+    </Modal>
   );
 }

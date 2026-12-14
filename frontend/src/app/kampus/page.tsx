@@ -1,11 +1,5 @@
-import type { Metadata } from "next";
-import { PortalPage } from "@/components/PortalPage";
+import { tabRoute } from "@/components/TabRoute";
 
-export const metadata: Metadata = {
-  title: "SNÜ ders notları | SinopCepte",
-  description: "Sinop Üniversitesi ders notları ve kampüs paylaşımları.",
-};
-
-export default function KampusPage() {
-  return <PortalPage />;
-}
+const route = tabRoute("kampus");
+export const generateMetadata = route.generateMetadata;
+export default route.Page;

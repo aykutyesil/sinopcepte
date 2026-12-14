@@ -24,7 +24,7 @@ export default function AykutBurayiOkuPage() {
         </div>
       </header>
 
-      <main className="max-w-4xl mx-auto px-4 pt-8 space-y-10">
+      <main id="icerik" tabIndex={-1} className="max-w-4xl mx-auto px-4 pt-8 space-y-10">
         {/* Kahraman Başlık */}
         <section className="relative overflow-hidden rounded-3xl bg-linear-to-br from-rose-950/40 via-purple-950/30 to-slate-900 border border-rose-500/30 p-6 sm:p-10 shadow-2xl">
           <div className="relative z-10 space-y-4">

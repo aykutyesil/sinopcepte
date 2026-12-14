@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ApiError, isAdmin, login } from "@/lib/client-api";
 
+import { Modal } from "@/components/Modal";
 // Legacy "ŞİFRELİ GİRİŞ MODALI" (index.html:323-334). Legacy yalnız şifre soruyordu ve
 // istemcide `1234` ile karşılaştırıyordu; artık kullanıcı adı + şifre backend oturumuna gider.
 
@@ -36,7 +37,7 @@ export function AdminLoginModal({ onClose, onSuccess }: { onClose: () => void; o
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <Modal onClose={onClose} className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
       <div className="bg-[#FFFFFF] border border-slate-800 rounded-3xl max-w-sm w-full p-6 space-y-4">
         <div className="flex justify-between items-center">
           <h3 className="font-bold text-base text-white">Yönetici Girişi</h3>
@@ -84,6 +85,6 @@ export function AdminLoginModal({ onClose, onSuccess }: { onClose: () => void; o
           Giriş Yap
         </button>
       </div>
-    </div>
+    </Modal>
   );
 }

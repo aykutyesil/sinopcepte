@@ -12,6 +12,7 @@ import {
 import { formatTimeAgo } from "@/lib/checkin";
 import type { FeedFilter } from "@/lib/types";
 
+import { Modal } from "@/components/Modal";
 export function NotificationsModal({
   isOpen,
   onClose,
@@ -78,7 +79,7 @@ export function NotificationsModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
+    <Modal onClose={onClose} className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
       <div className="bg-[#EAF2F5] border border-cyan-500/30 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl relative max-h-[88vh] flex flex-col">
         {/* Kapat butonu */}
         <button
@@ -96,11 +97,15 @@ export function NotificationsModal({
             <div>
               <h3 className="text-lg font-black text-white font-display flex items-center gap-2">
                 <span>Bildirimler</span>
-                {unreadCount > 0 && (
-                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-rose-600 text-[#fff] font-bold animate-pulse">
-                    {unreadCount} Yeni
+                {unreadCount > 0 ? (
+                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-rose-700 text-[#fff] font-bold">
+                    {unreadCount} yeni
                   </span>
-                )}
+                ) : notifications.length > 0 ? (
+                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-bold">
+                    Hepsi okundu
+                  </span>
+                ) : null}
               </h3>
               <p className="text-[11px] text-slate-400">İşlemlerine ve şehre dair bildirimler</p>
             </div>
@@ -119,7 +124,7 @@ export function NotificationsModal({
                   : "bg-slate-900 text-slate-400 hover:text-white"
               }`}
             >
-              Tümü ({notifications.length})
+              Tümü
             </button>
             <button
               onClick={() => setFilterType("match")}
@@ -247,6 +252,6 @@ export function NotificationsModal({
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }

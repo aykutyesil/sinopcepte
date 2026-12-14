@@ -8,6 +8,7 @@ import {
 } from "@/lib/okeye4";
 import { venueHref } from "@/lib/venue-profile";
 
+import { Modal } from "@/components/Modal";
 export function HostManageModal({
   lobby,
   isOpen,
@@ -43,7 +44,7 @@ export function HostManageModal({
   const acceptedRequests = lobby.requests.filter((r) => r.status === "accepted");
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-fade-in">
+    <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-fade-in">
       <div className="relative w-full max-w-lg bg-[#EAF2F5] border border-slate-700 rounded-3xl p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
@@ -249,6 +250,6 @@ export function HostManageModal({
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }

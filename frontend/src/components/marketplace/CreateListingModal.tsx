@@ -10,6 +10,7 @@ import {
   type MarketplaceCategory,
 } from "@/lib/marketplace";
 
+import { Modal } from "@/components/Modal";
 const INPUT =
   "w-full bg-[#F4F8FA] border border-slate-800 rounded-2xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-cyan-500 transition font-medium";
 
@@ -75,11 +76,7 @@ export function CreateListingModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
-      role="dialog"
-      aria-modal="true"
-    >
+    <Modal onClose={onClose} className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
       <div className="bg-[#FFFFFF] border border-slate-800 rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl">
         <div className="flex justify-between items-center pb-3 border-b border-slate-800">
           <div>
@@ -240,6 +237,6 @@ export function CreateListingModal({
           </div>
         </form>
       </div>
-    </div>
+    </Modal>
   );
 }
