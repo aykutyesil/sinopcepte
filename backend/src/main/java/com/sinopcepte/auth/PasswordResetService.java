@@ -14,11 +14,16 @@ import com.sinopcepte.web.NotFoundException;
 @Service
 public class PasswordResetService {
 
-    public record ForgotPasswordResponse(
-        String message,
-        String token,
-        String emailMasked
-    ) {}
+    /**
+     * Yalnız genel bir mesaj döner. GÜVENLİK: sıfırlama token'ı (ve maskeli e-posta) yanıta ASLA
+     * konmaz — bu uç oturumsuz ve CSRF muaftır; token'ı dönmek herkesin herhangi bir hesabı (admin
+     * dahil) sıfırlamasına izin veriyordu. Kayıtlı olmayan hesap için de aynı yanıt döner, böylece
+     * kullanıcı adı/e-posta varlığı sızmaz. Token yalnız e-postayla (EmailService) iletilir.
+     */
+    public record ForgotPasswordResponse(String message) {}
+
+    static final String GENERIC_MESSAGE =
+        "Bu bilgilerle kayıtlı bir hesap varsa, şifre sıfırlama bağlantısı e-posta adresine gönderildi.";
 
     private final AppUserRepository userRepo;
     private final PasswordResetTokenRepository tokenRepo;
@@ -50,7 +55,7 @@ public class PasswordResetService {
         }
 
         if (userOpt.isEmpty()) {
-            throw new NotFoundException("Bu kullanıcı adı veya e-posta ile kayıtlı bir hesap bulunamadı");
+            return new ForgotPasswordResponse(GENERIC_MESSAGE);
         }
 
         AppUser user = userOpt.get();
@@ -68,12 +73,7 @@ public class PasswordResetService {
 
         emailService.sendPasswordResetEmail(targetEmail, user.getUsername(), token);
 
-        String maskedEmail = maskEmail(targetEmail);
-        return new ForgotPasswordResponse(
-            "Şifre sıfırlama bağlantısı " + maskedEmail + " adresine iletildi.",
-            token,
-            maskedEmail
-        );
+        return new ForgotPasswordResponse(GENERIC_MESSAGE);
     }
 
     @Transactional(readOnly = true)
@@ -88,8 +88,12 @@ public class PasswordResetService {
         if (token == null || token.isBlank()) {
             throw new BadRequestException("Geçersiz sıfırlama kodu");
         }
-        if (newPassword == null || newPassword.length() < 6) {
-            throw new BadRequestException("Yeni şifre en az 6 karakter olmalıdır");
+        // Kayıt/şifre değiştirme ile aynı kural (UserRules): en az 8 karakter, en fazla 72 bayt.
+        if (newPassword == null || newPassword.length() < UserRules.PASSWORD_MIN) {
+            throw new BadRequestException("Yeni şifre en az " + UserRules.PASSWORD_MIN + " karakter olmalıdır");
+        }
+        if (newPassword.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > UserRules.PASSWORD_MAX_BYTES) {
+            throw new BadRequestException("Şifre en fazla " + UserRules.PASSWORD_MAX_BYTES + " bayt olabilir");
         }
 
         PasswordResetToken resetToken = tokenRepo.findByTokenAndUsedFalse(token.trim())
@@ -107,16 +111,5 @@ public class PasswordResetService {
 
         resetToken.setUsed(true);
         tokenRepo.save(resetToken);
-    }
-
-    private String maskEmail(String email) {
-        int atIndex = email.indexOf("@");
-        if (atIndex <= 1) return email;
-        String name = email.substring(0, atIndex);
-        String domain = email.substring(atIndex);
-        if (name.length() <= 3) {
-            return name.charAt(0) + "***" + domain;
-        }
-        return name.charAt(0) + "***" + name.charAt(name.length() - 1) + domain;
     }
 }

@@ -170,6 +170,12 @@ public class VenueService {
 
         LiveEvent ev = events.findById(eventId)
                 .orElseThrow(() -> new NotFoundException("Etkinlik bulunamadı"));
+        // GÜVENLİK: yetki {id} mekanına bakılarak verildi; etkinlik de o mekana ait olmalı. Yoksa bir
+        // mekan sahibi kendi mekanının yolunu kullanıp başka mekanın etkinliğini silebiliyordu.
+        // createVenueEvent etkinliğin venue alanına mekan başlığını yazar; aynı bağla kontrol edilir.
+        if (ev.getVenue() == null || !ev.getVenue().equalsIgnoreCase(item.getTitle())) {
+            throw new NotFoundException("Etkinlik bu mekanda bulunamadı");
+        }
         events.delete(ev);
     }
 
