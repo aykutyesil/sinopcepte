@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { buildFeed } from "@/lib/feed";
 import { fetchMe, isAdmin as hasAdminRole, logout } from "@/lib/client-api";
 import type { AuthUser, FeedFilter, LiveEvent, PortalData } from "@/lib/types";
 import { useWeather } from "@/hooks/useWeather";
 import { useFeatures } from "@/hooks/useFeatures";
 import { TAB_FEATURE, isOn } from "@/lib/features";
+import { TAB_DEFAULT_FILTER, TAB_PATHS, TAB_TITLES, tabForFilter, tabForPath } from "@/lib/tabs";
 import { Dock } from "./Dock";
 import { FeedHeader, type MainTab } from "./FeedHeader";
 import { FeedStream } from "./FeedStream";
@@ -35,8 +36,11 @@ export function Portal({ data }: { data: PortalData | null }) {
   const weather = useWeather();
   const features = useFeatures();
 
-  const [filter, setFilter] = useState<FeedFilter>("mekan");
-  const [activeTab, setActiveTab] = useState<MainTab>("mekan");
+  // Açık sekme adresten gelir (/taksi, /dolmus...): link paylaşılır, geri tuşu ve yenileme çalışır.
+  const activeTab = tabForPath(usePathname());
+  const [picked, setPicked] = useState<{ tab: MainTab; filter: FeedFilter }>({ tab: "mekan", filter: "mekan" });
+  // Dock filtresi o sekmede seçildiyse geçerli; sekme (adres) değişince sekmenin varsayılanına döner.
+  const effectiveFilter: FeedFilter = picked.tab === activeTab ? picked.filter : TAB_DEFAULT_FILTER[activeTab];
   const [query, setQuery] = useState("");
   const [me, setMe] = useState<AuthUser | null | undefined>(undefined);
   const [loginOpen, setLoginOpen] = useState(false);
@@ -63,7 +67,7 @@ export function Portal({ data }: { data: PortalData | null }) {
   const events = useMemo(() => [...customEvents, ...(data?.events ?? [])], [customEvents, data]);
   const backendError = !loading && (data.items === null || data.events === null);
 
-  const feed = useMemo(() => buildFeed({ events, items, filter, query }), [events, items, filter, query]);
+  const feed = useMemo(() => buildFeed({ events, items, filter: effectiveFilter, query }), [events, items, effectiveFilter, query]);
 
   // Oturum durumunu backend'den al. Sekme odağı ve görünürlük değişiminde tazele
   useEffect(() => {
@@ -87,45 +91,42 @@ export function Portal({ data }: { data: PortalData | null }) {
     };
   }, []);
 
-  const handleFilter = (f: FeedFilter) => {
-    setFilter(f);
-    setQuery("");
-    if (f === "itiraf") {
-      setActiveTab("sosyal");
-    } else if (f === "okeye4") {
-      setActiveTab("oyunlar");
-    } else if (f === "ilan") {
-      setActiveTab("ilanlar");
-    } else if (f === "kampus") {
-      setActiveTab("kampus");
-    } else if (f === "taksi") {
-      setActiveTab("taksi");
-    } else if (f === "isler") {
-      setActiveTab("isler");
-    } else if (f === "dolmus") {
-      setActiveTab("dolmus");
-    } else {
-      setActiveTab("mekan");
+  const goTab = (tab: MainTab) => {
+    const path = TAB_PATHS[tab];
+    if (window.location.pathname !== path) {
+      // Sayfa yeniden yüklenmez; Next.js usePathname'i günceller, geri tuşu önceki sekmeye döner.
+      window.history.pushState(null, "", path);
     }
+    window.scrollTo({ top: 0 });
+  };
+
+  const handleFilter = (f: FeedFilter) => {
+    const tab = tabForFilter(f);
+    setPicked({ tab, filter: f });
+    setQuery("");
+    goTab(tab);
   };
 
   const handleTabChange = (tab: MainTab) => {
-    setActiveTab(tab);
+    setPicked({ tab, filter: TAB_DEFAULT_FILTER[tab] });
     setQuery("");
-    if (tab === "mekan") setFilter("mekan");
-    else if (tab === "sosyal") setFilter("itiraf");
-    else if (tab === "oyunlar") setFilter("okeye4");
-    else if (tab === "ilanlar") setFilter("ilan");
-    else if (tab === "kampus") setFilter("kampus");
-    else if (tab === "taksi") setFilter("taksi");
-    else if (tab === "dolmus") setFilter("dolmus");
-    else if (tab === "isler") setFilter("isler");
+    goTab(tab);
   };
 
+  // Sayfa içi geçişte (pushState) Next başlığı yenilemez; sekmenin başlığını biz yazarız.
+  useEffect(() => {
+    document.title = TAB_TITLES[activeTab];
+  }, [activeTab]);
+
+  // Sağ raydaki kartlar sekme değiştirmek için olay yollar.
   useEffect(() => {
     const onSwitch = (e: Event) => {
-      const detail = (e as CustomEvent<MainTab>).detail;
-      if (detail) handleTabChange(detail);
+      const tab = (e as CustomEvent<MainTab>).detail;
+      if (!tab) return;
+      setPicked({ tab, filter: TAB_DEFAULT_FILTER[tab] });
+      setQuery("");
+      if (window.location.pathname !== TAB_PATHS[tab]) window.history.pushState(null, "", TAB_PATHS[tab]);
+      window.scrollTo({ top: 0 });
     };
     window.addEventListener("sinop:switch-tab", onSwitch);
     return () => window.removeEventListener("sinop:switch-tab", onSwitch);
@@ -159,7 +160,7 @@ export function Portal({ data }: { data: PortalData | null }) {
     <>
       <div className="max-w-[1920px] mx-auto flex min-h-screen w-full lg:px-[5%] overflow-x-clip bg-[#F4F8FA]">
         <Dock
-          filter={filter}
+          filter={effectiveFilter}
           onFilter={handleFilter}
           onSecretTrigger={openAdmin}
           onOpenNotifications={() => setNotifOpen(true)}
