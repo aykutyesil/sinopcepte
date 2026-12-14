@@ -3,7 +3,7 @@
 
 import type { FeedFilter } from "./types";
 
-export type FeatureKey = "checkin" | "okeye4" | "taxi" | "campus" | "jobs" | "marketplace" | "confession";
+export type FeatureKey = "checkin" | "okeye4" | "taxi" | "campus" | "jobs" | "marketplace" | "confession" | "business";
 export type FeatureFlags = Partial<Record<FeatureKey, boolean>>;
 
 export const FEATURE_LABELS: Record<FeatureKey, string> = {
@@ -14,6 +14,7 @@ export const FEATURE_LABELS: Record<FeatureKey, string> = {
   jobs: "💼 İş ilanları & usta",
   marketplace: "🏷️ 2. el & al-sat",
   confession: "🤫 Sosyal akış & itiraf",
+  business: "🏪 İşletmeler için (başvuru)",
 };
 
 /** Sekme/filtre → bayrak. Listede olmayanlar (mekan, dolmuş, keşfet) her zaman açık. */

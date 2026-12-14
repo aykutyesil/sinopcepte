@@ -37,7 +37,9 @@ export function VenueProfileClient({
   const [profile, setProfile] = useState<VenueProfileData>(initialProfile);
   const [me, setMe] = useState<AuthUser | null>(null);
   const [activeTab, setActiveTab] = useState<"menu" | "photos" | "events" | "swarm">("menu");
-  const checkinOn = useFeatures().checkin === true;
+  const features = useFeatures();
+  const checkinOn = features.checkin === true;
+  const businessOn = features.business === true;
 
   const [editOpen, setEditOpen] = useState(false);
   const [eventOpen, setEventOpen] = useState(false);
@@ -217,6 +219,18 @@ export function VenueProfileClient({
               </a>
             </div>
           </div>
+
+          {businessOn && !isOwner && (
+            <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
+              Bu işletmenin sahibi misin?{" "}
+              <Link
+                href={`/isletmeler?mekan=${encodeURIComponent(profile.itemId)}`}
+                className="font-semibold text-slate-800 dark:text-slate-200 underline-offset-2 hover:underline"
+              >
+                Bilgilerini güncelle, Google Haritalar&apos;da da görün
+              </Link>
+            </p>
+          )}
 
           {/* Patron Yetkisi Çubuğu */}
           {isOwner && (

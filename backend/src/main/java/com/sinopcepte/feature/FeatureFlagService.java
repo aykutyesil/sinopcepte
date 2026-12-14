@@ -25,7 +25,8 @@ public class FeatureFlagService {
             "/api/campus", "campus",
             "/api/jobs", "jobs",
             "/api/confessions", "confession",
-            "/api/posts", "confession");
+            "/api/posts", "confession",
+            "/api/business-leads", "business");
 
     private final JdbcTemplate jdbc;
     private volatile Map<String, Boolean> cache;

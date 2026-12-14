@@ -35,7 +35,9 @@ export function VenueFeed({
   const [subFilter, setSubFilter] = useState<VenueSubFilter>("all");
   const [isVenueSelectorOpen, setIsVenueSelectorOpen] = useState(false);
   const [selectedVenueForCheckin, setSelectedVenueForCheckin] = useState<Item | null>(null);
-  const checkinOn = useFeatures().checkin === true;
+  const features = useFeatures();
+  const checkinOn = features.checkin === true;
+  const businessOn = features.business === true;
 
   const handleQuickCheckinClick = () => {
     if (!me) {
@@ -194,6 +196,15 @@ export function VenueFeed({
           <p className="text-sm font-semibold text-white">Aradığınız kriterde mekan bulunamadı</p>
           <p className="text-xs text-slate-400">Filtreleri değiştirmeyi veya aramayı temizlemeyi deneyin.</p>
         </div>
+      )}
+
+      {businessOn && (
+        <p className="pt-2 text-center text-xs text-[#5E7E8B]">
+          İşletmen mi var?{" "}
+          <Link href="/isletmeler" className="font-semibold text-[#0B3A4A] underline-offset-2 hover:underline">
+            SinopCepte&apos;de ve Google Haritalar&apos;da görün
+          </Link>
+        </p>
       )}
 
       <MapSymbols />

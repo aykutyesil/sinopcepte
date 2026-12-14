@@ -81,7 +81,7 @@ public class SecurityConfig {
                                 "/api/auth/validate-reset-token").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/register",
                                 "/api/auth/forgot-password", "/api/auth/reset-password",
-                                "/api/campus/notes/*/download").permitAll()
+                                "/api/campus/notes/*/download", "/api/business-leads").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/users/**").permitAll()
                         .requestMatchers("/api/me", "/api/me/**").authenticated()
                         .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()

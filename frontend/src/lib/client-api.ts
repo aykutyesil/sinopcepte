@@ -158,3 +158,37 @@ export async function setFeatureFlag(key: string, enabled: boolean): Promise<Adm
   const res = await write("PUT", `/api/admin/features/${encodeURIComponent(key)}`, { enabled });
   return (await res.json()) as AdminFeatureFlag;
 }
+
+// --- İşletme başvuruları (bayrak: business) ---
+
+export type BusinessService = "sinopcepte" | "google" | "paket" | "diger";
+export type BusinessLeadStatus = "NEW" | "CONTACTED" | "DONE" | "REJECTED";
+export type BusinessLeadInput = {
+  venueName: string;
+  contactName: string;
+  phone: string;
+  service: BusinessService;
+  itemId?: string;
+  note?: string;
+};
+export type BusinessLead = BusinessLeadInput & {
+  id: string;
+  itemId: string | null;
+  note: string;
+  status: BusinessLeadStatus;
+  createdAt: string;
+};
+
+export async function submitBusinessLead(input: BusinessLeadInput): Promise<void> {
+  await write("POST", "/api/business-leads", input);
+}
+
+export async function fetchBusinessLeads(): Promise<BusinessLead[]> {
+  const res = await readJson("/api/admin/business-leads");
+  return (await res.json()) as BusinessLead[];
+}
+
+export async function setBusinessLeadStatus(id: string, status: BusinessLeadStatus): Promise<BusinessLead> {
+  const res = await write("PUT", `/api/admin/business-leads/${encodeURIComponent(id)}`, { status });
+  return (await res.json()) as BusinessLead;
+}

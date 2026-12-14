@@ -18,7 +18,7 @@ class FeatureFlagApiTest extends UserTestSupport {
         TestHttp.Res res = newClient().get("/api/features");
         assertThat(res.status()).isEqualTo(200);
         assertThat(keys(res.json())).containsExactlyInAnyOrder(
-                "checkin", "okeye4", "taxi", "campus", "jobs", "marketplace", "confession");
+                "checkin", "okeye4", "taxi", "campus", "jobs", "marketplace", "confession", "business");
     }
 
     @Test

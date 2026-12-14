@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Item } from "@/lib/types";
 import { categoryColor, categoryLabel, hasLocation } from "@/lib/places";
 import { venueHref } from "@/lib/venue-profile";
+import { useFeatures } from "@/hooks/useFeatures";
 import { DEFAULT_VIEW, LAND_PATH, project } from "@/lib/sinop-map";
 import { MAJOR_ROADS, MID_ROADS, MINOR_ROADS, PARK_AREAS, WATER_AREAS, STREET_LABELS } from "@/lib/sinop-roads";
 
@@ -78,6 +79,7 @@ export function SinopMap({
   /** Karttaki "Haritada" düğmesi: bu yere yakınlaş ve seç. `n` her basışta değişir. */
   focus?: { id: string; n: number } | null;
 }) {
+  const businessOn = useFeatures().business === true;
   const located = useMemo(
     () => items.filter(hasLocation).map((it) => ({ it, p: project(it.lat, it.lng) })),
     [items],
@@ -229,6 +231,14 @@ export function SinopMap({
         <span className="text-xs text-[#45636F]">
           {located.length} yer işaretli
           {items.length > located.length && ` · ${items.length - located.length} yerin konumu henüz girilmedi`}
+          {businessOn && (
+            <>
+              {" · "}
+              <Link href="/isletmeler" className="font-semibold text-[#0B3A4A] underline-offset-2 hover:underline">
+                Mekanın burada mı?
+              </Link>
+            </>
+          )}
         </span>
       </div>
 

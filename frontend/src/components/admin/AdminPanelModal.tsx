@@ -22,6 +22,7 @@ import {
   VENUE_UPDATED_EVENT,
 } from "@/lib/venue-profile";
 import { AdminFeaturesTab } from "./AdminFeaturesTab";
+import { AdminBusinessTab } from "./AdminBusinessTab";
 
 // Legacy "YÖNETİM PANELİ MODALI" (index.html:336-391) + saveAdminItem/deleteLiveEvent/deleteAdminItem.
 // localStorage yerine /api/admin/*; her değişiklikten sonra sunucu verisi yenilenir.
@@ -92,7 +93,7 @@ export function AdminPanelModal({
   onChanged: () => void;
   onUnauthorized: () => void;
 }) {
-  const [activeTab, setActiveTab] = useState<"catalog" | "claims" | "confessions" | "users" | "features">("catalog");
+  const [activeTab, setActiveTab] = useState<"catalog" | "claims" | "confessions" | "users" | "features" | "business">("catalog");
   const [form, setForm] = useState<AdminForm>(EMPTY_ADMIN_FORM);
   const [busy, setBusy] = useState(false);
   const [rawDateTime, setRawDateTime] = useState("");
@@ -330,10 +331,21 @@ export function AdminPanelModal({
           >
             <span>🚦 Özellikler</span>
           </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("business")}
+            className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+              activeTab === "business" ? "bg-teal-600 text-[#fff] shadow" : "text-slate-400 hover:text-white"
+            }`}
+          >
+            <span>🏪 İşletmeler</span>
+          </button>
         </div>
 
         {activeTab === "features" ? (
           <AdminFeaturesTab />
+        ) : activeTab === "business" ? (
+          <AdminBusinessTab />
         ) : activeTab === "catalog" ? (
           <>
             <div className="space-y-4 text-xs font-mono">
