@@ -226,7 +226,10 @@ export function SinopMap({
     <section className="space-y-2">
       <div className="flex items-baseline justify-between gap-2">
         <h2 className="font-display font-bold text-lg text-[#0B3A4A]">Haritada</h2>
-        <span className="text-xs text-[#45636F]">{located.length} yer işaretli</span>
+        <span className="text-xs text-[#45636F]">
+          {located.length} yer işaretli
+          {items.length > located.length && ` · ${items.length - located.length} yerin konumu henüz girilmedi`}
+        </span>
       </div>
 
       <div className="relative overflow-hidden rounded-2xl border border-[#D6E4EA] bg-[#BFE3EE]">
