@@ -6,7 +6,7 @@ Kullanıcı projeyi çalıştırmak istediğinde (ilk kez ya da pull'dan sonra) 
    ```powershell
    powershell -ExecutionPolicy Bypass -File scripts\kurulum.ps1
    ```
-   Betik PostgreSQL'in `postgres` yönetici şifresini sorar: bunu kullanıcıya sor (PostgreSQL kurulurken verdiği şifre). Sormamak için önce `$env:PGPASSWORD_POSTGRES` ayarlanabilir.
+   PostgreSQL yoksa betik onu kendisi kurar ve yönetici şifresini `.env`'ye (PG_SUPER_PASSWORD) yazar; kullanıcıdan yalnız Windows onay penceresine Evet demesi beklenir. PostgreSQL zaten kuruluysa betik `postgres` yönetici şifresini sorar: bunu kullanıcıya sor.
 2. Başlat:
    ```powershell
    powershell -ExecutionPolicy Bypass -File scripts\baslat.ps1
