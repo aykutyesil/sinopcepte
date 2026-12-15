@@ -153,12 +153,12 @@ export function MarketplaceFeed({
                           {catInfo.label}
                         </span>
                         {item.status === "sold" && (
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-rose-950/40 text-rose-300 border border-rose-800/60">
+                          <span className="text-[10px] tabular-nums px-2 py-0.5 rounded-md bg-rose-950/40 text-rose-300 border border-rose-800/60">
                             SATILDI
                           </span>
                         )}
                       </div>
-                      <div className="flex items-center gap-2 text-[11px] text-slate-400 font-mono mt-0.5">
+                      <div className="flex items-center gap-2 text-[11px] text-slate-400 tabular-nums mt-0.5">
                         <span>{item.location}</span>
                         <span>•</span>
                         <span className="text-[10px] text-slate-400">
@@ -175,7 +175,7 @@ export function MarketplaceFeed({
                         Ücretsiz
                       </span>
                     ) : (
-                      <span className="text-base sm:text-lg font-bold text-white font-mono">
+                      <span className="text-base sm:text-lg font-bold text-white tabular-nums">
                         {item.price.toLocaleString("tr-TR")} ₺
                       </span>
                     )}

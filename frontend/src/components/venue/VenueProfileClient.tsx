@@ -238,7 +238,7 @@ export function VenueProfileClient({
         </section>
 
         {/* Sekme Butonları */}
-        <div className="flex items-center gap-2 p-1.5 bg-white dark:bg-[#EAF2F5] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto no-scrollbar shadow-xs dark:shadow-none">
+        <div className="flex items-center gap-2 p-1.5 bg-white dark:bg-[#EAF2F5] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto no-scrollbar  dark:shadow-none">
           {profile.menu.length > 0 && (
           <button
             type="button"
@@ -287,7 +287,7 @@ export function VenueProfileClient({
         {activeTab === "menu" && (
           <section className="space-y-6">
             {groupedMenu.length === 0 ? (
-              <div className="p-12 text-center bg-white dark:bg-[#F4F8FA] rounded-3xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-xs shadow-xs">
+              <div className="p-12 text-center bg-white dark:bg-[#F4F8FA] rounded-3xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-xs ">
                 Mekan henüz menü kalemi eklemedi.
               </div>
             ) : (
@@ -301,11 +301,11 @@ export function VenueProfileClient({
                     {items.map((m) => (
                       <div
                         key={m.id}
-                        className="p-3.5 rounded-2xl bg-white dark:bg-[#EAF2F5] border border-slate-200 dark:border-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700 transition flex flex-col justify-between gap-2 shadow-xs"
+                        className="p-3.5 rounded-2xl bg-white dark:bg-[#EAF2F5] border border-slate-200 dark:border-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700 transition flex flex-col justify-between gap-2 "
                       >
                         <div className="flex items-start justify-between gap-2">
                           <h4 className="text-sm font-bold text-slate-900 dark:text-white">{m.name}</h4>
-                          <span className="text-sm font-black font-mono text-amber-600 dark:text-amber-400 shrink-0">
+                          <span className="text-sm font-black tabular-nums text-amber-600 dark:text-amber-400 shrink-0">
                             {m.price}
                           </span>
                         </div>
@@ -333,7 +333,7 @@ export function VenueProfileClient({
                   key={i}
                   onClick={() => setSelectedPhoto(url)}
                   aria-label="Fotoğrafı büyüt"
-                  className="block w-full aspect-4/3 rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-cyan-400/50 cursor-pointer transition group relative shadow-md"
+                  className="block w-full aspect-4/3 rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-cyan-400/50 cursor-pointer transition group relative "
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -364,7 +364,7 @@ export function VenueProfileClient({
                 <button
                   type="button"
                   onClick={() => setEventOpen(true)}
-                  className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-[#fff] font-bold text-xs transition flex items-center gap-2 shadow"
+                  className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-[#fff] font-bold text-xs transition flex items-center gap-2 "
                 >
                   <span>➕ Etkinlik Ekle</span>
                 </button>
@@ -379,11 +379,11 @@ export function VenueProfileClient({
               venueEvents.map((ev) => (
                 <div
                   key={ev.id}
-                  className="rounded-3xl p-4 sm:p-5 bg-gradient-to-br from-[#FFFFFF] to-[#F4F8FA] border border-rose-500/30 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+                  className="rounded-3xl p-4 sm:p-5 bg-[#0B3A4A] border border-rose-500/30  flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
                 >
                   <div className="min-w-0 space-y-1.5">
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                      <span className="text-[10px] tabular-nums font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">
                         {ev.badge}
                       </span>
                       <span className="text-xs font-bold text-amber-300">
@@ -402,7 +402,7 @@ export function VenueProfileClient({
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-purple-600 hover:opacity-95 text-white font-bold text-xs transition text-center shadow"
+                        className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-[#0B3A4A] hover:opacity-95 text-[#fff] font-bold text-xs transition text-center "
                       >
                         ⚡ Masa Ayırt
                       </a>
@@ -431,11 +431,11 @@ export function VenueProfileClient({
           <section className="space-y-4">
             {/* Muhtar Kartı */}
             {mayor && (
-              <div className="p-4 rounded-3xl bg-amber-50 dark:bg-gradient-to-r dark:from-amber-950/50 dark:via-amber-900/20 dark:to-transparent border border-amber-200 dark:border-amber-500/30 flex items-center justify-between gap-3 shadow-xs">
+              <div className="p-4 rounded-3xl bg-amber-50 dark:bg-gradient-to-r dark:from-amber-950/50 dark:via-amber-900/20 dark:to-transparent border border-amber-200 dark:border-amber-500/30 flex items-center justify-between gap-3 ">
                 <div className="flex items-center gap-3">
                   <span className="text-3xl">👑</span>
                   <div>
-                    <div className="text-[10px] uppercase font-mono font-bold text-amber-800 dark:text-amber-400">
+                    <div className="text-[10px]  tabular-nums font-bold text-amber-800 dark:text-amber-400">
                       Mekan Muhtarı (Mayor)
                     </div>
                     <Link
@@ -443,13 +443,13 @@ export function VenueProfileClient({
                       className="text-sm font-black text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-300 transition flex items-center gap-1.5"
                     >
                       <span>{mayor.displayName || mayor.handle}</span>
-                      <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">(@{mayor.handle})</span>
+                      <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">(@{mayor.handle})</span>
                       <span className="text-xs text-amber-600 dark:text-amber-400">↗</span>
                     </Link>
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="text-xs font-mono font-bold text-amber-700 dark:text-amber-300">
+                  <span className="text-xs tabular-nums font-bold text-amber-700 dark:text-amber-300">
                     {mayor.checkInCount} check-in
                   </span>
                 </div>
@@ -464,7 +464,7 @@ export function VenueProfileClient({
               <button
                 type="button"
                 onClick={() => setCheckInOpen(true)}
-                className="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-[#fff] font-bold text-xs transition shadow flex items-center gap-1"
+                className="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-[#fff] font-bold text-xs transition  flex items-center gap-1"
               >
                 <span>📍 Check-in Yap</span>
               </button>
@@ -472,14 +472,14 @@ export function VenueProfileClient({
 
             <div className="space-y-2">
               {activeUsers.length === 0 ? (
-                <div className="p-8 text-center bg-white dark:bg-[#F4F8FA] rounded-3xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-xs shadow-xs">
+                <div className="p-8 text-center bg-white dark:bg-[#F4F8FA] rounded-3xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-xs ">
                   Şu an bu mekanda aktif check-in bulunmuyor. İlk sen ol!
                 </div>
               ) : (
                 activeUsers.map((u) => (
                   <div
                     key={u.id}
-                    className="p-3 rounded-2xl bg-white dark:bg-[#EAF2F5] border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shadow-xs"
+                    className="p-3 rounded-2xl bg-white dark:bg-[#EAF2F5] border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 "
                   >
                     <Link
                       href={`/u/${u.handle}`}
@@ -491,10 +491,10 @@ export function VenueProfileClient({
                           <span className="text-xs font-bold text-slate-900 dark:text-white truncate">
                             {u.displayName || u.handle}
                           </span>
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono truncate">
+                          <span className="text-[10px] text-slate-500 dark:text-slate-400 tabular-nums truncate">
                             @{u.handle}
                           </span>
-                          <span className="text-[10px] text-cyan-700 dark:text-cyan-400 font-medium font-mono shrink-0">
+                          <span className="text-[10px] text-cyan-700 dark:text-cyan-400 font-medium tabular-nums shrink-0">
                             • {formatTimeAtVenue(u.timestamp)}
                           </span>
                         </div>
@@ -546,7 +546,7 @@ export function VenueProfileClient({
             <img
               src={selectedPhoto}
               alt="Büyütülmüş fotoğraf"
-              className="max-w-full max-h-[85vh] object-contain rounded-2xl border border-slate-800 shadow-2xl"
+              className="max-w-full max-h-[85vh] object-contain rounded-2xl border border-slate-800 "
             />
             <button
               onClick={() => setSelectedPhoto(null)}

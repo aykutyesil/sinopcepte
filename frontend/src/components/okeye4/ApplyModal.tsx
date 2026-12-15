@@ -132,7 +132,7 @@ export function ApplyModal({
 
   return (
     <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-fade-in">
-      <div className="relative w-full max-w-md bg-[#EAF2F5] border border-slate-700 rounded-3xl p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-md bg-[#EAF2F5] border border-slate-700 rounded-3xl p-5 sm:p-6  text-slate-100 max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2">
             <span className="text-xl">🙋‍♂️</span>
@@ -201,7 +201,7 @@ export function ApplyModal({
               </button>
               <Link
                 href="/giris"
-                className="py-2.5 px-4 rounded-xl bg-gradient-to-r from-rose-600 to-purple-600 hover:opacity-95 text-white font-bold text-xs transition shadow-lg flex items-center gap-1.5"
+                className="py-2.5 px-4 rounded-xl bg-[#0B3A4A] hover:opacity-95 text-[#fff] font-bold text-xs transition  flex items-center gap-1.5"
               >
                 <span>Giriş Yap</span>
                 <span>→</span>
@@ -216,7 +216,7 @@ export function ApplyModal({
                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${cat.badgeClass}`}>
                   {cat.icon} {cat.label}
                 </span>
-                <span className="text-[10px] text-amber-400 font-mono font-bold">
+                <span className="text-[10px] text-amber-400 tabular-nums font-bold">
                   {lobby.neededCount} Kişi Aranıyor
                 </span>
               </div>
@@ -240,11 +240,11 @@ export function ApplyModal({
             {/* Avatar Seçici */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-[11px] font-bold text-slate-300 uppercase tracking-wider">
+                <label className="text-[11px] font-bold text-slate-300  ">
                   Profil Avatarın
                 </label>
                 {loggedInUser && (
-                  <span className="text-[10px] text-emerald-400 font-mono">
+                  <span className="text-[10px] text-emerald-400 tabular-nums">
                     @{loggedInUser.handle || loggedInUser.username}
                   </span>
                 )}
@@ -257,7 +257,7 @@ export function ApplyModal({
                     onClick={() => setAvatar(av)}
                     className={`w-8 h-8 rounded-xl flex items-center justify-center text-base transition ${
                       avatar === av
-                        ? "bg-rose-600 scale-110 shadow-sm"
+                        ? "bg-rose-600 scale-110 "
                         : "bg-slate-800/80 hover:bg-slate-700"
                     }`}
                   >
@@ -270,7 +270,7 @@ export function ApplyModal({
             {/* Bilgiler */}
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+                <label className="block text-[10px] font-bold text-slate-400   mb-1">
                   İsmin
                 </label>
                 <input
@@ -283,7 +283,7 @@ export function ApplyModal({
                 />
               </div>
               <div>
-                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+                <label className="block text-[10px] font-bold text-slate-400   mb-1">
                   Rumuz / Handle
                 </label>
                 <input
@@ -298,7 +298,7 @@ export function ApplyModal({
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+              <label className="block text-[10px] font-bold text-slate-400   mb-1">
                 WhatsApp / İletişim Numarası
               </label>
               <input
@@ -314,7 +314,7 @@ export function ApplyModal({
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+              <label className="block text-[10px] font-bold text-slate-400   mb-1">
                 Masa Sahibine Notun
               </label>
               <textarea
@@ -336,7 +336,7 @@ export function ApplyModal({
               </button>
               <button
                 type="submit"
-                className="flex-2 py-3 px-4 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:opacity-95 text-white font-black shadow-lg shadow-rose-950/40 transition flex items-center justify-center gap-1.5"
+                className="flex-2 py-3 px-4 rounded-xl bg-[#0B3A4A] hover:opacity-95 text-[#fff] font-black   transition flex items-center justify-center gap-1.5"
               >
                 <span>🙋‍♂️ Gelebilir miyim? Gönder</span>
               </button>

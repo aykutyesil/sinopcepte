@@ -34,7 +34,7 @@ export function ConfessionWidget({
   if (topConfessions.length === 0) return null;
 
   return (
-    <div className="mb-4 rounded-3xl p-3.5 sm:p-4 bg-gradient-to-r from-indigo-950/40 via-[#FFFFFF] to-rose-950/30 border border-indigo-500/30 shadow-lg">
+    <div className="mb-4 rounded-3xl p-3.5 sm:p-4 bg-[#0B3A4A] border border-indigo-500/30 ">
       <div className="flex items-center justify-between gap-2 mb-2.5">
         <div className="flex items-center gap-2">
           <span className="text-lg">🤫</span>
@@ -83,7 +83,7 @@ export function ConfessionWidget({
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5 mb-1">
                   <span className="text-xs">{avatarEmoji(c.aliasAvatar)}</span>
-                  <span className="text-[10px] font-mono font-bold text-indigo-300 truncate">
+                  <span className="text-[10px] tabular-nums font-bold text-indigo-300 truncate">
                     {c.aliasName}
                   </span>
                   <span className="text-[10px] text-slate-500">•</span>
@@ -96,7 +96,7 @@ export function ConfessionWidget({
                 </p>
               </div>
 
-              <div className="shrink-0 flex items-center gap-1 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <div className="shrink-0 flex items-center gap-1 text-[10px] tabular-nums font-bold px-1.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 <span>🔥</span>
                 <span>{totalReactions}</span>
               </div>

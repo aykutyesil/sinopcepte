@@ -28,7 +28,7 @@ export function TaxiCard({
     <div className="rounded-xl p-4 bg-[#FFFFFF] border border-slate-800/80 hover:border-slate-700 transition space-y-3">
       <div className="flex items-center justify-between">
         <h4 className="font-bold text-xs text-white">🚖 7/24 Taksi Durakları</h4>
-        <span className="text-[10px] font-mono text-amber-400 font-bold">HAZIR</span>
+        <span className="text-[10px] tabular-nums text-amber-400 font-bold">HAZIR</span>
       </div>
 
       {/* 🚖 Ortak Taksi Hızlı Geçiş Butonu */}
@@ -61,7 +61,7 @@ export function TaxiCard({
               </Link>
               <a
                 href={`tel:${t.phone}`}
-                className="font-mono font-bold text-amber-400 hover:text-amber-300 hover:underline shrink-0 text-[11px]"
+                className="tabular-nums font-bold text-amber-400 hover:text-amber-300 hover:underline shrink-0 text-[11px]"
                 aria-label={`${t.title} ara`}
               >
                 {formatPhone(t.phone)}

@@ -51,7 +51,7 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-center items-center px-4 py-12 transition-colors">
-      <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+      <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 ">
         <div className="flex items-center gap-3 mb-6">
           <Link
             href="/giris"
@@ -102,7 +102,7 @@ export default function ForgotPasswordPage() {
             <div className="pt-2">
               <Link
                 href="/giris"
-                className="w-full block text-center py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm shadow hover:opacity-90 transition"
+                className="w-full block text-center py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm  hover:opacity-90 transition"
               >
                 Giriş Ekranına Dön
               </Link>
@@ -138,7 +138,7 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={busy}
-              className="w-full py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-[#fff] font-bold text-sm shadow-lg shadow-rose-600/20 active:scale-[0.99] transition disabled:opacity-50"
+              className="w-full py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-[#fff] font-bold text-sm   active:scale-[0.99] transition disabled:opacity-50"
             >
               {busy ? "Gönderiliyor..." : "Sıfırlama Bağlantısı Gönder"}
             </button>

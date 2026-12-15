@@ -95,7 +95,7 @@ export function CampusNotesFeed({ me }: { me?: AuthUser | null }) {
               }
               setModalOpen(true);
             }}
-            className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-rose-600 dark:hover:bg-rose-500 font-bold text-xs transition flex items-center justify-center gap-1.5 shrink-0 shadow-xs active:scale-98"
+            className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-rose-600 dark:hover:bg-rose-500 font-bold text-xs transition flex items-center justify-center gap-1.5 shrink-0  active:scale-98"
           >
             <span>➕ Not / Soru Paylaş</span>
           </button>
@@ -103,11 +103,11 @@ export function CampusNotesFeed({ me }: { me?: AuthUser | null }) {
       </section>
 
       {/* 🔍 Filtreler: Fakülte, Bölüm & Arama */}
-      <div className="p-3.5 rounded-2xl bg-white dark:bg-[#FFFFFF] border border-slate-200 dark:border-slate-800/80 shadow-xs dark:shadow-none space-y-2.5">
+      <div className="p-3.5 rounded-2xl bg-white dark:bg-[#FFFFFF] border border-slate-200 dark:border-slate-800/80  dark:shadow-none space-y-2.5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
           {/* Fakülte Seçimi */}
           <div>
-            <label className="block text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 mb-1">
+            <label className="block text-[10px] tabular-nums font-bold text-slate-500 dark:text-slate-400 mb-1">
               Fakülte Seç
             </label>
             <select
@@ -126,7 +126,7 @@ export function CampusNotesFeed({ me }: { me?: AuthUser | null }) {
 
           {/* Bölüm Seçimi */}
           <div>
-            <label className="block text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 mb-1">
+            <label className="block text-[10px] tabular-nums font-bold text-slate-500 dark:text-slate-400 mb-1">
               Bölüm Seç
             </label>
             <select
@@ -156,7 +156,7 @@ export function CampusNotesFeed({ me }: { me?: AuthUser | null }) {
                 onClick={() => setSelectedExamType(t.key)}
                 className={`transition shrink-0 text-xs px-3 py-1 rounded-lg ${
                   isSelected
-                    ? "bg-slate-900 text-white dark:bg-white dark:text-slate-950 font-bold shadow-xs"
+                    ? "bg-slate-900 text-white dark:bg-white dark:text-slate-950 font-bold "
                     : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent"
                 }`}
               >

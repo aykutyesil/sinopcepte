@@ -117,7 +117,7 @@ export function ItemCard({
                       <Link
                         href={`/u/${mayor.handle}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="text-[10px] text-amber-300 hover:text-amber-200 hover:underline font-mono truncate hidden xs:inline"
+                        className="text-[10px] text-amber-300 hover:text-amber-200 hover:underline tabular-nums truncate hidden xs:inline"
                         title={`@${mayor.handle} profilini görüntüle`}
                       >
                         • 👑 @{mayor.handle}

@@ -77,7 +77,7 @@ export function CreateListingModal({
 
   return (
     <Modal onClose={onClose} className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-      <div className="bg-[#FFFFFF] border border-slate-800 rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div className="bg-[#FFFFFF] border border-slate-800 rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto ">
         <div className="flex justify-between items-center pb-3 border-b border-slate-800">
           <div>
             <h3 className="font-bold text-base sm:text-lg text-white font-display flex items-center gap-2">
@@ -230,7 +230,7 @@ export function CreateListingModal({
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-xl bg-linear-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-black text-xs transition shadow-lg shadow-cyan-950/40 active:scale-98 disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl bg-linear-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-black text-xs transition   active:scale-98 disabled:opacity-50"
             >
               {submitting ? "Kaydediliyor..." : "📢 İlanı Yayınla"}
             </button>

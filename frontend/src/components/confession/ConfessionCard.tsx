@@ -148,18 +148,18 @@ export function ConfessionCard({
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-bold text-white text-sm tracking-wide">
+              <span className="font-bold text-white text-sm ">
                 {confession.aliasName}
               </span>
               {confession.isMine && (
-                <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                <span className="text-[10px] tabular-nums font-bold px-1.5 py-0.2 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/30">
                   Senin İtirafın
                 </span>
               )}
               {isAdmin && confession.realAuthorHandle && (
                 <Link
                   href={`/u/${confession.realAuthorHandle}`}
-                  className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 transition flex items-center gap-1 shadow-sm"
+                  className="text-[10px] tabular-nums font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 transition flex items-center gap-1 "
                   title="Admin Özel Görünümü: Gerçek Yazar"
                 >
                   <span>👁️</span>
@@ -171,7 +171,7 @@ export function ConfessionCard({
               )}
             </div>
             <div className="flex items-center gap-2 mt-0.5">
-              <span className="text-[11px] text-slate-400 font-mono">{timeFormatted}</span>
+              <span className="text-[11px] text-slate-400 tabular-nums">{timeFormatted}</span>
               <span className="text-slate-600">•</span>
               <span
                 className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${categoryInfo.badgeClass}`}
@@ -221,12 +221,12 @@ export function ConfessionCard({
           {confession.venueId ? (
             <Link
               href={`/mekan/${confession.venueId}`}
-              className="inline-flex items-center gap-1 text-xs font-mono font-bold text-amber-400 hover:text-amber-300 hover:underline bg-amber-500/10 px-2.5 py-1 rounded-xl border border-amber-500/20 transition"
+              className="inline-flex items-center gap-1 text-xs tabular-nums font-bold text-amber-400 hover:text-amber-300 hover:underline bg-amber-500/10 px-2.5 py-1 rounded-xl border border-amber-500/20 transition"
             >
               <span>📍 #{confession.venueTitle}</span>
             </Link>
           ) : (
-            <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-slate-300 bg-slate-800/60 px-2.5 py-1 rounded-xl border border-slate-700/50">
+            <span className="inline-flex items-center gap-1 text-xs tabular-nums font-bold text-slate-300 bg-slate-800/60 px-2.5 py-1 rounded-xl border border-slate-700/50">
               <span>📍 #{confession.venueTitle}</span>
             </span>
           )}
@@ -242,7 +242,7 @@ export function ConfessionCard({
             onClick={() => handleReact("FIRE")}
             className={`px-2.5 py-1 rounded-xl font-bold transition flex items-center gap-1 border ${
               hasFire
-                ? "bg-amber-500/25 text-amber-300 border-amber-500/50 shadow-xs"
+                ? "bg-amber-500/25 text-amber-300 border-amber-500/50 "
                 : "bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-800"
             }`}
             title="Ateş / Yakıcı"
@@ -256,7 +256,7 @@ export function ConfessionCard({
             onClick={() => handleReact("LAUGH")}
             className={`px-2.5 py-1 rounded-xl font-bold transition flex items-center gap-1 border ${
               hasLaugh
-                ? "bg-yellow-500/25 text-yellow-300 border-yellow-500/50 shadow-xs"
+                ? "bg-yellow-500/25 text-yellow-300 border-yellow-500/50 "
                 : "bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-800"
             }`}
             title="Kahkaha / Komik"
@@ -270,7 +270,7 @@ export function ConfessionCard({
             onClick={() => handleReact("SHOCK")}
             className={`px-2.5 py-1 rounded-xl font-bold transition flex items-center gap-1 border ${
               hasShock
-                ? "bg-purple-500/25 text-purple-300 border-purple-500/50 shadow-xs"
+                ? "bg-purple-500/25 text-purple-300 border-purple-500/50 "
                 : "bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-800"
             }`}
             title="Şok / İnanılmaz"
@@ -284,7 +284,7 @@ export function ConfessionCard({
             onClick={() => handleReact("HEART")}
             className={`px-2.5 py-1 rounded-xl font-bold transition flex items-center gap-1 border ${
               hasHeart
-                ? "bg-rose-500/25 text-rose-300 border-rose-500/50 shadow-xs"
+                ? "bg-rose-500/25 text-rose-300 border-rose-500/50 "
                 : "bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-800"
             }`}
             title="Kalp / Sevgi"
@@ -336,14 +336,14 @@ export function ConfessionCard({
                       {isAdmin && c.realAuthorHandle && c.isAnonymous && (
                         <Link
                           href={`/u/${c.realAuthorHandle}`}
-                          className="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:underline"
+                          className="text-[9px] tabular-nums font-bold px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:underline"
                           title="Admin Görünümü: Yorumun Gerçek Yazarı"
                         >
                           👁️ @{c.realAuthorHandle}
                         </Link>
                       )}
                     </div>
-                    <span className="text-[10px] font-mono text-slate-500">
+                    <span className="text-[10px] tabular-nums text-slate-500">
                       {formatRelativeTime(c.createdAt)}
                     </span>
                   </div>

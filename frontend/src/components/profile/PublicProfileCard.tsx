@@ -83,12 +83,12 @@ export function PublicProfileCard({
     <div className="space-y-4">
       {/* 🛡️ ADMIN DENETİM KARTI (Sadece Admin Görür - Tanrı Modu) */}
       {isAdminViewer && (
-        <section className="p-4 sm:p-5 rounded-2xl bg-linear-to-br from-amber-950/40 via-slate-900 to-[#F4F8FA] border-2 border-amber-500/60 shadow-xl shadow-amber-950/30 space-y-3">
+        <section className="p-4 sm:p-5 rounded-2xl bg-linear-to-br from-amber-950/40 via-slate-900 to-[#F4F8FA] border-2 border-amber-500/60   space-y-3">
           <div className="flex items-center justify-between border-b border-amber-500/30 pb-2.5">
             <div className="flex items-center gap-2">
               <span className="text-xl animate-pulse">🛡️</span>
               <div>
-                <h2 className="text-xs sm:text-sm font-black text-amber-300 font-display uppercase tracking-wide">
+                <h2 className="text-xs sm:text-sm font-black text-amber-300 font-display  ">
                   Admin Denetim Kartı (Gizli Bilgiler)
                 </h2>
                 <p className="text-[10px] text-amber-200/70">
@@ -96,12 +96,12 @@ export function PublicProfileCard({
                 </p>
               </div>
             </div>
-            <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono text-[10px] font-bold border border-amber-500/40">
+            <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 tabular-nums text-[10px] font-bold border border-amber-500/40">
               GOD MODE
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-mono">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs tabular-nums">
             <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
               <span className="text-[10px] text-slate-400 block">E-Posta Adresi:</span>
               <span className="text-white font-bold break-all">
@@ -151,17 +151,17 @@ export function PublicProfileCard({
           <div className="flex items-center justify-around p-2 rounded-xl bg-slate-950/60 border border-slate-800 text-center text-xs">
             <div>
               <span className="text-[10px] text-slate-400 block">Toplam Check-in</span>
-              <strong className="text-cyan-400 font-mono text-sm">{adminDetail?.checkinCount ?? 0}</strong>
+              <strong className="text-cyan-400 tabular-nums text-sm">{adminDetail?.checkinCount ?? 0}</strong>
             </div>
             <div className="w-px h-6 bg-slate-800" />
             <div>
               <span className="text-[10px] text-slate-400 block">Açtığı Masa (Okeye 4)</span>
-              <strong className="text-amber-400 font-mono text-sm">{adminDetail?.lobbyCount ?? 0}</strong>
+              <strong className="text-amber-400 tabular-nums text-sm">{adminDetail?.lobbyCount ?? 0}</strong>
             </div>
             <div className="w-px h-6 bg-slate-800" />
             <div>
               <span className="text-[10px] text-slate-400 block">Yazdığı İtiraf</span>
-              <strong className="text-rose-400 font-mono text-sm">{adminDetail?.confessionCount ?? 0}</strong>
+              <strong className="text-rose-400 tabular-nums text-sm">{adminDetail?.confessionCount ?? 0}</strong>
             </div>
           </div>
         </section>
@@ -177,7 +177,7 @@ export function PublicProfileCard({
           <div className="flex items-center gap-2 mt-3 flex-wrap justify-center">
             <h1 className="text-2xl font-black text-white font-display break-all">@{profile.handle}</h1>
             {ownedVenues.length > 0 && (
-              <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1 shadow-sm">
+              <span className="text-[10px] tabular-nums font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1 ">
                 <span>👑</span>
                 <span>Mekan Patronu</span>
               </span>
@@ -216,14 +216,14 @@ export function PublicProfileCard({
               <Link
                 key={v.itemId}
                 href={`/mekan/${v.itemId}`}
-                className="p-3 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-[#F4F8FA] border border-amber-500/30 hover:border-amber-400 flex items-center justify-between gap-3 group transition"
+                className="p-3 rounded-2xl bg-[#0B3A4A] border border-amber-500/30 hover:border-amber-400 flex items-center justify-between gap-3 group transition"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold text-white group-hover:text-amber-300 transition truncate">
                       {v.title}
                     </span>
-                    <span className="text-[10px] font-mono text-cyan-400 font-bold bg-cyan-950/60 px-1.5 py-0.2 rounded border border-cyan-500/30">
+                    <span className="text-[10px] tabular-nums text-cyan-400 font-bold bg-cyan-950/60 px-1.5 py-0.2 rounded border border-cyan-500/30">
                       {v.badge}
                     </span>
                   </div>

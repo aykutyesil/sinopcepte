@@ -93,7 +93,7 @@ export function TaxiLobbyCard({
                 <span className="text-xs font-bold text-slate-900 dark:text-white">
                   {lobby.hostName}
                 </span>
-                <span className="text-[11px] text-slate-500 font-mono">
+                <span className="text-[11px] text-slate-500 tabular-nums">
                   @{lobby.hostHandle}
                 </span>
                 {lobby.isHost && (
@@ -144,7 +144,7 @@ export function TaxiLobbyCard({
             </div>
 
             {lobby.estimatedFare && (
-              <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold font-mono text-[11px]">
+              <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold tabular-nums text-[11px]">
                 <span>💰 {lobby.estimatedFare}</span>
               </div>
             )}
@@ -198,7 +198,7 @@ export function TaxiLobbyCard({
         {/* Açılabilir Yolcu Listesi */}
         {showMembers && (
           <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 space-y-1.5 text-xs">
-            <div className="font-semibold text-slate-700 dark:text-slate-300 text-[11px] uppercase tracking-wider">
+            <div className="font-semibold text-slate-700 dark:text-slate-300 text-[11px]  ">
               Lobideki Yolcular:
             </div>
             {lobby.members.map((m, i) => (
@@ -217,7 +217,7 @@ export function TaxiLobbyCard({
                 {(lobby.joinedByMe || lobby.isHost) && m.userPhone && (
                   <a
                     href={`tel:${m.userPhone}`}
-                    className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 hover:underline shrink-0"
+                    className="text-[11px] tabular-nums text-emerald-600 dark:text-emerald-400 hover:underline shrink-0"
                   >
                     📞 {m.userPhone}
                   </a>
@@ -272,7 +272,7 @@ export function TaxiLobbyCard({
                   type="button"
                   onClick={handleJoinClick}
                   disabled={loading}
-                  className="flex-1 py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shadow-md shadow-amber-500/20 transition flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs   transition flex items-center justify-center gap-1.5"
                 >
                   <span>🚖 Lobiye Katıl (Koltuk Ayır)</span>
                 </button>

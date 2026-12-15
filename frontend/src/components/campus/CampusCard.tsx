@@ -88,10 +88,10 @@ export function CampusCard({
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border ${badgeColor}`}>
+          <span className={`text-[10px] tabular-nums font-bold px-2 py-0.5 rounded-md border ${badgeColor}`}>
             {note.examType}
           </span>
-          <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
+          <span className="text-[10px] tabular-nums text-slate-500 dark:text-slate-400">
             {note.term}
           </span>
         </div>
@@ -100,7 +100,7 @@ export function CampusCard({
       {/* Ders Kodu & Başlık */}
       <div>
         <div className="flex items-baseline gap-2">
-          <span className="text-xs font-mono font-black text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 px-2 py-0.5 rounded border border-rose-200 dark:border-rose-900/60 shrink-0">
+          <span className="text-xs tabular-nums font-black text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 px-2 py-0.5 rounded border border-rose-200 dark:border-rose-900/60 shrink-0">
             {note.courseCode}
           </span>
           <span className="text-xs text-slate-600 dark:text-slate-400 font-semibold truncate">
@@ -124,10 +124,10 @@ export function CampusCard({
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="text-xl shrink-0">📄</span>
           <div className="min-w-0">
-            <span className="block text-xs font-bold text-slate-800 dark:text-slate-200 truncate font-mono">
+            <span className="block text-xs font-bold text-slate-800 dark:text-slate-200 truncate tabular-nums">
               {note.fileName}
             </span>
-            <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
               {note.fileSize} • {downloads} indirme
             </span>
           </div>
@@ -136,7 +136,7 @@ export function CampusCard({
         <button
           type="button"
           onClick={handleDownload}
-          className="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-cyan-600 dark:hover:bg-cyan-500 font-bold text-xs transition flex items-center gap-1.5 shrink-0 shadow-xs"
+          className="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-cyan-600 dark:hover:bg-cyan-500 font-bold text-xs transition flex items-center gap-1.5 shrink-0 "
         >
           <span>İndir / Aç</span>
           <span>↗</span>
@@ -155,7 +155,7 @@ export function CampusCard({
             <span className="font-semibold text-slate-800 dark:text-slate-200 truncate group-hover:text-cyan-600 dark:group-hover:text-cyan-400">
               {note.authorName}
             </span>
-            <span className="text-[10px] text-slate-400 font-mono hidden xs:inline truncate">
+            <span className="text-[10px] text-slate-400 tabular-nums hidden xs:inline truncate">
               @{note.authorHandle}
             </span>
           </Link>

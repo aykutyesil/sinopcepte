@@ -150,7 +150,7 @@ export function CreateLobbyModal({
 
   return (
     <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-fade-in">
-      <div className="relative w-full max-w-lg bg-[#EAF2F5] border border-slate-700 rounded-3xl p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-lg bg-[#EAF2F5] border border-slate-700 rounded-3xl p-5 sm:p-6  text-slate-100 max-h-[92vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2.5">
@@ -197,7 +197,7 @@ export function CreateLobbyModal({
               </button>
               <Link
                 href="/giris"
-                className="py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 hover:opacity-95 text-white font-bold text-xs transition shadow-lg flex items-center gap-1.5"
+                className="py-2.5 px-4 rounded-xl bg-[#0B3A4A] hover:opacity-95 text-[#fff] font-bold text-xs transition  flex items-center gap-1.5"
               >
                 <span>Giriş Yap</span>
                 <span>→</span>
@@ -208,7 +208,7 @@ export function CreateLobbyModal({
           <form onSubmit={handleSubmit} className="space-y-4 text-xs">
           {/* Kategori Seçimi */}
           <div>
-            <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-2">
+            <label className="block text-[11px] font-bold text-slate-300   mb-2">
               Etkinlik / Oyun Türü
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -222,7 +222,7 @@ export function CreateLobbyModal({
                     onClick={() => setCategory(cat)}
                     className={`p-2.5 rounded-xl border text-left transition flex items-center gap-2 ${
                       isSelected
-                        ? "bg-rose-600 text-[#fff] border-rose-500 shadow-md font-bold"
+                        ? "bg-rose-600 text-[#fff] border-rose-500  font-bold"
                         : "bg-[#F4F8FA] text-slate-300 border-slate-800 hover:border-slate-700"
                     }`}
                   >
@@ -236,7 +236,7 @@ export function CreateLobbyModal({
 
           {/* İlan Başlığı */}
           <div>
-            <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-bold text-slate-300   mb-1">
               İlan Başlığı
             </label>
             <input
@@ -250,7 +250,7 @@ export function CreateLobbyModal({
 
           {/* Mekan Seçimi */}
           <div>
-            <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] font-bold text-slate-300   mb-1.5">
               Mekan / Buluşma Yeri
             </label>
             <div className="flex flex-wrap gap-1.5 mb-2">
@@ -305,7 +305,7 @@ export function CreateLobbyModal({
           {/* Kontenjan ve Süre */}
           <div className="grid grid-cols-3 gap-2">
             <div>
-              <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">
+              <label className="block text-[11px] font-bold text-slate-300   mb-1">
                 Toplam Masa
               </label>
               <select
@@ -324,7 +324,7 @@ export function CreateLobbyModal({
               </select>
             </div>
             <div>
-              <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">
+              <label className="block text-[11px] font-bold text-slate-300   mb-1">
                 Aranan Kişi
               </label>
               <select
@@ -338,7 +338,7 @@ export function CreateLobbyModal({
               </select>
             </div>
             <div>
-              <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">
+              <label className="block text-[11px] font-bold text-slate-300   mb-1">
                 İlan Süresi
               </label>
               <select
@@ -356,7 +356,7 @@ export function CreateLobbyModal({
 
           {/* Açıklama / Masa Notu */}
           <div>
-            <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-bold text-slate-300   mb-1">
               Masa Notu & Davet Mesajı
             </label>
             <textarea
@@ -372,16 +372,16 @@ export function CreateLobbyModal({
           <div className="p-3.5 rounded-2xl bg-[#F4F8FA] border border-slate-800 space-y-2.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5">
-                <span className="text-[11px] font-bold text-slate-200 uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-slate-200  ">
                   👑 İlan Sahibi Bilgileri
                 </span>
                 {loggedInUser && (
-                  <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                  <span className="text-[10px] tabular-nums px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                     Oturum Açık (@{loggedInUser.handle || loggedInUser.username})
                   </span>
                 )}
               </div>
-              <span className="text-[10px] text-cyan-400 font-mono">Onay sonrası paylaşılır</span>
+              <span className="text-[10px] text-cyan-400 tabular-nums">Onay sonrası paylaşılır</span>
             </div>
 
             <div className="flex items-center gap-2 overflow-x-auto pb-1">
@@ -393,7 +393,7 @@ export function CreateLobbyModal({
                   onClick={() => setHostAvatar(av)}
                   className={`w-7 h-7 rounded-lg flex items-center justify-center text-sm transition ${
                     hostAvatar === av
-                      ? "bg-rose-600 scale-110 shadow-sm"
+                      ? "bg-rose-600 scale-110 "
                       : "bg-slate-800/80 hover:bg-slate-700"
                   }`}
                 >
@@ -445,7 +445,7 @@ export function CreateLobbyModal({
             </button>
             <button
               type="submit"
-              className="flex-2 py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 hover:opacity-95 text-white font-black shadow-lg shadow-rose-950/40 transition flex items-center justify-center gap-2"
+              className="flex-2 py-3 px-4 rounded-xl bg-[#0B3A4A] hover:opacity-95 text-[#fff] font-black   transition flex items-center justify-center gap-2"
             >
               <span>Masayı Aç</span>
             </button>

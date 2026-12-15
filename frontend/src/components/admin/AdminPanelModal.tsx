@@ -263,7 +263,7 @@ export function AdminPanelModal({
         <div className="flex justify-between items-center pb-3 border-b border-slate-800">
           <div>
             <h3 className="font-bold text-lg text-white">SinopCepte Yönetim Paneli</h3>
-            <p className="text-[11px] text-slate-400 font-mono">Yetkili Yönetici: @aykut & @oguzhan</p>
+            <p className="text-[11px] text-slate-400 tabular-nums">Yetkili Yönetici: @aykut & @oguzhan</p>
           </div>
           <button type="button" onClick={onClose} className="text-slate-400 hover:text-white text-lg" aria-label="Kapat">
             ✕
@@ -276,7 +276,7 @@ export function AdminPanelModal({
             type="button"
             onClick={() => setActiveTab("catalog")}
             className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-              activeTab === "catalog" ? "bg-rose-600 text-[#fff] shadow" : "text-slate-400 hover:text-white"
+              activeTab === "catalog" ? "bg-rose-600 text-[#fff] " : "text-slate-400 hover:text-white"
             }`}
           >
             <span>⚡ İçerik & Akış</span>
@@ -285,12 +285,12 @@ export function AdminPanelModal({
             type="button"
             onClick={() => setActiveTab("claims")}
             className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-              activeTab === "claims" ? "bg-amber-500 text-slate-950 shadow" : "text-slate-400 hover:text-white"
+              activeTab === "claims" ? "bg-amber-500 text-slate-950 " : "text-slate-400 hover:text-white"
             }`}
           >
             <span>🏪 Mekan Patronları</span>
             {pendingClaims.length > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full bg-rose-600 text-[#fff] text-[10px] font-mono font-bold animate-pulse">
+              <span className="px-1.5 py-0.2 rounded-full bg-rose-600 text-[#fff] text-[10px] tabular-nums font-bold animate-pulse">
                 {pendingClaims.length}
               </span>
             )}
@@ -302,7 +302,7 @@ export function AdminPanelModal({
               loadConfessions();
             }}
             className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-              activeTab === "confessions" ? "bg-indigo-600 text-[#fff] shadow" : "text-slate-400 hover:text-white"
+              activeTab === "confessions" ? "bg-indigo-600 text-[#fff] " : "text-slate-400 hover:text-white"
             }`}
           >
             <span>🤫 İtiraflar</span>
@@ -314,7 +314,7 @@ export function AdminPanelModal({
               loadUsers();
             }}
             className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-              activeTab === "users" ? "bg-cyan-600 text-[#fff] shadow" : "text-slate-400 hover:text-white"
+              activeTab === "users" ? "bg-cyan-600 text-[#fff] " : "text-slate-400 hover:text-white"
             }`}
           >
             <span>👥 Kullanıcılar ({adminUsers.length || "46+"})</span>
@@ -323,7 +323,7 @@ export function AdminPanelModal({
             type="button"
             onClick={() => setActiveTab("features")}
             className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-              activeTab === "features" ? "bg-emerald-600 text-[#fff] shadow" : "text-slate-400 hover:text-white"
+              activeTab === "features" ? "bg-emerald-600 text-[#fff] " : "text-slate-400 hover:text-white"
             }`}
           >
             <span>🚦 Özellikler</span>
@@ -332,7 +332,7 @@ export function AdminPanelModal({
             type="button"
             onClick={() => setActiveTab("business")}
             className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-              activeTab === "business" ? "bg-teal-600 text-[#fff] shadow" : "text-slate-400 hover:text-white"
+              activeTab === "business" ? "bg-teal-600 text-[#fff] " : "text-slate-400 hover:text-white"
             }`}
           >
             <span>🏪 İşletmeler</span>
@@ -345,7 +345,7 @@ export function AdminPanelModal({
           <AdminBusinessTab />
         ) : activeTab === "catalog" ? (
           <>
-            <div className="space-y-4 text-xs font-mono">
+            <div className="space-y-4 text-xs tabular-nums">
               <h4 className="font-bold text-rose-400">+ Yeni Kayıt Ekle (Etkinlik veya İşletme)</h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
@@ -488,7 +488,7 @@ export function AdminPanelModal({
               </button>
             </div>
 
-            <div className="pt-4 border-t border-slate-800 font-mono">
+            <div className="pt-4 border-t border-slate-800 tabular-nums">
               <h4 className="font-bold text-slate-400 text-xs mb-2">Kayıtlı Canlı Etkinlikler & Mekanlar</h4>
               <div className="space-y-1.5 max-h-52 overflow-y-auto text-xs">
                 {sortEventsNewestFirst(events).map((ev) => (
@@ -521,7 +521,7 @@ export function AdminPanelModal({
             {/* Bekleyen Talepler */}
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <h4 className="font-bold text-amber-400 uppercase tracking-wider text-[11px] font-mono">
+                <h4 className="font-bold text-amber-400   text-[11px] tabular-nums">
                   Bekleyen Sahiplik Talepleri ({pendingClaims.length})
                 </h4>
               </div>
@@ -543,7 +543,7 @@ export function AdminPanelModal({
                           <div className="flex items-center gap-2 mt-0.5">
                             <Link
                               href={`/u/${claim.userHandle}`}
-                              className="font-mono text-cyan-400 hover:underline"
+                              className="tabular-nums text-cyan-400 hover:underline"
                             >
                               @{claim.userHandle}
                             </Link>
@@ -584,7 +584,7 @@ export function AdminPanelModal({
 
             {/* Doğrudan Patron Ata */}
             <div className="p-4 rounded-2xl bg-[#F4F8FA] border border-slate-800 space-y-3">
-              <h4 className="font-bold text-white text-[11px] uppercase tracking-wider font-mono">
+              <h4 className="font-bold text-white text-[11px]   tabular-nums">
                 👑 Doğrudan Mekan Patronu Ata / Yetkilendir
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -610,7 +610,7 @@ export function AdminPanelModal({
                       value={assignHandle}
                       onChange={(e) => setAssignHandle(e.target.value)}
                       placeholder="Örn: burkay"
-                      className="flex-1 bg-[#EAF2F5] border border-slate-800 rounded-xl px-2.5 py-2 text-white text-xs font-mono"
+                      className="flex-1 bg-[#EAF2F5] border border-slate-800 rounded-xl px-2.5 py-2 text-white text-xs tabular-nums"
                     />
                     <button
                       type="button"
@@ -626,7 +626,7 @@ export function AdminPanelModal({
 
             {/* Mevcut Mekan Patronları Listesi */}
             <div className="space-y-1.5">
-              <h4 className="font-bold text-slate-400 uppercase tracking-wider text-[10px] font-mono">
+              <h4 className="font-bold text-slate-400   text-[10px] tabular-nums">
                 Mevcut Mekan Patronları & Temsilcileri
               </h4>
               <div className="space-y-1.5 max-h-44 overflow-y-auto pr-1">
@@ -642,7 +642,7 @@ export function AdminPanelModal({
                           {i.title}
                         </Link>
                         {prof.ownerHandle ? (
-                          <Link href={`/u/${prof.ownerHandle}`} className="text-amber-400 font-mono font-bold shrink-0">
+                          <Link href={`/u/${prof.ownerHandle}`} className="text-amber-400 tabular-nums font-bold shrink-0">
                             👑 @{prof.ownerHandle}
                           </Link>
                         ) : (
@@ -667,7 +667,7 @@ export function AdminPanelModal({
         ) : activeTab === "confessions" ? (
           <div className="space-y-4 text-xs">
             <div className="flex items-center justify-between pb-2 border-b border-slate-800">
-              <h4 className="font-bold text-indigo-400 uppercase tracking-wider text-[11px] font-mono">
+              <h4 className="font-bold text-indigo-400   text-[11px] tabular-nums">
                 Sinop Gece İtirafları Moderasyonu ({adminConfessions.length})
               </h4>
               <button
@@ -681,7 +681,7 @@ export function AdminPanelModal({
             </div>
 
             {loadingConfessions && adminConfessions.length === 0 ? (
-              <div className="p-8 text-center text-slate-400 font-mono text-xs">
+              <div className="p-8 text-center text-slate-400 tabular-nums text-xs">
                 İtiraflar yükleniyor...
               </div>
             ) : adminConfessions.length === 0 ? (
@@ -710,14 +710,14 @@ export function AdminPanelModal({
                             {c.realAuthorHandle && (
                               <Link
                                 href={`/u/${c.realAuthorHandle}`}
-                                className="text-[10px] font-mono font-bold text-amber-300 bg-amber-500/20 px-1.5 py-0.2 rounded border border-amber-500/40 hover:underline"
+                                className="text-[10px] tabular-nums font-bold text-amber-300 bg-amber-500/20 px-1.5 py-0.2 rounded border border-amber-500/40 hover:underline"
                                 title="Admin Görünümü: Gerçek Yazar"
                               >
                                 👁️ Gerçek: @{c.realAuthorHandle} {c.realAuthorPhone ? `(${c.realAuthorPhone})` : ""}
                               </Link>
                             )}
                           </div>
-                          <div className="flex items-center gap-1.5 text-[10px] text-slate-400 font-mono">
+                          <div className="flex items-center gap-1.5 text-[10px] text-slate-400 tabular-nums">
                             <span>#{c.category}</span>
                             {c.venueTitle && <span>• 📍 {c.venueTitle}</span>}
                           </div>
@@ -726,12 +726,12 @@ export function AdminPanelModal({
 
                       <div className="flex items-center gap-1.5 shrink-0">
                         {c.reportCount > 0 && (
-                          <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 font-mono font-bold text-[10px]">
+                          <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 tabular-nums font-bold text-[10px]">
                             🚩 {c.reportCount} Şikayet
                           </span>
                         )}
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border ${
+                          className={`px-2 py-0.5 rounded-full text-[10px] tabular-nums font-bold border ${
                             c.hidden
                               ? "bg-amber-500/10 text-amber-300 border-amber-500/30"
                               : "bg-emerald-500/10 text-emerald-300 border-emerald-500/30"
@@ -747,7 +747,7 @@ export function AdminPanelModal({
                     </p>
 
                     <div className="flex items-center justify-between text-[11px] pt-1">
-                      <div className="flex items-center gap-2 text-slate-400 font-mono text-[10px]">
+                      <div className="flex items-center gap-2 text-slate-400 tabular-nums text-[10px]">
                         <span>🔥 {c.fireCount}</span>
                         <span>😂 {c.laughCount}</span>
                         <span>😱 {c.shockCount}</span>
@@ -783,10 +783,10 @@ export function AdminPanelModal({
           </div>
         ) : (
           /* activeTab === "users" - Kullanıcı Rehberi */
-          <div className="space-y-4 text-xs font-mono">
+          <div className="space-y-4 text-xs tabular-nums">
             <div className="flex items-center justify-between pb-2 border-b border-slate-800 gap-2 flex-wrap">
               <div>
-                <h4 className="font-bold text-cyan-400 uppercase tracking-wider text-[11px] font-mono">
+                <h4 className="font-bold text-cyan-400   text-[11px] tabular-nums">
                   Sistemdeki Kayıtlı Kullanıcılar ({adminUsers.length})
                 </h4>
                 <p className="text-[10px] text-slate-400">Tüm üyelerin gerçek iletişim ve gizlilik verileri</p>
@@ -813,7 +813,7 @@ export function AdminPanelModal({
             </div>
 
             {loadingUsers && adminUsers.length === 0 ? (
-              <div className="p-8 text-center text-slate-400 font-mono text-xs">
+              <div className="p-8 text-center text-slate-400 tabular-nums text-xs">
                 Kullanıcılar yükleniyor...
               </div>
             ) : (
@@ -893,7 +893,7 @@ export function AdminPanelModal({
                           ) : (
                             <span className="text-slate-500">Telefon yok</span>
                           )}
-                          <span className="text-[10px] text-slate-500 ml-auto font-mono">
+                          <span className="text-[10px] text-slate-500 ml-auto tabular-nums">
                             Mod: {u.checkinVisibility} {u.anonymousMode ? "(Anon)" : ""}
                           </span>
                         </div>

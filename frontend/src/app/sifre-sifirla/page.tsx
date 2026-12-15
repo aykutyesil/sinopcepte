@@ -93,7 +93,7 @@ function ResetPasswordContent() {
   };
 
   return (
-    <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+    <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 ">
       <div className="flex items-center gap-3 mb-6">
         <Link
           href="/giris"
@@ -124,7 +124,7 @@ function ResetPasswordContent() {
           </div>
           <Link
             href="/sifremi-unuttum"
-            className="w-full block text-center py-3 rounded-2xl bg-rose-600 text-[#fff] font-bold text-sm shadow hover:bg-rose-500 transition"
+            className="w-full block text-center py-3 rounded-2xl bg-rose-600 text-[#fff] font-bold text-sm  hover:bg-rose-500 transition"
           >
             Yeni Sıfırlama Bağlantısı İste
           </Link>
@@ -142,7 +142,7 @@ function ResetPasswordContent() {
           </p>
           <Link
             href="/giris"
-            className="w-full block py-3 rounded-2xl bg-rose-600 text-[#fff] font-bold text-sm shadow hover:bg-rose-500 transition"
+            className="w-full block py-3 rounded-2xl bg-rose-600 text-[#fff] font-bold text-sm  hover:bg-rose-500 transition"
           >
             Hemen Giriş Yap
           </Link>
@@ -197,7 +197,7 @@ function ResetPasswordContent() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-[#fff] font-bold text-sm shadow-lg shadow-rose-600/20 active:scale-[0.99] transition disabled:opacity-50"
+            className="w-full py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-[#fff] font-bold text-sm   active:scale-[0.99] transition disabled:opacity-50"
           >
             {submitting ? "Güncelleniyor..." : "Şifreyi Kaydet ve Giriş Yap"}
           </button>

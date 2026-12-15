@@ -9,16 +9,16 @@ function PointCard({ point, nowMin }: { point: DolmusPoint; nowMin: number }) {
   return (
     <div className="rounded-xl p-4 bg-[#FFFFFF] border border-slate-800/80">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[10px] font-mono font-bold text-rose-400 uppercase tracking-wider">
+        <p className="text-[10px] tabular-nums font-bold text-rose-400  ">
           📍 {point.from} kalkış
         </p>
-        {day && <span className="text-[9px] font-mono bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded">{day}</span>}
+        {day && <span className="text-[9px] tabular-nums bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded">{day}</span>}
       </div>
 
       <div className="mt-3 flex items-end justify-between gap-3">
         <div>
           <p className="text-[11px] text-slate-400">Sıradaki kalkış</p>
-          <p className="text-4xl font-bold text-white font-mono tabular-nums" data-testid="next-departure">
+          <p className="text-4xl font-bold text-white tabular-nums tabular-nums" data-testid="next-departure">
             {point.next[0] ?? "—"}
           </p>
         </div>
@@ -30,7 +30,7 @@ function PointCard({ point, nowMin }: { point: DolmusPoint; nowMin: number }) {
           <p className="text-[11px] text-slate-400 mb-1.5">Şimdiden sonraki {point.next.length} sefer</p>
           <ul className="flex gap-2">
             {point.next.map((t) => (
-              <li key={t} className="flex-1 text-center py-2 rounded-lg bg-slate-900 border border-slate-800 font-mono font-bold text-sm text-slate-100">
+              <li key={t} className="flex-1 text-center py-2 rounded-lg bg-slate-900 border border-slate-800 tabular-nums font-bold text-sm text-slate-100">
                 {t}
               </li>
             ))}
@@ -57,7 +57,7 @@ function PointCard({ point, nowMin }: { point: DolmusPoint; nowMin: number }) {
             return (
               <li
                 key={t}
-                className={`text-center py-1.5 rounded-md font-mono text-xs border ${
+                className={`text-center py-1.5 rounded-md tabular-nums text-xs border ${
                   isNext
                     ? "bg-rose-600 border-rose-500 text-[#fff] font-bold"
                     : past
@@ -73,7 +73,7 @@ function PointCard({ point, nowMin }: { point: DolmusPoint; nowMin: number }) {
       )}
 
       <p className="mt-3 text-[11px] text-slate-400">
-        Bugün ilk / son sefer: <span className="text-slate-200 font-mono">{point.firstDeparture} / {point.lastDeparture}</span>
+        Bugün ilk / son sefer: <span className="text-slate-200 tabular-nums">{point.firstDeparture} / {point.lastDeparture}</span>
       </p>
       {point.note && <p className="mt-1 text-[11px] text-slate-500">{point.note}</p>}
     </div>
@@ -111,7 +111,7 @@ function StopView({ data }: { data: DolmusData }) {
       </div>
 
       <div className="rounded-xl bg-[#FFFFFF] border border-slate-800/80 overflow-hidden">
-        <p className="px-4 pt-3 pb-2 text-[10px] font-mono font-bold text-rose-400 uppercase tracking-wider">
+        <p className="px-4 pt-3 pb-2 text-[10px] tabular-nums font-bold text-rose-400  ">
           📍 {group.stop} — yaklaşan kalkışlar
         </p>
         {group.departures.length === 0 ? (
@@ -127,7 +127,7 @@ function StopView({ data }: { data: DolmusData }) {
                   className={`flex items-center gap-3 px-4 py-2.5 ${first ? "bg-rose-500/5" : ""} ${past ? "opacity-40" : ""}`}
                   data-testid={first ? "next-departure" : undefined}
                 >
-                  <span className={`font-mono font-bold tabular-nums ${first ? "text-2xl text-white" : "text-lg text-slate-200"} ${past ? "line-through" : ""}`}>
+                  <span className={`tabular-nums font-bold tabular-nums ${first ? "text-2xl text-white" : "text-lg text-slate-200"} ${past ? "line-through" : ""}`}>
                     {d.time}
                   </span>
                   <span className="min-w-0 flex-1 text-xs text-slate-300 truncate">{d.lineName}</span>
@@ -192,7 +192,7 @@ export function DolmusFeed() {
       <div className="flex items-center gap-2">
         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
         <h2 className="text-sm font-bold text-white">🚐 Şehir İçi Dolmuş Saatleri</h2>
-        <span className="text-[10px] font-mono text-slate-500 ml-auto">
+        <span className="text-[10px] tabular-nums text-slate-500 ml-auto">
           Şimdi {new Date(data.now).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" })}
         </span>
       </div>

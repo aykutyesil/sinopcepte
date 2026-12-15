@@ -82,7 +82,7 @@ export function CreateConfessionModal({
 
   return (
     <Modal onClose={onClose} className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-      <div className="bg-[#EAF2F5] border border-indigo-500/30 rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl relative max-h-[95vh] overflow-y-auto">
+      <div className="bg-[#EAF2F5] border border-indigo-500/30 rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-4  relative max-h-[95vh] overflow-y-auto">
         {/* Başlık ve Kapat */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-800">
           <div className="flex items-center gap-2.5">
@@ -91,7 +91,7 @@ export function CreateConfessionModal({
               <h3 className="font-bold text-white text-base sm:text-lg">
                 Anonim Gece İtirafı Yaz
               </h3>
-              <p className="text-[11px] text-slate-400 font-mono">
+              <p className="text-[11px] text-slate-400 tabular-nums">
                 Kimliğin %100 gizli kalır, Sinop duyar!
               </p>
             </div>
@@ -117,7 +117,7 @@ export function CreateConfessionModal({
           <div className="space-y-1">
             <div className="flex items-center justify-between text-slate-400 font-bold px-1">
               <span>İtirafın</span>
-              <span className={`font-mono text-[11px] ${remaining < 50 ? "text-rose-400" : "text-slate-500"}`}>
+              <span className={`tabular-nums text-[11px] ${remaining < 50 ? "text-rose-400" : "text-slate-500"}`}>
                 {remaining} karakter kaldı
               </span>
             </div>
@@ -145,7 +145,7 @@ export function CreateConfessionModal({
                     onClick={() => setCategory(catKey)}
                     className={`py-2 px-2.5 rounded-xl border text-center transition flex flex-col items-center justify-center gap-1 ${
                       selected
-                        ? `${info.badgeClass} ring-1 ring-white/30 font-bold shadow-xs`
+                        ? `${info.badgeClass} ring-1 ring-white/30 font-bold `
                         : "bg-[#F4F8FA] border-slate-800 text-slate-400 hover:text-white"
                     }`}
                   >
@@ -186,7 +186,7 @@ export function CreateConfessionModal({
                     onClick={() => setCustomAliasTheme(th.key)}
                     className={`py-1.5 px-2 rounded-xl border text-[11px] font-bold transition text-left truncate ${
                       isSel
-                        ? "bg-indigo-600/30 text-indigo-300 border-indigo-500/60 shadow-xs"
+                        ? "bg-indigo-600/30 text-indigo-300 border-indigo-500/60 "
                         : "bg-[#F4F8FA] border-slate-800 text-slate-400 hover:text-white"
                     }`}
                   >
@@ -218,7 +218,7 @@ export function CreateConfessionModal({
             <button
               type="submit"
               disabled={busy || !body.trim()}
-              className="px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-rose-600 hover:from-indigo-500 hover:to-rose-500 disabled:opacity-50 text-white font-bold transition shadow-lg flex items-center gap-1.5"
+              className="px-5 py-2 rounded-xl bg-[#0B3A4A] hover:from-indigo-500 hover:to-rose-500 disabled:opacity-50 text-[#fff] font-bold transition  flex items-center gap-1.5"
             >
               <span>{busy ? "Paylaşılıyor..." : "İtirafı Paylaş"}</span>
               <span>🤫</span>

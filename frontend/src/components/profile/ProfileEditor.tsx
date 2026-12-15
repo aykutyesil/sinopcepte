@@ -128,19 +128,19 @@ function OwnedVenuesSection({ handle }: { handle: string }) {
         <span className="text-xl">🏪</span>
         <div>
           <h2 className="text-base font-black text-white font-display">Patronu Olduğunuz Mekanlar ({venues.length})</h2>
-          <p className="text-[11px] text-amber-300 font-mono">Menü, fotoğraf ve etkinlikleri yönetme yetkiniz var</p>
+          <p className="text-[11px] text-amber-300 tabular-nums">Menü, fotoğraf ve etkinlikleri yönetme yetkiniz var</p>
         </div>
       </div>
       <div className="space-y-2.5">
         {venues.map((v) => (
           <div
             key={v.itemId}
-            className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-[#F4F8FA] border border-amber-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md"
+            className="p-3.5 rounded-2xl bg-[#0B3A4A] border border-amber-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 "
           >
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <span className="text-sm font-bold text-white truncate">{v.title}</span>
-                <span className="text-[10px] font-mono text-cyan-400 font-bold bg-cyan-950/60 px-2 py-0.5 rounded-full border border-cyan-500/30">
+                <span className="text-[10px] tabular-nums text-cyan-400 font-bold bg-cyan-950/60 px-2 py-0.5 rounded-full border border-cyan-500/30">
                   {v.badge}
                 </span>
               </div>
@@ -148,7 +148,7 @@ function OwnedVenuesSection({ handle }: { handle: string }) {
             </div>
             <Link
               href={`/mekan/${v.itemId}`}
-              className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition self-start sm:self-auto shrink-0 shadow flex items-center gap-1.5"
+              className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition self-start sm:self-auto shrink-0  flex items-center gap-1.5"
             >
               <span>⚙️ Mekanı Yönet & Düzenle</span>
               <span>→</span>
@@ -187,7 +187,7 @@ function ProfileHeader({ profile, admin }: { profile: OwnProfile; admin: boolean
           <h1 className="text-xl font-black text-white font-display truncate">@{profile.handle}</h1>
           {joined && <p className="text-xs text-slate-400 mt-0.5">{joined} tarihinde katıldı</p>}
           {admin && (
-            <span className="inline-block mt-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300 border border-rose-500/30">
+            <span className="inline-block mt-1 text-[10px] tabular-nums font-bold px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300 border border-rose-500/30">
               YÖNETİCİ
             </span>
           )}
@@ -306,7 +306,7 @@ function ProfileForm({
             className={`${INPUT} resize-y ${errors.bio ? INPUT_ERROR : ""}`}
             disabled={busy}
           />
-          <p id="bioCount" className={`mt-1 text-[11px] text-right font-mono ${count > BIO_MAX ? "text-rose-400" : "text-slate-500"}`}>
+          <p id="bioCount" className={`mt-1 text-[11px] text-right tabular-nums ${count > BIO_MAX ? "text-rose-400" : "text-slate-500"}`}>
             {count}/{BIO_MAX}
           </p>
           <FieldError id="bioErr" message={errors.bio} />

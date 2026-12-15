@@ -47,7 +47,7 @@ export function AdminFeaturesTab() {
           >
             <div className="min-w-0">
               <p className="text-sm font-bold text-white truncate">{FEATURE_LABELS[f.key as FeatureKey] ?? f.key}</p>
-              <p className="text-[10px] font-mono text-slate-500 truncate">
+              <p className="text-[10px] tabular-nums text-slate-500 truncate">
                 {f.updatedBy ? `@${f.updatedBy} · ${new Date(f.updatedAt).toLocaleString("tr-TR")}` : "hiç değiştirilmedi"}
               </p>
             </div>

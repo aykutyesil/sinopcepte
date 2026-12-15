@@ -20,7 +20,7 @@ export function AuthShell({ children, wide = false }: { children: ReactNode; wid
       <header className="border-b border-slate-800 bg-[#F4F8FA]">
         <div className="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-2.5 min-w-0" title="Ana sayfaya dön">
-            <BrandMark size={36} className="w-9 h-9 shadow-lg" />
+            <BrandMark size={36} className="w-9 h-9 " />
             <span className="text-lg font-black tracking-tight text-white font-display truncate">
               Sinop<span className="text-rose-500">Cepte</span>
             </span>

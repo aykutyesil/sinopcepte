@@ -87,7 +87,7 @@ export function EditVenueModal({
 
   return (
     <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-fade-in">
-      <div className="relative w-full max-w-xl bg-[#EAF2F5] border border-amber-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-xl bg-[#EAF2F5] border border-amber-500/40 rounded-3xl p-5 sm:p-6  text-slate-100 max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl">⚙️</span>
@@ -95,7 +95,7 @@ export function EditVenueModal({
               <h3 className="text-base sm:text-lg font-black text-white font-display">
                 Mekan Profilini Düzenle
               </h3>
-              <p className="text-[11px] text-amber-300 font-mono">
+              <p className="text-[11px] text-amber-300 tabular-nums">
                 {profile.title} • Patron Yetkisi
               </p>
             </div>
@@ -114,7 +114,7 @@ export function EditVenueModal({
             type="button"
             onClick={() => setActiveTab("info")}
             className={`flex-1 py-1.5 px-3 rounded-xl text-xs font-bold transition ${
-              activeTab === "info" ? "bg-amber-500 text-slate-950 shadow" : "text-slate-400 hover:text-white"
+              activeTab === "info" ? "bg-amber-500 text-slate-950 " : "text-slate-400 hover:text-white"
             }`}
           >
             🏢 Temel Bilgiler
@@ -123,7 +123,7 @@ export function EditVenueModal({
             type="button"
             onClick={() => setActiveTab("photos")}
             className={`flex-1 py-1.5 px-3 rounded-xl text-xs font-bold transition ${
-              activeTab === "photos" ? "bg-amber-500 text-slate-950 shadow" : "text-slate-400 hover:text-white"
+              activeTab === "photos" ? "bg-amber-500 text-slate-950 " : "text-slate-400 hover:text-white"
             }`}
           >
             📸 Fotoğraflar ({photos.length})
@@ -132,7 +132,7 @@ export function EditVenueModal({
             type="button"
             onClick={() => setActiveTab("menu")}
             className={`flex-1 py-1.5 px-3 rounded-xl text-xs font-bold transition ${
-              activeTab === "menu" ? "bg-amber-500 text-slate-950 shadow" : "text-slate-400 hover:text-white"
+              activeTab === "menu" ? "bg-amber-500 text-slate-950 " : "text-slate-400 hover:text-white"
             }`}
           >
             🍽️ Menü ({menu.length})
@@ -249,7 +249,7 @@ export function EditVenueModal({
                     <button
                       type="button"
                       onClick={() => handleRemovePhoto(i)}
-                      className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-rose-600/90 text-white text-xs flex items-center justify-center opacity-80 hover:opacity-100 transition shadow"
+                      className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-rose-600/90 text-white text-xs flex items-center justify-center opacity-80 hover:opacity-100 transition "
                     >
                       ✕
                     </button>
@@ -311,11 +311,11 @@ export function EditVenueModal({
                   >
                     <div className="min-w-0 flex-1 pr-2">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-mono text-amber-400 font-bold bg-amber-500/10 px-1.5 py-0.5 rounded">
+                        <span className="text-[10px] tabular-nums text-amber-400 font-bold bg-amber-500/10 px-1.5 py-0.5 rounded">
                           {m.category}
                         </span>
                         <span className="font-bold text-white truncate">{m.name}</span>
-                        <span className="text-emerald-400 font-mono font-bold shrink-0">{m.price}</span>
+                        <span className="text-emerald-400 tabular-nums font-bold shrink-0">{m.price}</span>
                       </div>
                       {m.desc && <p className="text-[11px] text-slate-400 truncate mt-0.5">{m.desc}</p>}
                     </div>
@@ -342,7 +342,7 @@ export function EditVenueModal({
             </button>
             <button
               type="submit"
-              className="flex-2 py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:opacity-95 text-slate-950 font-black shadow-lg shadow-amber-950/40 transition"
+              className="flex-2 py-3 px-4 rounded-xl bg-[#0B3A4A] hover:opacity-95 text-[#fff] font-black   transition"
             >
               💾 Değişiklikleri Kaydet
             </button>

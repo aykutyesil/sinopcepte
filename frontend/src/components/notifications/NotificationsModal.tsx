@@ -80,7 +80,7 @@ export function NotificationsModal({
 
   return (
     <Modal onClose={onClose} className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
-      <div className="bg-[#EAF2F5] border border-cyan-500/30 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl relative max-h-[88vh] flex flex-col">
+      <div className="bg-[#EAF2F5] border border-cyan-500/30 rounded-3xl max-w-lg w-full p-5 sm:p-6  relative max-h-[88vh] flex flex-col">
         {/* Kapat butonu */}
         <button
           onClick={onClose}
@@ -197,7 +197,7 @@ export function NotificationsModal({
                 className={`p-3.5 rounded-2xl border transition cursor-pointer flex items-start gap-3 relative group ${
                   notif.read
                     ? "bg-[#F4F8FA]/70 border-slate-800/80 hover:border-slate-700 opacity-80 hover:opacity-100"
-                    : "bg-[#FFFFFF] border-cyan-500/40 hover:border-cyan-400 shadow-md shadow-cyan-950/20"
+                    : "bg-[#FFFFFF] border-cyan-500/40 hover:border-cyan-400  "
                 }`}
               >
                 {/* Okunmadı Noktası */}
@@ -206,7 +206,7 @@ export function NotificationsModal({
                 )}
 
                 {/* İkon */}
-                <div className="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition shadow">
+                <div className="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition ">
                   {notif.icon || "🔔"}
                 </div>
 
@@ -217,7 +217,7 @@ export function NotificationsModal({
                       {notif.title}
                     </span>
                     {notif.badge && (
-                      <span className="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-300 border border-slate-700 shrink-0">
+                      <span className="text-[9px] tabular-nums font-bold px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-300 border border-slate-700 shrink-0">
                         {notif.badge}
                       </span>
                     )}
@@ -226,7 +226,7 @@ export function NotificationsModal({
                     {notif.message}
                   </p>
                   <div className="flex items-center justify-between gap-2 mt-1.5 pt-1.5 border-t border-slate-800/50">
-                    <span className="text-[10px] text-slate-400 font-mono">
+                    <span className="text-[10px] text-slate-400 tabular-nums">
                       {formatTimeAgo(notif.timestamp)}
                     </span>
                     {notif.actionUrl && (

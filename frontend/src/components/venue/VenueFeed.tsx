@@ -128,7 +128,7 @@ export function VenueFeed({
       </div>
 
       {filteredItems.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-2.5 sm:gap-3" data-testid="venue-grid">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,280px),1fr))] gap-2.5 sm:gap-3" data-testid="venue-grid">
           {visibleItems.map((item) => {
             const color = categoryColor(item.category);
             const phone = (item.phone ?? "").replace(/\s/g, "");

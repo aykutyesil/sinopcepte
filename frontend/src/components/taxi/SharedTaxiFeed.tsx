@@ -72,7 +72,7 @@ export function SharedTaxiFeed({ currentUser }: { currentUser?: AuthUser | null 
   return (
     <div className="space-y-4">
       {/* Tanıtım / Bilgilendirme Bannerı */}
-      <div className="rounded-2xl bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/20 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-2xl bg-[#0B3A4A] border border-amber-500/20 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <span className="text-xl">🚖</span>
@@ -94,7 +94,7 @@ export function SharedTaxiFeed({ currentUser }: { currentUser?: AuthUser | null 
             }
             setModalOpen(true);
           }}
-          className="shrink-0 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shadow-lg shadow-amber-500/25 transition flex items-center justify-center gap-1.5"
+          className="shrink-0 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs   transition flex items-center justify-center gap-1.5"
         >
           <span>🚕</span>
           <span>Taksiye Kişi Ara / Lobi Aç</span>
@@ -111,7 +111,7 @@ export function SharedTaxiFeed({ currentUser }: { currentUser?: AuthUser | null 
               onClick={() => setSelectedDest(f.key)}
               className={`px-3 py-1.5 rounded-xl text-xs font-medium transition ${
                 selectedDest === f.key
-                  ? "bg-amber-500 text-slate-950 font-bold shadow-sm"
+                  ? "bg-amber-500 text-slate-950 font-bold "
                   : "bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800"
               }`}
             >

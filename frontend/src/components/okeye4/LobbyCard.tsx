@@ -83,7 +83,7 @@ export function LobbyCard({
 
           <Link
             href={venueHref(lobby.venue)}
-            className="text-[10px] font-mono text-slate-300 hover:text-amber-300 hover:underline bg-slate-900/80 px-2 py-0.5 rounded-full border border-slate-800 transition"
+            className="text-[10px] tabular-nums text-slate-300 hover:text-amber-300 hover:underline bg-slate-900/80 px-2 py-0.5 rounded-full border border-slate-800 transition"
             title={`${lobby.venue} mekan profili ve menüsü`}
           >
             📍 {lobby.venue}
@@ -92,7 +92,7 @@ export function LobbyCard({
 
         <div className="flex items-center gap-1.5 shrink-0">
           <span
-            className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border flex items-center gap-1 ${
+            className={`text-[10px] tabular-nums font-bold px-2 py-0.5 rounded-full border flex items-center gap-1 ${
               timeInfo.isUrgent
                 ? "bg-rose-500/20 text-rose-300 border-rose-500/40 animate-pulse"
                 : "bg-slate-800 text-slate-300 border-slate-700"
@@ -122,9 +122,9 @@ export function LobbyCard({
               @{lobby.host.handle}
             </span>
           </Link>
-          <span className="text-[10px] text-amber-400 font-mono">👑 Masa Sahibi</span>
+          <span className="text-[10px] text-amber-400 tabular-nums">👑 Masa Sahibi</span>
           {isActualHost && (
-            <span className="text-[9px] font-mono px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+            <span className="text-[9px] tabular-nums px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
               Senin İlanın
             </span>
           )}
@@ -142,7 +142,7 @@ export function LobbyCard({
       {/* Masa Düzeni / Sandalye Görünümü */}
       <div className="mt-3.5 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
-          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mr-1">
+          <span className="text-[10px] font-bold text-slate-400   mr-1">
             Masa:
           </span>
           <div className="flex items-center -space-x-1 sm:space-x-1">
@@ -175,7 +175,7 @@ export function LobbyCard({
               )
             )}
           </div>
-          <span className="text-[11px] font-mono text-slate-400 ml-1">
+          <span className="text-[11px] tabular-nums text-slate-400 ml-1">
             ({lobby.currentCount}/{lobby.totalCount})
           </span>
         </div>
@@ -203,7 +203,7 @@ export function LobbyCard({
             <button
               type="button"
               onClick={() => onManage(lobby)}
-              className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 via-rose-500 to-rose-600 hover:opacity-95 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-rose-950/30"
+              className="flex-1 py-2.5 px-4 rounded-xl bg-[#0B3A4A] hover:opacity-95 text-[#fff] font-bold text-xs transition flex items-center justify-center gap-2  "
             >
               <span>{isAdmin && !isActualHost ? "🛡️ Admin: Masayı Yönet" : "👑 Masayı Yönet"}</span>
               {pendingCount > 0 ? (
@@ -211,7 +211,7 @@ export function LobbyCard({
                   {pendingCount} Yeni İstek
                 </span>
               ) : (
-                <span className="text-[10px] font-mono opacity-80">
+                <span className="text-[10px] tabular-nums opacity-80">
                   {isAdmin && !isActualHost ? "(Admin Yetkisi)" : "(Masa Sahibi Sensin)"}
                 </span>
               )}
@@ -265,10 +265,10 @@ export function LobbyCard({
             <button
               type="button"
               onClick={() => onApply(lobby)}
-              className="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-[#fff] font-bold text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-rose-950/40"
+              className="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-[#fff] font-bold text-xs transition flex items-center justify-center gap-2  "
             >
               <span>🙋‍♂️ Gelebilir miyim?</span>
-              <span className="text-[10px] font-mono opacity-80">(Katılım İsteği Gönder)</span>
+              <span className="text-[10px] tabular-nums opacity-80">(Katılım İsteği Gönder)</span>
             </button>
           </div>
         ) : (
@@ -278,7 +278,7 @@ export function LobbyCard({
         )}
 
         {/* Alt bilgi şeridi */}
-        <div className="flex items-center justify-between text-[10px] text-slate-400 font-mono mt-2.5">
+        <div className="flex items-center justify-between text-[10px] text-slate-400 tabular-nums mt-2.5">
           <span>İlan #{lobby.id.slice(-4)}</span>
           {isActualHost && (
             <button

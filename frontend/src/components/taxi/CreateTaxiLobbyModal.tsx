@@ -83,7 +83,7 @@ export function CreateTaxiLobbyModal({
 
   return (
     <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
-      <div className="w-full max-w-lg rounded-3xl bg-white dark:bg-[#FFFFFF] border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div className="w-full max-w-lg rounded-3xl bg-white dark:bg-[#FFFFFF] border border-slate-200 dark:border-slate-800  p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
           <div>
             <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -255,7 +255,7 @@ export function CreateTaxiLobbyModal({
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shadow-md shadow-amber-500/20 disabled:opacity-50 transition"
+              className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs   disabled:opacity-50 transition"
             >
               {submitting ? "Oluşturuluyor..." : "Lobiyi Başlat 🚖"}
             </button>

@@ -79,7 +79,7 @@ export function CreateCampusNoteModal({
   return (
     <Modal onClose={onClose} className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150">
       <div
-        className="bg-white dark:bg-[#EAF2F5] border border-slate-200 dark:border-cyan-500/30 text-slate-900 dark:text-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+        className="bg-white dark:bg-[#EAF2F5] border border-slate-200 dark:border-cyan-500/30 text-slate-900 dark:text-white rounded-3xl max-w-lg w-full p-5 sm:p-6  relative max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Kapat butonu */}
@@ -158,7 +158,7 @@ export function CreateCampusNoteModal({
                 value={courseCode}
                 onChange={(e) => setCourseCode(e.target.value.toUpperCase())}
                 placeholder="Örn: BLM101"
-                className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-2 text-slate-900 dark:text-white font-mono placeholder-slate-400 focus:outline-none focus:border-cyan-500"
+                className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-2 text-slate-900 dark:text-white tabular-nums placeholder-slate-400 focus:outline-none focus:border-cyan-500"
                 required
               />
             </div>
@@ -284,7 +284,7 @@ export function CreateCampusNoteModal({
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-cyan-600 dark:hover:bg-cyan-500 font-bold text-xs uppercase tracking-wider transition shadow-md disabled:opacity-50"
+              className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-cyan-600 dark:hover:bg-cyan-500 font-bold text-xs   transition  disabled:opacity-50"
             >
               {loading ? "Paylaşılıyor..." : "🎓 Notu / Soruyu Paylaş"}
             </button>

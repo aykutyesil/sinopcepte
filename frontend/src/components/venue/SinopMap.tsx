@@ -413,7 +413,7 @@ export function SinopMap({
         </svg>
 
         {sel && (
-          <div className="absolute left-3 top-3 z-10 w-60 max-w-[calc(100%-1.5rem)] rounded-xl border border-[#D6E4EA] bg-[#FFFFFF] p-3 shadow-lg">
+          <div className="absolute left-3 top-3 z-10 w-60 max-w-[calc(100%-1.5rem)] rounded-xl border border-[#D6E4EA] bg-[#FFFFFF] p-3 ">
             <span className="block text-xs font-semibold" style={{ color: categoryColor(sel.it.category) }}>
               {categoryLabel(sel.it.category)}
             </span>
@@ -427,12 +427,12 @@ export function SinopMap({
         <button
           type="button"
           onClick={() => setBig((b) => !b)}
-          className="absolute bottom-8 left-3 z-10 rounded-full border border-[#D6E4EA] bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#0B3A4A] shadow hover:bg-[#E8F0F3]"
+          className="absolute bottom-8 left-3 z-10 rounded-full border border-[#D6E4EA] bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#0B3A4A]  hover:bg-[#E8F0F3]"
         >
           {big ? "Küçült" : "Büyüt"}
         </button>
 
-        <div className="absolute bottom-8 right-3 z-10 flex flex-col overflow-hidden rounded-xl border border-[#D6E4EA] bg-[#FFFFFF] shadow">
+        <div className="absolute bottom-8 right-3 z-10 flex flex-col overflow-hidden rounded-xl border border-[#D6E4EA] bg-[#FFFFFF] ">
           <button type="button" aria-label="Yakınlaştır" onClick={() => zoomAt(0.6)} className="h-9 w-9 text-lg font-bold text-[#0B3A4A] hover:bg-[#E8F0F3]">
             +
           </button>
@@ -448,7 +448,7 @@ export function SinopMap({
               setZoom(null);
               setSpread(null);
             }}
-            className="absolute right-3 top-3 z-10 rounded-full bg-[#0B3A4A] px-3 py-1.5 text-xs font-semibold text-[#fff] shadow"
+            className="absolute right-3 top-3 z-10 rounded-full bg-[#0B3A4A] px-3 py-1.5 text-xs font-semibold text-[#fff] "
           >
             Tümünü göster
           </button>

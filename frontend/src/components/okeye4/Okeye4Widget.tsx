@@ -24,7 +24,7 @@ export function Okeye4Widget({
   if (openLobbies.length === 0) return null;
 
   return (
-    <div className="mb-4 rounded-3xl p-3.5 sm:p-4 bg-gradient-to-r from-amber-950/40 via-[#FFFFFF] to-purple-950/30 border border-amber-500/30 shadow-lg">
+    <div className="mb-4 rounded-3xl p-3.5 sm:p-4 bg-[#0B3A4A] border border-amber-500/30 ">
       <div className="flex items-center justify-between gap-2 mb-2.5">
         <div className="flex items-center gap-2">
           <span className="text-lg">🀄</span>
@@ -72,7 +72,7 @@ export function Okeye4Widget({
               <div className="min-w-0">
                 <div className="flex items-center gap-1 mb-0.5">
                   <span className="text-xs">{cat.icon}</span>
-                  <span className="text-[10px] font-mono font-bold text-amber-400 truncate">
+                  <span className="text-[10px] tabular-nums font-bold text-amber-400 truncate">
                     {l.venue}
                   </span>
                 </div>
@@ -82,7 +82,7 @@ export function Okeye4Widget({
               </div>
 
               <div className="shrink-0 text-right">
-                <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                <span className="text-[10px] tabular-nums font-bold px-1.5 py-0.5 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/30">
                   {l.neededCount} Kişi Lazım
                 </span>
               </div>

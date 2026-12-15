@@ -8,7 +8,7 @@ export function CourierCard({ couriers, state }: { couriers: readonly Item[]; st
     <div className="rounded-xl p-4 bg-[#FFFFFF] border border-slate-800/80 hover:border-slate-700 transition">
       <div className="flex items-center justify-between mb-3">
         <h4 className="font-bold text-xs text-white">🏪 Gece Açık Tekeller</h4>
-        <span className="text-[10px] font-mono text-emerald-400 font-bold">SERVİS</span>
+        <span className="text-[10px] tabular-nums text-emerald-400 font-bold">SERVİS</span>
       </div>
       <div className="space-y-1.5 text-xs">
         {couriers.length === 0 ? (
@@ -30,7 +30,7 @@ export function CourierCard({ couriers, state }: { couriers: readonly Item[]; st
                 href={courierOrderHref(c)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-emerald-400 hover:text-emerald-300 font-mono font-bold shrink-0 hover:underline text-[11px]"
+                className="text-emerald-400 hover:text-emerald-300 tabular-nums font-bold shrink-0 hover:underline text-[11px]"
               >
                 Sipariş Ver →
               </a>

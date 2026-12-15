@@ -45,7 +45,7 @@ export function CreateVenueEventModal({
 
   return (
     <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-fade-in">
-      <div className="relative w-full max-w-md bg-[#EAF2F5] border border-rose-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-md bg-[#EAF2F5] border border-rose-500/40 rounded-3xl p-5 sm:p-6  text-slate-100 max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl">🎉</span>
@@ -53,7 +53,7 @@ export function CreateVenueEventModal({
               <h3 className="text-base sm:text-lg font-black text-white font-display">
                 Yeni Mekan Etkinliği Oluştur
               </h3>
-              <p className="text-[11px] text-rose-300 font-mono truncate max-w-xs">
+              <p className="text-[11px] text-rose-300 tabular-nums truncate max-w-xs">
                 {profile.title}
               </p>
             </div>
@@ -145,7 +145,7 @@ export function CreateVenueEventModal({
             </button>
             <button
               type="submit"
-              className="flex-2 py-3 px-4 rounded-xl bg-gradient-to-r from-rose-600 to-purple-600 hover:opacity-95 text-white font-black shadow-lg shadow-rose-950/40 transition flex items-center justify-center gap-1.5"
+              className="flex-2 py-3 px-4 rounded-xl bg-[#0B3A4A] hover:opacity-95 text-[#fff] font-black   transition flex items-center justify-center gap-1.5"
             >
               <span>🚀 Etkinliği Yayına Al</span>
             </button>

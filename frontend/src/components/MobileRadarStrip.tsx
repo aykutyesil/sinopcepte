@@ -25,13 +25,13 @@ export function MobileRadarStrip({
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1 leading-none">
           <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse shrink-0" />
-          <span className="text-[9px] font-mono font-bold text-rose-400 uppercase truncate">Nöbetçi</span>
+          <span className="text-[9px] tabular-nums font-bold text-rose-400  truncate">Nöbetçi</span>
         </div>
         <span className="text-xs font-bold text-white truncate block mt-0.5">
           {pharmacy ? pharmacy.name : pharmacyPlaceholder(pharmacyState)}
         </span>
       </div>
-      <span className="text-[9px] font-mono bg-rose-500 text-[#fff] font-bold px-1.5 py-0.5 rounded-sm shrink-0">🗺️</span>
+      <span className="text-[9px] tabular-nums bg-rose-500 text-[#fff] font-bold px-1.5 py-0.5 rounded-sm shrink-0">🗺️</span>
     </>
   );
 
@@ -43,16 +43,16 @@ export function MobileRadarStrip({
       {/* 1. Mobil Canlı Hava Durumu Kartı */}
       <div className="rounded-xl p-2 sm:p-2.5 bg-[#FFFFFF] border border-slate-800/80 hover:border-slate-700 relative overflow-hidden min-w-0 flex flex-col justify-between">
         <div className="flex items-center justify-between gap-1 mb-1">
-          <span className="text-[9px] font-bold text-cyan-400 uppercase tracking-tight truncate">
+          <span className="text-[9px] font-bold text-cyan-400  tracking-tight truncate">
             {weather?.condition || "Sinop Hava"}
           </span>
           <span className="text-sm shrink-0">{weatherIconOf(weather)}</span>
         </div>
         <div className="flex items-baseline justify-between gap-1">
-          <span className="text-xs sm:text-sm font-black text-white font-mono leading-none">
+          <span className="text-xs sm:text-sm font-black text-white tabular-nums leading-none">
             {weatherTemp(weather)}
           </span>
-          <div className="text-[9px] text-slate-400 font-mono shrink-0 flex items-center gap-1.5">
+          <div className="text-[9px] text-slate-400 tabular-nums shrink-0 flex items-center gap-1.5">
             <span title="Rüzgar">💨 {weather ? `${weather.windSpeed}` : "--"}</span>
             <span title="Nem">💧 {weather ? `%${weather.humidity}` : "--"}</span>
           </div>

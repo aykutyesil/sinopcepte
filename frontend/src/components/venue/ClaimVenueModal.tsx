@@ -50,7 +50,7 @@ export function ClaimVenueModal({
 
   return (
     <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-fade-in">
-      <div className="relative w-full max-w-md bg-[#EAF2F5] border border-amber-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-md bg-[#EAF2F5] border border-amber-500/40 rounded-3xl p-5 sm:p-6  text-slate-100 max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl">🏪</span>
@@ -58,7 +58,7 @@ export function ClaimVenueModal({
               <h3 className="text-base sm:text-lg font-black text-white font-display">
                 Mekan Sahipliği Talebi
               </h3>
-              <p className="text-[11px] text-amber-300 font-mono truncate max-w-xs">
+              <p className="text-[11px] text-amber-300 tabular-nums truncate max-w-xs">
                 {profile.title}
               </p>
             </div>
@@ -94,7 +94,7 @@ export function ClaimVenueModal({
               </button>
               <Link
                 href="/giris"
-                className="py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-rose-600 hover:opacity-95 text-white font-bold text-xs transition shadow-lg flex items-center gap-1.5"
+                className="py-2.5 px-4 rounded-xl bg-[#0B3A4A] hover:opacity-95 text-[#fff] font-bold text-xs transition  flex items-center gap-1.5"
               >
                 <span>Giriş Yap</span>
                 <span>→</span>
@@ -137,7 +137,7 @@ export function ClaimVenueModal({
               <label className="block text-[11px] font-bold text-slate-300 mb-1">
                 Başvuran Kullanıcı
               </label>
-              <div className="p-2.5 rounded-xl bg-[#F4F8FA] border border-slate-800 text-white font-mono font-bold flex items-center justify-between">
+              <div className="p-2.5 rounded-xl bg-[#F4F8FA] border border-slate-800 text-white tabular-nums font-bold flex items-center justify-between">
                 <span>@{handleHandle}</span>
                 <span className="text-[10px] text-emerald-400 font-sans">✓ Oturum Açık</span>
               </div>
@@ -193,7 +193,7 @@ export function ClaimVenueModal({
               </button>
               <button
                 type="submit"
-                className="flex-2 py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:opacity-95 text-slate-950 font-black shadow-lg shadow-amber-950/40 transition flex items-center justify-center gap-1.5"
+                className="flex-2 py-3 px-4 rounded-xl bg-[#0B3A4A] hover:opacity-95 text-[#fff] font-black   transition flex items-center justify-center gap-1.5"
               >
                 <span>🏪 Patron Yetkisi İste</span>
               </button>

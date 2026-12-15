@@ -8,9 +8,9 @@ export function PharmacyCard({ pharmacy, state }: { pharmacy: Pharmacy | null; s
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-          <span className="text-[10px] font-mono font-bold text-rose-400 uppercase tracking-wider">Günün Nöbetçi Eczanesi</span>
+          <span className="text-[10px] tabular-nums font-bold text-rose-400  ">Günün Nöbetçi Eczanesi</span>
         </div>
-        {pharmacy && <span className="text-[9px] font-mono bg-rose-500 text-[#fff] font-bold px-1.5 py-0.5 rounded">AÇIK</span>}
+        {pharmacy && <span className="text-[9px] tabular-nums bg-rose-500 text-[#fff] font-bold px-1.5 py-0.5 rounded">AÇIK</span>}
       </div>
 
       {pharmacy ? (

@@ -235,7 +235,7 @@ export function CheckInModal({
 
   return (
     <Modal onClose={onClose} className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-white dark:bg-[#EAF2F5] border border-slate-200 dark:border-cyan-500/30 text-slate-900 dark:text-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <div className="bg-white dark:bg-[#EAF2F5] border border-slate-200 dark:border-cyan-500/30 text-slate-900 dark:text-white rounded-3xl max-w-md w-full p-5 sm:p-6  relative max-h-[92vh] overflow-y-auto">
         {/* Kapat butonu */}
         <button
           onClick={onClose}
@@ -289,10 +289,10 @@ export function CheckInModal({
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="text-[10px] font-mono uppercase tracking-wider font-black text-amber-800 dark:text-amber-400">
+                <span className="text-[10px] tabular-nums   font-black text-amber-800 dark:text-amber-400">
                   Mekan Muhtarı
                 </span>
-                <span className="text-[10px] text-amber-700 dark:text-amber-300/80 font-mono">
+                <span className="text-[10px] text-amber-700 dark:text-amber-300/80 tabular-nums">
                   ({venueData.mayor.checkInCount} check-in)
                 </span>
               </div>
@@ -302,7 +302,7 @@ export function CheckInModal({
                 title={`@${venueData.mayor.handle} profilini görüntüle`}
               >
                 <span className="truncate">{venueData.mayor.displayName}</span>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400 group-hover/m:text-amber-700 dark:group-hover/m:text-amber-300 font-mono">
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 group-hover/m:text-amber-700 dark:group-hover/m:text-amber-300 tabular-nums">
                   @{venueData.mayor.handle}
                 </span>
                 <span className="text-[10px] opacity-0 group-hover/m:opacity-100 text-amber-600 dark:text-amber-400 transition">↗</span>
@@ -310,8 +310,8 @@ export function CheckInModal({
             </div>
           </div>
           <div className="text-right shrink-0">
-            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Toplam Ziyaret</div>
-            <div className="text-sm font-bold text-amber-800 dark:text-amber-300 font-mono">{venueData.totalVisits} kez</div>
+            <div className="text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">Toplam Ziyaret</div>
+            <div className="text-sm font-bold text-amber-800 dark:text-amber-300 tabular-nums">{venueData.totalVisits} kez</div>
             <Link
               href={`/u/${venueData.mayor.handle}`}
               className="inline-block mt-1 text-[10px] font-bold text-amber-700 hover:text-amber-800 dark:text-amber-400 dark:hover:text-amber-300 underline"
@@ -326,11 +326,11 @@ export function CheckInModal({
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse"></span>
-              <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+              <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300  ">
                 Şu An Burada ({venueData.activeUsers.length} kişi)
               </h4>
             </div>
-            <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Son 2 saat</span>
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">Son 2 saat</span>
           </div>
 
           <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
@@ -355,7 +355,7 @@ export function CheckInModal({
                         <span className="text-xs font-bold text-slate-900 dark:text-white truncate group-hover/user:text-cyan-600 dark:group-hover/user:text-cyan-300 transition">
                           {u.displayName || u.handle}
                         </span>
-                        <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono truncate">
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400 tabular-nums truncate">
                           @{u.handle}
                         </span>
                       </div>
@@ -367,7 +367,7 @@ export function CheckInModal({
                     </div>
                   </Link>
                   <div className="flex items-center gap-2 shrink-0 pl-2">
-                    <span className="text-[10px] text-cyan-700 dark:text-cyan-400 font-medium font-mono">
+                    <span className="text-[10px] text-cyan-700 dark:text-cyan-400 font-medium tabular-nums">
                       {formatTimeAtVenue(u.timestamp)}
                     </span>
                     <Link
@@ -391,7 +391,7 @@ export function CheckInModal({
                 <span className="text-2xl shrink-0">✅</span>
                 <div className="min-w-0">
                   <div className="text-xs font-bold text-emerald-900 dark:text-emerald-300 truncate">
-                    Şu an <Link href={`/u/${myCheckIn!.handle}`} className="underline hover:text-emerald-700 dark:hover:text-white font-mono">@{myCheckIn!.handle}</Link> olarak buradasın!
+                    Şu an <Link href={`/u/${myCheckIn!.handle}`} className="underline hover:text-emerald-700 dark:hover:text-white tabular-nums">@{myCheckIn!.handle}</Link> olarak buradasın!
                   </div>
                   <div className="text-[11px] text-emerald-700 dark:text-emerald-400 font-medium mt-0.5">
                     📍 {formatTimeAtVenue(myCheckIn!.timestamp)}
@@ -400,7 +400,7 @@ export function CheckInModal({
               </div>
               <button
                 onClick={handleCheckOut}
-                className="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-[#fff] font-bold text-xs transition shrink-0 shadow-xs"
+                className="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-[#fff] font-bold text-xs transition shrink-0 "
               >
                 Çıkış Yap
               </button>
@@ -419,7 +419,7 @@ export function CheckInModal({
               <div className="pt-1">
                 <Link
                   href="/giris"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-gradient-to-r dark:from-cyan-500 dark:to-blue-600 dark:hover:opacity-95 dark:text-slate-950 font-bold text-xs uppercase tracking-wider transition shadow-md"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-gradient-to-r dark:from-cyan-500 dark:to-blue-600 dark:hover:opacity-95 dark:text-slate-950 font-bold text-xs   transition "
                 >
                   <span>Giriş Yap veya Kaydol</span>
                   <span>→</span>
@@ -430,7 +430,7 @@ export function CheckInModal({
             <form onSubmit={handleCheckIn} className="space-y-2.5">
               <div className="flex gap-2">
                 <div className="w-24 shrink-0">
-                  <label className="block text-[10px] font-mono text-slate-700 dark:text-slate-300 mb-1 font-semibold">Avatar</label>
+                  <label className="block text-[10px] tabular-nums text-slate-700 dark:text-slate-300 mb-1 font-semibold">Avatar</label>
                   <select
                     value={avatar}
                     onChange={(e) => setAvatar(e.target.value)}
@@ -446,9 +446,9 @@ export function CheckInModal({
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-[10px] font-mono text-slate-700 dark:text-slate-300 font-bold">Rumuz / İsim</label>
+                    <label className="block text-[10px] tabular-nums text-slate-700 dark:text-slate-300 font-bold">Rumuz / İsim</label>
                     {loggedInUser && (
-                      <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono font-semibold">
+                      <span className="text-[10px] text-emerald-600 dark:text-emerald-400 tabular-nums font-semibold">
                         ✓ @{loggedInUser.handle || loggedInUser.username}
                       </span>
                     )}
@@ -468,7 +468,7 @@ export function CheckInModal({
               </div>
 
               <div>
-                <label className="block text-[10px] font-mono text-slate-700 dark:text-slate-300 mb-1 font-semibold">Check-in Notu (İsteğe Bağlı)</label>
+                <label className="block text-[10px] tabular-nums text-slate-700 dark:text-slate-300 mb-1 font-semibold">Check-in Notu (İsteğe Bağlı)</label>
                 <input
                   type="text"
                   value={note}
@@ -497,7 +497,7 @@ export function CheckInModal({
 
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-gradient-to-r dark:from-cyan-500 dark:to-blue-600 dark:hover:from-cyan-400 dark:hover:to-blue-500 dark:text-slate-950 font-bold text-xs uppercase tracking-wider transition shadow-md active:scale-[0.98]"
+                className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-gradient-to-r dark:from-cyan-500 dark:to-blue-600 dark:hover:from-cyan-400 dark:hover:to-blue-500 dark:text-slate-950 font-bold text-xs   transition  active:scale-[0.98]"
               >
                 📍 Buradayım! (Check-in Yap)
               </button>

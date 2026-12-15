@@ -45,7 +45,7 @@ export function HostManageModal({
 
   return (
     <Modal onClose={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-fade-in">
-      <div className="relative w-full max-w-lg bg-[#EAF2F5] border border-slate-700 rounded-3xl p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-lg bg-[#EAF2F5] border border-slate-700 rounded-3xl p-5 sm:p-6  text-slate-100 max-h-[92vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2">
@@ -72,7 +72,7 @@ export function HostManageModal({
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-white truncate">{lobby.title}</span>
             <span
-              className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${
+              className={`text-[10px] tabular-nums font-bold px-2 py-0.5 rounded-full ${
                 lobby.status === "filled"
                   ? "bg-purple-500/20 text-purple-300 border border-purple-500/40"
                   : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
@@ -101,7 +101,7 @@ export function HostManageModal({
         {/* Gelen Başvurular */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+            <h4 className="text-xs font-bold text-slate-300  ">
               Başvuran Adaylar ({lobby.requests.length})
             </h4>
             {pendingRequests.length > 0 && (
@@ -133,7 +133,7 @@ export function HostManageModal({
                         ? "bg-emerald-950/20 border-emerald-500/30"
                         : isRejected
                         ? "bg-slate-900/30 border-slate-800 opacity-60"
-                        : "bg-[#EAF2F5] border-slate-800 shadow-sm"
+                        : "bg-[#EAF2F5] border-slate-800 "
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -155,7 +155,7 @@ export function HostManageModal({
                             </Link>
                             <Link
                               href={`/u/${req.user.handle}`}
-                              className="text-[11px] text-rose-400 font-mono hover:underline"
+                              className="text-[11px] text-rose-400 tabular-nums hover:underline"
                             >
                               @{req.user.handle}
                             </Link>
@@ -226,7 +226,7 @@ export function HostManageModal({
                         <button
                           type="button"
                           onClick={() => handleAction(req.id, true)}
-                          className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-[#fff] text-xs font-bold transition flex items-center gap-1.5 shadow-md"
+                          className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-[#fff] text-xs font-bold transition flex items-center gap-1.5 "
                         >
                           <span>✅ Kabul Et / Masaya Çağır</span>
                         </button>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function KvkkPage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 transition-colors py-10 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-lg">
+      <div className="max-w-3xl mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-10 ">
         {/* Header */}
         <div className="border-b border-slate-200 dark:border-slate-800 pb-6 mb-8">
           <div className="flex items-center justify-between mb-4">
@@ -36,7 +36,7 @@ export default function KvkkPage() {
           {/* Bölüm 1 */}
           <section>
             <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-              <span className="text-rose-500 font-mono text-sm">01.</span> Veri Sorumlusu
+              <span className="text-rose-500 tabular-nums text-sm">01.</span> Veri Sorumlusu
             </h2>
             <p>
               6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca, kişisel verileriniz veri sorumlusu sıfatıyla
@@ -48,7 +48,7 @@ export default function KvkkPage() {
           {/* Bölüm 2 */}
           <section>
             <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-              <span className="text-rose-500 font-mono text-sm">02.</span> İşlenen Kişisel Verileriniz
+              <span className="text-rose-500 tabular-nums text-sm">02.</span> İşlenen Kişisel Verileriniz
             </h2>
             <p className="mb-3">Platformumuz kapsamında aşağıdaki kişisel verileriniz işlenmektedir:</p>
             <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm marker:text-rose-500">
@@ -67,7 +67,7 @@ export default function KvkkPage() {
           {/* Bölüm 3 */}
           <section>
             <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-              <span className="text-rose-500 font-mono text-sm">03.</span> Kişisel Verilerin İşlenme Amaçları
+              <span className="text-rose-500 tabular-nums text-sm">03.</span> Kişisel Verilerin İşlenme Amaçları
             </h2>
             <p className="mb-2">Toplanan kişisel verileriniz aşağıdaki amaçlarla işlenmektedir:</p>
             <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm marker:text-rose-500">
@@ -82,7 +82,7 @@ export default function KvkkPage() {
           {/* Bölüm 4 */}
           <section>
             <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-              <span className="text-rose-500 font-mono text-sm">04.</span> Kişisel Verilerin Aktarılması
+              <span className="text-rose-500 tabular-nums text-sm">04.</span> Kişisel Verilerin Aktarılması
             </h2>
             <p>
               Kişisel verileriniz hiçbir surette üçüncü şahıslarla reklam veya ticari kazanç amacıyla paylaşılmaz ve satılmaz.
@@ -93,7 +93,7 @@ export default function KvkkPage() {
           {/* Bölüm 5 */}
           <section>
             <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-              <span className="text-rose-500 font-mono text-sm">05.</span> Veri Güvenliği ve Saklama Süresi
+              <span className="text-rose-500 tabular-nums text-sm">05.</span> Veri Güvenliği ve Saklama Süresi
             </h2>
             <p>
               Verileriniz TLS/SSL protokolüyle şifrelenmiş kanallar üzerinden aktarılır. Kullanıcı şifreleri tek yönlü BCrypt algoritması ile kriptolanarak veritabanında muhafaza edilir.
@@ -104,7 +104,7 @@ export default function KvkkPage() {
           {/* Bölüm 6 */}
           <section>
             <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-              <span className="text-rose-500 font-mono text-sm">06.</span> İlgili Kişinin Hakları (KVKK Madde 11)
+              <span className="text-rose-500 tabular-nums text-sm">06.</span> İlgili Kişinin Hakları (KVKK Madde 11)
             </h2>
             <p className="mb-2">
               KVKK&apos;nın 11. maddesi uyarınca veri sahipleri;

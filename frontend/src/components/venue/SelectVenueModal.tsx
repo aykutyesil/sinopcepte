@@ -43,7 +43,7 @@ export function SelectVenueModal({
   return (
     <Modal onClose={onClose} className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150">
       <div
-        className="bg-white dark:bg-[#EAF2F5] border border-slate-200 dark:border-cyan-500/30 text-slate-900 dark:text-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl relative max-h-[88vh] flex flex-col"
+        className="bg-white dark:bg-[#EAF2F5] border border-slate-200 dark:border-cyan-500/30 text-slate-900 dark:text-white rounded-3xl max-w-lg w-full p-5 sm:p-6  relative max-h-[88vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Kapat butonu */}
@@ -75,7 +75,7 @@ export function SelectVenueModal({
             <span className="truncate">
               Şu an <strong>{myCheckIn.venueName}</strong> mekanındasın ({formatTimeAtVenue(myCheckIn.timestamp)}).
             </span>
-            <span className="text-[10px] text-cyan-700 dark:text-cyan-400 font-mono font-bold shrink-0 ml-2">Aktif</span>
+            <span className="text-[10px] text-cyan-700 dark:text-cyan-400 tabular-nums font-bold shrink-0 ml-2">Aktif</span>
           </div>
         )}
 
@@ -129,7 +129,7 @@ export function SelectVenueModal({
                         {venue.title}
                       </span>
                       {venue.badge && (
-                        <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300/60 dark:border-slate-700/60 shrink-0">
+                        <span className="text-[9px] tabular-nums px-1.5 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300/60 dark:border-slate-700/60 shrink-0">
                           {venue.badge}
                         </span>
                       )}

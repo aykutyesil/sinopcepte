@@ -17,7 +17,7 @@ export default function AykutBurayiOkuPage() {
           </Link>
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-[11px] font-mono text-emerald-400 font-bold uppercase tracking-wider">
+            <span className="text-[11px] tabular-nums text-emerald-400 font-bold  ">
               Aykut Özel Brifingi • v2.0
             </span>
           </div>
@@ -26,7 +26,7 @@ export default function AykutBurayiOkuPage() {
 
       <main id="icerik" tabIndex={-1} className="max-w-4xl mx-auto px-4 pt-8 space-y-10">
         {/* Kahraman Başlık */}
-        <section className="relative overflow-hidden rounded-3xl bg-linear-to-br from-rose-950/40 via-purple-950/30 to-slate-900 border border-rose-500/30 p-6 sm:p-10 shadow-2xl">
+        <section className="relative overflow-hidden rounded-3xl bg-linear-to-br from-rose-950/40 via-purple-950/30 to-slate-900 border border-rose-500/30 p-6 sm:p-10 ">
           <div className="relative z-10 space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold">
               <span>👑</span>
@@ -86,7 +86,7 @@ export default function AykutBurayiOkuPage() {
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-950/80 border border-amber-500/30 font-mono text-xs sm:text-sm space-y-1">
+          <div className="p-4 rounded-xl bg-slate-950/80 border border-amber-500/30 tabular-nums text-xs sm:text-sm space-y-1">
             <div className="text-slate-400">Giriş Ekranı: <Link href="/giris" className="text-cyan-400 underline">/giris</Link></div>
             <div><strong className="text-white">Kullanıcı Adın:</strong> <span className="text-amber-400 font-bold">aykut</span> (veya <span className="text-amber-400 font-bold">oskibash</span>)</div>
             <div><strong className="text-white">Şifren:</strong> <span className="text-emerald-400 font-bold">Sinop1234!</span></div>
@@ -219,7 +219,7 @@ export default function AykutBurayiOkuPage() {
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="text-xl">{m.icon}</span>
-                    <span className="text-[10px] font-mono text-slate-500 font-bold">{m.num}</span>
+                    <span className="text-[10px] tabular-nums text-slate-500 font-bold">{m.num}</span>
                   </div>
                   <h3 className="font-bold text-sm text-white">{m.title}</h3>
                   <p className="text-xs text-slate-400 leading-relaxed">{m.desc}</p>
@@ -284,7 +284,7 @@ export default function AykutBurayiOkuPage() {
                 <div className="space-y-1 w-full">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-sm font-bold text-white">{item.title}</span>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded-md font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                    <span className="text-[11px] tabular-nums px-2 py-0.5 rounded-md font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                       {item.status}
                     </span>
                   </div>
@@ -303,7 +303,7 @@ export default function AykutBurayiOkuPage() {
         </section>
 
         {/* Bölüm 5: Aykut'a Özel 3 Altın Kural */}
-        <section className="space-y-3 rounded-2xl bg-gradient-to-r from-purple-950/30 to-rose-950/30 border border-purple-500/30 p-6">
+        <section className="space-y-3 rounded-2xl bg-[#0B3A4A] border border-purple-500/30 p-6">
           <div className="flex items-center gap-2 text-purple-300 font-black text-sm">
             <span>🤖</span>
             <span>Aykut&apos;a Özel: Yapay Zeka ile Geliştirme Yaparken 3 Altın Kural</span>
@@ -313,7 +313,7 @@ export default function AykutBurayiOkuPage() {
               <strong className="text-white">1. Veritabanı Kuralı:</strong> Yapay zekaya bir şey yaptırırken <em>&quot;Yeni veriyi sahte diziye veya localStorage&apos;a değil, PostgreSQL ve Java backend API&apos;sine bağla&quot;</em> de. Artık tüm verilerimiz gerçek.
             </li>
             <li>
-              <strong className="text-white">2. Tek Komutla Çalıştırma:</strong> Sitede yaptığın her şeyi tek komutla test edip ayağa kaldırabilirsin: <code className="bg-slate-900 px-2 py-0.5 rounded text-cyan-400 font-mono text-xs">docker compose -p sinopcepte up --build -d</code>.
+              <strong className="text-white">2. Tek Komutla Çalıştırma:</strong> Sitede yaptığın her şeyi tek komutla test edip ayağa kaldırabilirsin: <code className="bg-slate-900 px-2 py-0.5 rounded text-cyan-400 tabular-nums text-xs">docker compose -p sinopcepte up --build -d</code>.
             </li>
             <li>
               <strong className="text-white">3. Giriş Kontrolü:</strong> Test ederken her zaman <strong className="text-amber-300">aykut</strong> hesabınla gir ki Admin yetkilerini ve herkesin gizli verilerini ekranda görebilesin.

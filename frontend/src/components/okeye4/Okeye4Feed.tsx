@@ -61,11 +61,11 @@ export function Okeye4Feed({ me }: { me?: AuthUser | null }) {
   return (
     <div className="space-y-4">
       {/* Üst Banner & CTA */}
-      <div className="rounded-3xl p-4 sm:p-6 bg-gradient-to-br from-amber-950/60 via-[#FFFFFF] to-[#F4F8FA] border border-amber-500/40 shadow-xl relative overflow-hidden">
+      <div className="rounded-3xl p-4 sm:p-6 bg-[#0B3A4A] border border-amber-500/40  relative overflow-hidden">
         <div className="relative z-10">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-500/50 flex items-center justify-center text-2xl shadow-inner shrink-0">
+              <div className="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-500/50 flex items-center justify-center text-2xl  shrink-0">
                 🀄
               </div>
               <div>
@@ -73,7 +73,7 @@ export function Okeye4Feed({ me }: { me?: AuthUser | null }) {
                   <h2 className="text-base sm:text-xl font-black text-white font-display">
                     Okeye 4. Aranıyor
                   </h2>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-rose-500 text-[#fff]">
+                  <span className="text-[10px] tabular-nums font-bold px-2 py-0.5 rounded-full bg-rose-500 text-[#fff]">
                     EŞLEŞME AÇIK
                   </span>
                 </div>
@@ -86,7 +86,7 @@ export function Okeye4Feed({ me }: { me?: AuthUser | null }) {
             <button
               type="button"
               onClick={handleOpenCreate}
-              className="py-2.5 px-4 rounded-2xl bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 hover:opacity-95 text-white font-black text-xs shadow-lg shadow-rose-950/40 transition flex items-center justify-center gap-2 shrink-0 self-start sm:self-auto"
+              className="py-2.5 px-4 rounded-2xl bg-[#0B3A4A] hover:opacity-95 text-[#fff] font-black text-xs   transition flex items-center justify-center gap-2 shrink-0 self-start sm:self-auto"
             >
               <span className="text-sm">✨</span>
               <span>+ Yeni Masa İlanı Aç</span>
@@ -96,19 +96,19 @@ export function Okeye4Feed({ me }: { me?: AuthUser | null }) {
           {/* İstatistikler */}
           <div className="grid grid-cols-3 gap-2 pt-3 border-t border-slate-800/80 text-center">
             <div className="p-2 rounded-xl bg-slate-900/60 border border-slate-800">
-              <span className="block text-base sm:text-lg font-black text-emerald-400 font-mono">
+              <span className="block text-base sm:text-lg font-black text-emerald-400 tabular-nums">
                 {openCount}
               </span>
               <span className="text-[10px] text-slate-400">Şu An Açık Masa</span>
             </div>
             <div className="p-2 rounded-xl bg-slate-900/60 border border-slate-800">
-              <span className="block text-base sm:text-lg font-black text-cyan-400 font-mono">
+              <span className="block text-base sm:text-lg font-black text-cyan-400 tabular-nums">
                 &lt; 5 dk
               </span>
               <span className="text-[10px] text-slate-400">Ortalama Eşleşme</span>
             </div>
             <div className="p-2 rounded-xl bg-slate-900/60 border border-slate-800">
-              <span className="block text-base sm:text-lg font-black text-amber-400 font-mono">
+              <span className="block text-base sm:text-lg font-black text-amber-400 tabular-nums">
                 Onaylı
               </span>
               <span className="text-[10px] text-slate-400">Güvenli Katılım</span>
@@ -124,7 +124,7 @@ export function Okeye4Feed({ me }: { me?: AuthUser | null }) {
           onClick={() => setActiveCategory("all")}
           className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${
             activeCategory === "all"
-              ? "bg-rose-600 text-[#fff] shadow-md"
+              ? "bg-rose-600 text-[#fff] "
               : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
           }`}
         >
@@ -142,13 +142,13 @@ export function Okeye4Feed({ me }: { me?: AuthUser | null }) {
               onClick={() => setActiveCategory(cat)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap flex items-center gap-1.5 ${
                 isSelected
-                  ? "bg-rose-600 text-[#fff] shadow-md"
+                  ? "bg-rose-600 text-[#fff] "
                   : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
               }`}
             >
               <span>{info.icon}</span>
               <span>{info.label}</span>
-              <span className="text-[10px] font-mono opacity-70">({count})</span>
+              <span className="text-[10px] tabular-nums opacity-70">({count})</span>
             </button>
           );
         })}
