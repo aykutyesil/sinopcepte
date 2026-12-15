@@ -10,9 +10,14 @@ import { CheckInModal } from "@/components/CheckInModal";
 import { useFeatures } from "@/hooks/useFeatures";
 import { SelectVenueModal } from "./SelectVenueModal";
 import { SinopMap } from "./SinopMap";
-import { PLACE_CATEGORIES, categoryColor, categoryIcon, categoryLabel, categoryShort, hasLocation, type PlaceCategory } from "@/lib/places";
+import { PLACE_CATEGORIES, categoryColor, categoryLabel, categoryShort, hasLocation, type PlaceCategory } from "@/lib/places";
 import { MapSymbols, MiniMap } from "./MiniMap";
-import { Icon } from "../icons";
+import { Icon, type IconName } from "../icons";
+
+const CATEGORY_ICONS: Record<string, IconName> = {
+  kahvalti: "egg", yemek: "plate", kahve: "cup", mekan: "venue", cocuk: "tree", plaj: "wave",
+  gezi: "castle", eczane: "pill", tekel: "cart", taksi: "car", cicek: "flower",
+};
 
 type VenueSubFilter = "all" | PlaceCategory;
 
@@ -145,8 +150,8 @@ export function VenueFeed({
                   ) : hasLocation(item) ? (
                     <MiniMap lat={item.lat} lng={item.lng} color={color} />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center" style={{ backgroundColor: `${color}1F` }} aria-hidden="true">
-                      <span className="text-3xl">{categoryIcon(item.category)}</span>
+                    <div className="flex h-full w-full items-center justify-center" style={{ backgroundColor: `${color}1F`, color }} aria-hidden="true">
+                      <Icon name={CATEGORY_ICONS[item.category] ?? "pin"} className="h-7 w-7" />
                     </div>
                   )}
                 </div>

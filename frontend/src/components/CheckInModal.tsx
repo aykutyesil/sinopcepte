@@ -281,7 +281,7 @@ export function CheckInModal({
         )}
 
         {/* 👑 MAYOR (MEKANIN MUHTARI) KARTI */}
-        <div className="mb-4 p-3.5 rounded-2xl bg-gradient-to-r from-amber-50 dark:from-amber-950/40 via-amber-100/60 dark:via-amber-900/20 to-transparent border border-amber-200 dark:border-amber-500/30 flex items-center justify-between gap-3">
+        <div className="mb-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 dark:border-amber-500/30 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="relative shrink-0">
               <span className="text-3xl p-1 block">{venueData.mayor.avatar}</span>
@@ -419,7 +419,7 @@ export function CheckInModal({
               <div className="pt-1">
                 <Link
                   href="/giris"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-gradient-to-r dark:from-cyan-500 dark:to-blue-600 dark:hover:opacity-95 dark:text-slate-950 font-bold text-xs   transition "
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white    dark:hover:opacity-95 dark:text-slate-950 font-bold text-xs   transition "
                 >
                   <span>Giriş Yap veya Kaydol</span>
                   <span>→</span>
@@ -497,7 +497,7 @@ export function CheckInModal({
 
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-gradient-to-r dark:from-cyan-500 dark:to-blue-600 dark:hover:from-cyan-400 dark:hover:to-blue-500 dark:text-slate-950 font-bold text-xs   transition  active:scale-[0.98]"
+                className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white      dark:text-slate-950 font-bold text-xs   transition  active:scale-[0.98]"
               >
                 📍 Buradayım! (Check-in Yap)
               </button>

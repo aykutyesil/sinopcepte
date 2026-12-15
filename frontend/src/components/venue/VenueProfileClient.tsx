@@ -431,7 +431,7 @@ export function VenueProfileClient({
           <section className="space-y-4">
             {/* Muhtar Kartı */}
             {mayor && (
-              <div className="p-4 rounded-3xl bg-amber-50 dark:bg-gradient-to-r dark:from-amber-950/50 dark:via-amber-900/20 dark:to-transparent border border-amber-200 dark:border-amber-500/30 flex items-center justify-between gap-3 ">
+              <div className="p-4 rounded-3xl bg-amber-50     border border-amber-200 dark:border-amber-500/30 flex items-center justify-between gap-3 ">
                 <div className="flex items-center gap-3">
                   <span className="text-3xl">👑</span>
                   <div>
