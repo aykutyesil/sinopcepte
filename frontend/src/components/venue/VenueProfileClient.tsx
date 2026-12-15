@@ -380,19 +380,20 @@ export function VenueProfileClient({
               venueEvents.map((ev) => (
                 <div
                   key={ev.id}
-                  className="rounded-3xl p-4 sm:p-5 bg-[#0B3A4A] border border-rose-500/30  flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+                  className="rounded-2xl p-4 sm:p-5 bg-[#FFFFFF] border border-[#D6E4EA] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
                 >
                   <div className="min-w-0 space-y-1.5">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs tabular-nums font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">
-                        {ev.badge}
+                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#E8F0F3] text-[#0B3A4A]">
+                        {sentenceCase(ev.badge)}
                       </span>
-                      <span className="text-xs font-bold text-amber-300">
-                         {ev.date}
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#B02E25]">
+                        <Icon name="calendar" className="h-3.5 w-3.5" />
+                        {ev.date}
                       </span>
                     </div>
-                    <h4 className="text-base sm:text-lg font-black text-white">{ev.title}</h4>
-                    <p className="text-xs text-slate-300">{ev.desc}</p>
+                    <h4 className="font-display text-base sm:text-lg font-bold text-[#0B3A4A]">{ev.title}</h4>
+                    <p className="text-sm leading-relaxed text-[#45636F]">{ev.desc}</p>
                   </div>
 
                   <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
@@ -403,9 +404,9 @@ export function VenueProfileClient({
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-[#0B3A4A] hover:opacity-95 text-[#fff] font-bold text-xs transition text-center "
+                        className="flex-1 sm:flex-none px-4 py-2 rounded-full bg-[#0B3A4A] hover:bg-[#0E4A5E] text-[#fff] font-bold text-sm transition text-center"
                       >
-                         Masa Ayırt
+                        Masa ayırt
                       </a>
                     )}
                     {isOwner && ev.id.startsWith("vev-") && (
@@ -415,7 +416,7 @@ export function VenueProfileClient({
                           deleteVenueEvent(ev.id);
                           refreshProfile();
                         }}
-                        className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-950/60 text-slate-400 hover:text-rose-300 text-xs font-bold transition"
+                        className="px-3 py-2 rounded-full border border-[#D6E4EA] text-[#B02E25] hover:bg-[#B02E25]/10 text-sm font-semibold transition"
                       >
                         Sil
                       </button>
@@ -597,4 +598,10 @@ export function VenueProfileClient({
     />
     </>
   );
+}
+
+/** "CANLI MAÇ YAYINI" → "Canlı maç yayını" (Türkçe harflerle). */
+function sentenceCase(t: string): string {
+  const l = t.trim().toLocaleLowerCase("tr-TR");
+  return l.replace(/\p{L}/u, (c) => c.toLocaleUpperCase("tr-TR"));
 }

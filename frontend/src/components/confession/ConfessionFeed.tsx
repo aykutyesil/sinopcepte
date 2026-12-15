@@ -158,7 +158,7 @@ function ConfessionsList({
               maxLength={500}
               value={quickBody}
               onChange={(e) => setQuickBody(e.target.value)}
-              placeholder="İçini dök, adın görünmez."
+              placeholder="İtiraf et"
               className="w-full resize-none bg-transparent text-[15px] text-[#0B3A4A] placeholder-[#86A3AF] focus:outline-hidden"
             />
             {quickError && <p className="mb-1.5 text-xs font-semibold text-[#B02E25]">{quickError}</p>}
