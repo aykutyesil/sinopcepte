@@ -86,15 +86,25 @@ export interface OwnProfile {
   anonymousMode: boolean;
   createdAt: string;
   roles: string[];
+  school: string | null;
+  department: string | null;
+  hobbies: string[];
+  interests: string[];
+  likes: string[];
 }
 
-/** `PUT /api/me/profile` gövdesi (5 alanın hepsi gönderilir). */
+/** `PUT /api/me/profile` gövdesi. Ayrıntı alanları gönderilmezse sunucu onları değiştirmez. */
 export interface ProfileUpdate {
   avatar: string;
   bio: string;
   instagram: string;
   checkinVisibility: CheckinVisibility;
   anonymousMode: boolean;
+  school?: string;
+  department?: string;
+  hobbies?: string[];
+  interests?: string[];
+  likes?: string[];
 }
 
 /** `GET /api/users/{handle}`. Asla e-posta, rol veya gizlilik ayarı içermez. Rozet şekli N8'de belirlenecek. */
@@ -105,6 +115,12 @@ export interface PublicProfile {
   instagram: string | null;
   createdAt: string;
   badges: unknown[];
+  /** Eski backend bu alanları göndermeyebilir. */
+  school?: string | null;
+  department?: string | null;
+  hobbies?: string[];
+  interests?: string[];
+  likes?: string[];
 }
 
 /** Sunucuda çekilen ilk veri. `null` = backend'e ulaşılamadı / hata. */

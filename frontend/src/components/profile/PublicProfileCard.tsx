@@ -9,6 +9,7 @@ import { instagramUrl, validateInstagram } from "@/lib/validation";
 import { getOwnedVenues } from "@/lib/venue-profile";
 import { fetchMe, isAdmin as checkIsAdmin } from "@/lib/client-api";
 import { CARD } from "../auth/ui";
+import { ProfileAbout } from "./ProfileAbout";
 
 interface AdminUserDetail {
   id: number;
@@ -197,6 +198,11 @@ export function PublicProfileCard({
           )}
         </div>
       </section>
+
+      <ProfileAbout
+        profile={profile}
+        isOwn={!!currentUser?.handle && currentUser.handle.replace(/^@/, "").toLowerCase() === profile.handle.toLowerCase()}
+      />
 
       {/* Sahibi Olduğu Mekanlar */}
       {ownedVenues.length > 0 && (

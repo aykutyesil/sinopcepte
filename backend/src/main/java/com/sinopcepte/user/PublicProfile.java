@@ -20,7 +20,12 @@ public record PublicProfile(
         String bio,
         String instagram,
         OffsetDateTime createdAt,
-        List<String> badges) {
+        List<String> badges,
+        String school,
+        String department,
+        List<String> hobbies,
+        List<String> interests,
+        List<String> likes) {
 
     private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
@@ -40,6 +45,7 @@ public record PublicProfile(
             }
         }
         return new PublicProfile(u.getUsername(), u.getAvatar(), u.getBio(), u.getInstagram(),
-                u.getCreatedAt().atZoneSameInstant(zone).toOffsetDateTime(), badges);
+                u.getCreatedAt().atZoneSameInstant(zone).toOffsetDateTime(), badges,
+                u.getSchool(), u.getDepartment(), u.getHobbies(), u.getInterests(), u.getLikes());
     }
 }

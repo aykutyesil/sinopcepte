@@ -28,6 +28,8 @@ import {
 } from "@/lib/validation";
 import { CARD, FieldError, FormError, FormSuccess, INPUT, INPUT_ERROR, Label, PRIMARY_BTN, SECONDARY_BTN } from "../auth/ui";
 import { AvatarPicker } from "./AvatarPicker";
+import { DetailListInput } from "./DetailListInput";
+import { DETAIL_MAX_TEXT, profileCompletion } from "@/lib/profile-details";
 
 const LOGIN_REDIRECT = "/giris";
 
@@ -210,7 +212,11 @@ function ProfileHeader({ profile, admin }: { profile: OwnProfile; admin: boolean
   );
 }
 
-type ProfileField = "avatar" | "bio" | "instagram" | "checkinVisibility" | "anonymousMode";
+const PROFILE_FIELDS = [
+  "avatar", "bio", "instagram", "checkinVisibility", "anonymousMode",
+  "school", "department", "hobbies", "interests", "likes",
+] as const;
+type ProfileField = (typeof PROFILE_FIELDS)[number];
 
 function ProfileForm({
   profile,
@@ -226,6 +232,11 @@ function ProfileForm({
   const [instagram, setInstagram] = useState(profile.instagram ?? "");
   const [visibility, setVisibility] = useState<CheckinVisibility>(profile.checkinVisibility === "HIDDEN" ? "HIDDEN" : "PUBLIC");
   const [anonymous, setAnonymous] = useState(!!profile.anonymousMode);
+  const [school, setSchool] = useState(profile.school ?? "");
+  const [department, setDepartment] = useState(profile.department ?? "");
+  const [hobbies, setHobbies] = useState<string[]>(profile.hobbies ?? []);
+  const [interests, setInterests] = useState<string[]>(profile.interests ?? []);
+  const [likes, setLikes] = useState<string[]>(profile.likes ?? []);
   const [errors, setErrors] = useState<Partial<Record<ProfileField, string>>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -254,6 +265,11 @@ function ProfileForm({
         instagram: normalizeInstagram(instagram),
         checkinVisibility: visibility,
         anonymousMode: anonymous,
+        school: school.trim(),
+        department: department.trim(),
+        hobbies,
+        interests,
+        likes,
       });
       setBusy(false);
       setAvatar(isAvatarKey(saved.avatar) ? saved.avatar : DEFAULT_AVATAR);
@@ -261,6 +277,11 @@ function ProfileForm({
       setInstagram(saved.instagram ?? "");
       setVisibility(saved.checkinVisibility === "HIDDEN" ? "HIDDEN" : "PUBLIC");
       setAnonymous(!!saved.anonymousMode);
+      setSchool(saved.school ?? "");
+      setDepartment(saved.department ?? "");
+      setHobbies(saved.hobbies ?? []);
+      setInterests(saved.interests ?? []);
+      setLikes(saved.likes ?? []);
       setSuccess("Profil kaydedildi.");
       onSaved(saved);
     } catch (err) {
@@ -270,7 +291,7 @@ function ProfileForm({
       const mapped: Partial<Record<ProfileField, string>> = {};
       let other: string | null = null;
       for (const [k, v] of Object.entries(fe.fields)) {
-        if (k === "avatar" || k === "bio" || k === "instagram" || k === "checkinVisibility" || k === "anonymousMode") mapped[k] = v;
+        if ((PROFILE_FIELDS as readonly string[]).includes(k)) mapped[k as ProfileField] = v;
         else other = other ?? v;
       }
       setErrors(mapped);
@@ -284,7 +305,12 @@ function ProfileForm({
 
   return (
     <section className={CARD}>
-      <h2 className="text-base font-black text-white mb-4">Profili Düzenle</h2>
+      <div className="mb-4 flex items-baseline justify-between gap-3">
+        <h2 className="text-base font-black text-white">Profili Düzenle</h2>
+        <span className="text-sm font-semibold text-[#0B3A4A]" aria-live="polite">
+          %{profileCompletion({ bio, instagram, school, department, hobbies, interests, likes }).percent} dolu
+        </span>
+      </div>
       <form onSubmit={save} className="space-y-5" noValidate>
         <div>
           <p className="block text-xs font-bold text-slate-400 mb-2">Avatar</p>
@@ -336,6 +362,76 @@ function ProfileForm({
           </p>
           <FieldError id="instagramErr" message={errors.instagram} />
         </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <Label htmlFor="school">Okul</Label>
+            <input
+              id="school"
+              type="text"
+              value={school}
+              maxLength={DETAIL_MAX_TEXT}
+              onChange={(e) => setSchool(e.target.value)}
+              placeholder="Sinop Üniversitesi"
+              list="schoolOptions"
+              aria-invalid={!!errors.school}
+              className={`${INPUT} ${errors.school ? INPUT_ERROR : ""}`}
+              disabled={busy}
+            />
+            <datalist id="schoolOptions">
+              <option value="Sinop Üniversitesi" />
+              <option value="Sinop Anadolu Lisesi" />
+              <option value="Sinop Fen Lisesi" />
+            </datalist>
+            <FieldError id="schoolErr" message={errors.school} />
+          </div>
+          <div>
+            <Label htmlFor="department">Bölüm</Label>
+            <input
+              id="department"
+              type="text"
+              value={department}
+              maxLength={DETAIL_MAX_TEXT}
+              onChange={(e) => setDepartment(e.target.value)}
+              placeholder="Bilgisayar Mühendisliği"
+              aria-invalid={!!errors.department}
+              className={`${INPUT} ${errors.department ? INPUT_ERROR : ""}`}
+              disabled={busy}
+            />
+            <FieldError id="departmentErr" message={errors.department} />
+          </div>
+        </div>
+
+        <DetailListInput
+          id="hobbies"
+          label="Hobiler"
+          hint="Boş zamanında ne yaparsın? Enter ya da virgülle ekle."
+          placeholder="Balık tutmak, okey, yürüyüş"
+          value={hobbies}
+          onChange={setHobbies}
+          disabled={busy}
+          error={errors.hobbies}
+        />
+        <DetailListInput
+          id="interests"
+          label="İlgi alanları"
+          hint="Merak ettiğin, takip ettiğin konular."
+          placeholder="Fotoğraf, tarih, yazılım"
+          value={interests}
+          onChange={setInterests}
+          disabled={busy}
+          error={errors.interests}
+        />
+        <DetailListInput
+          id="likes"
+          label="Sevdiğin şeyler"
+          hint="Yemek, mekan, müzik, ne olursa."
+          placeholder="Sinop mantısı, Hamsilos, rock"
+          value={likes}
+          onChange={setLikes}
+          disabled={busy}
+          error={errors.likes}
+        />
 
         <fieldset className="space-y-3">
           <legend className="text-xs font-bold text-slate-400 mb-2">Gizlilik</legend>

@@ -32,7 +32,8 @@ class ProfileTest extends UserTestSupport {
         assertThat(res.status()).isEqualTo(200);
         JsonNode p = res.json();
         assertThat(keys(p)).containsExactlyInAnyOrder("handle", "email", "avatar", "bio", "instagram",
-                "checkinVisibility", "anonymousMode", "createdAt", "roles");
+                "checkinVisibility", "anonymousMode", "createdAt", "roles",
+                "school", "department", "hobbies", "interests", "likes");
         assertThat(p.get("handle").asString()).isEqualTo(handle);
         assertThat(p.get("email").asString()).isEqualTo(handle + "@example.com");
         assertThat(p.get("avatar").asString()).isEqualTo("marti");
@@ -153,7 +154,8 @@ class ProfileTest extends UserTestSupport {
             assertThat(res.status()).as(res.body()).isEqualTo(200);
             JsonNode p = res.json();
             assertThat(keys(p)).as("PublicProfile anahtar kümesi")
-                    .containsExactlyInAnyOrder("handle", "avatar", "bio", "instagram", "createdAt", "badges");
+                    .containsExactlyInAnyOrder("handle", "avatar", "bio", "instagram", "createdAt", "badges",
+                            "school", "department", "hobbies", "interests", "likes");
             assertThat(p.get("handle").asString()).isEqualTo(h);
             assertThat(p.get("badges").isArray()).isTrue();
             assertThat(p.get("badges").size()).isZero();

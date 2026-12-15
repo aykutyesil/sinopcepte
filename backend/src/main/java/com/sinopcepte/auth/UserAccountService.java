@@ -31,7 +31,14 @@ public class UserAccountService {
     }
 
     public record ProfileUpdate(String avatar, String bio, String instagram, String checkinVisibility,
-                                Boolean anonymousMode) {
+                                Boolean anonymousMode, String school, String department, List<String> hobbies,
+                                List<String> interests, List<String> likes) {
+
+        /** Eski 5 alanlı gövdeler için: ayrıntı alanları null = değişmez. */
+        public ProfileUpdate(String avatar, String bio, String instagram, String checkinVisibility,
+                             Boolean anonymousMode) {
+            this(avatar, bio, instagram, checkinVisibility, anonymousMode, null, null, null, null, null);
+        }
     }
 
     private final AppUserRepository users;
@@ -100,6 +107,14 @@ public class UserAccountService {
         UserRules.avatar(p.avatar(), errors);
         UserRules.bio(bio, errors);
         UserRules.instagram(instagram, errors);
+        List<String> hobbies = ProfileDetails.normalize(p.hobbies());
+        List<String> interests = ProfileDetails.normalize(p.interests());
+        List<String> likes = ProfileDetails.normalize(p.likes());
+        ProfileDetails.validateText("school", p.school(), errors);
+        ProfileDetails.validateText("department", p.department(), errors);
+        ProfileDetails.validateList("hobbies", hobbies, errors);
+        ProfileDetails.validateList("interests", interests, errors);
+        ProfileDetails.validateList("likes", likes, errors);
         CheckinVisibility visibility = parseVisibility(p.checkinVisibility());
         if (visibility == null) {
             errors.add(new FieldError("checkinVisibility", "Geçersiz görünürlük (PUBLIC veya HIDDEN olmalı)"));
@@ -112,6 +127,8 @@ public class UserAccountService {
         }
         AppUser u = load(userId);
         u.updateProfile(p.avatar(), bio, instagram, visibility, p.anonymousMode());
+        u.updateDetails(p.school() == null ? null : p.school().strip(),
+                p.department() == null ? null : p.department().strip(), hobbies, interests, likes);
         return u;
     }
 

@@ -50,6 +50,16 @@ public class AppUser {
 
     private String instagram;
 
+    private String school;
+
+    private String department;
+
+    private String hobbies;
+
+    private String interests;
+
+    private String likes;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "checkin_visibility", nullable = false)
     private CheckinVisibility checkinVisibility = CheckinVisibility.PUBLIC;
@@ -87,6 +97,11 @@ public class AppUser {
     public String getAvatar() { return avatar; }
     public String getBio() { return bio; }
     public String getInstagram() { return instagram; }
+    public String getSchool() { return school; }
+    public String getDepartment() { return department; }
+    public java.util.List<String> getHobbies() { return ProfileDetails.split(hobbies); }
+    public java.util.List<String> getInterests() { return ProfileDetails.split(interests); }
+    public java.util.List<String> getLikes() { return ProfileDetails.split(likes); }
     public CheckinVisibility getCheckinVisibility() { return checkinVisibility; }
     public boolean isAnonymousMode() { return anonymousMode; }
     public String getPhone() { return phone; }
@@ -112,5 +127,15 @@ public class AppUser {
         this.instagram = instagram;
         this.checkinVisibility = visibility;
         this.anonymousMode = anonymousMode;
+    }
+
+    /** Null gelen alan değişmez (eski istemciler bu alanları göndermez); boş metin/liste temizler. */
+    public void updateDetails(String school, String department, java.util.List<String> hobbies,
+                              java.util.List<String> interests, java.util.List<String> likes) {
+        if (school != null) this.school = school.isBlank() ? null : school;
+        if (department != null) this.department = department.isBlank() ? null : department;
+        if (hobbies != null) this.hobbies = ProfileDetails.join(hobbies);
+        if (interests != null) this.interests = ProfileDetails.join(interests);
+        if (likes != null) this.likes = ProfileDetails.join(likes);
     }
 }
