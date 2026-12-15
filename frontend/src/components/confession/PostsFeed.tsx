@@ -255,11 +255,21 @@ function PostRow({
     return true;
   };
 
-  const act = async (fn: (id: string) => Promise<Post>) => {
+  // Animasyon yalnız tıklanınca (sayfa açılırken beğenilmişler zıplamasın); sayaç anında değişir, sunucu yanıtı düzeltir.
+  const [fx, setFx] = useState<{ kind: "like" | "repost"; n: number } | null>(null);
+  const act = async (fn: (id: string) => Promise<Post>, kind: "like" | "repost") => {
     if (needLogin()) return;
+    const on = kind === "like" ? !post.liked : !post.reposted;
+    if (on) setFx((f) => ({ kind, n: (f?.n ?? 0) + 1 }));
+    onChange(
+      kind === "like"
+        ? { ...post, liked: on, likes: post.likes + (on ? 1 : -1) }
+        : { ...post, reposted: on, reposts: post.reposts + (on ? 1 : -1) },
+    );
     try {
       onChange(await fn(post.id));
     } catch (e) {
+      onChange(post);
       setError(e instanceof Error ? e.message : "İşlem yapılamadı.");
     }
   };
@@ -308,32 +318,40 @@ function PostRow({
           <p className="text-[15px] text-slate-100 leading-relaxed whitespace-pre-wrap break-words mt-0.5"><RichText text={post.body} /></p>
           <div className="mt-1 -ml-1.5 flex max-w-sm items-center justify-between">
             {!reply && (
-              <button type="button" onClick={toggleOpen} className={`${btn} group hover:text-[#0E6E8C]`} aria-expanded={open} aria-label={`Yanıtla, ${post.replies} yanıt`}>
+              <button type="button" onClick={toggleOpen} className={`${btn} fx-tap group hover:text-[#0E6E8C]`} aria-expanded={open} aria-label={`Yanıtla, ${post.replies} yanıt`}>
                 <span className="rounded-full p-1.5 group-hover:bg-[#0E6E8C]/10"><Icon name="reply" className="h-[18px] w-[18px]" /></span>
                 <span className="tabular-nums">{post.replies > 0 ? post.replies : ""}</span>
               </button>
             )}
             <button
               type="button"
-              onClick={() => act(toggleRepost)}
-              className={`${btn} group ${post.reposted ? "text-[#1F8A5B]" : "hover:text-[#1F8A5B]"}`}
+              onClick={() => act(toggleRepost, "repost")}
+              className={`${btn} fx-tap group ${post.reposted ? "text-[#1F8A5B]" : "hover:text-[#1F8A5B]"}`}
               aria-pressed={post.reposted}
               aria-label={`Yeniden paylaş, ${post.reposts}`}
             >
-              <span className="rounded-full p-1.5 group-hover:bg-[#1F8A5B]/10"><Icon name="repost" className="h-[18px] w-[18px]" /></span>
-              <span className="tabular-nums">{post.reposts > 0 ? post.reposts : ""}</span>
+              <span className="rounded-full p-1.5 group-hover:bg-[#1F8A5B]/10">
+                <Icon key={fx?.kind === "repost" ? fx.n : 0} name="repost" className={`h-[18px] w-[18px] ${fx?.kind === "repost" ? "fx-spin" : ""}`} />
+              </span>
+              <span key={post.reposts} className={`tabular-nums ${fx ? "fx-count" : ""}`}>{post.reposts > 0 ? post.reposts : ""}</span>
             </button>
             <button
               type="button"
-              onClick={() => act(toggleLike)}
-              className={`${btn} group ${post.liked ? "text-[#B02E25]" : "hover:text-[#B02E25]"}`}
+              onClick={() => act(toggleLike, "like")}
+              className={`${btn} fx-tap group ${post.liked ? "text-[#B02E25]" : "hover:text-[#B02E25]"}`}
               aria-pressed={post.liked}
               aria-label={`Beğen, ${post.likes}`}
             >
-              <span className="rounded-full p-1.5 group-hover:bg-[#B02E25]/10">
-                <Icon name="heart" className="h-[18px] w-[18px]" fill={post.liked ? "currentColor" : "none"} />
+              <span className="relative rounded-full p-1.5 group-hover:bg-[#B02E25]/10">
+                <Icon
+                  key={fx?.kind === "like" ? fx.n : 0}
+                  name="heart"
+                  className={`h-[18px] w-[18px] ${fx?.kind === "like" ? "fx-pop" : ""}`}
+                  fill={post.liked ? "currentColor" : "none"}
+                />
+                {fx?.kind === "like" && post.liked && <span key={fx.n} className="fx-ring" aria-hidden="true" />}
               </span>
-              <span className="tabular-nums">{post.likes > 0 ? post.likes : ""}</span>
+              <span key={post.likes} className={`tabular-nums ${fx ? "fx-count" : ""}`}>{post.likes > 0 ? post.likes : ""}</span>
             </button>
           </div>
           {error && <p className="text-xs text-rose-300 mt-1">{error}</p>}

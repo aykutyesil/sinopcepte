@@ -275,3 +275,16 @@ body {
 .sinop-ping { animation: sinopPing 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes sinopPing { 0% { transform: scale(0.4); opacity: 0.45; } 100% { transform: scale(1.6); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .sinop-ping, .sinop-waves, .sinop-boat, .sinop-pin { animation: none; } }
+
+/* Akış butonları: beğenince kalp zıplar ve etrafında halka açılır, yeniden paylaşınca oklar döner, sayı kayarak değişir. */
+.fx-pop { animation: fxPop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1); }
+@keyframes fxPop { 0% { transform: scale(1); } 30% { transform: scale(0.7); } 65% { transform: scale(1.3); } 100% { transform: scale(1); } }
+.fx-ring { position: absolute; inset: 0; border-radius: 9999px; border: 2px solid currentColor; animation: fxRing 0.5s ease-out forwards; pointer-events: none; }
+@keyframes fxRing { from { transform: scale(0.5); opacity: 0.8; } to { transform: scale(1.7); opacity: 0; } }
+.fx-spin { animation: fxSpin 0.5s cubic-bezier(0.3, 1.2, 0.5, 1); }
+@keyframes fxSpin { from { transform: rotate(0); } to { transform: rotate(180deg); } }
+.fx-count { display: inline-block; animation: fxCount 0.3s ease-out; }
+@keyframes fxCount { from { transform: translateY(60%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.fx-tap:active > span:first-child { transform: scale(0.85); }
+.fx-tap > span:first-child { transition: transform 0.12s, background-color 0.15s; }
+@media (prefers-reduced-motion: reduce) { .fx-pop, .fx-ring, .fx-spin, .fx-count { animation: none; } .fx-ring { display: none; } .fx-tap:active > span:first-child { transform: none; } }
