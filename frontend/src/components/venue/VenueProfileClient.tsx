@@ -27,6 +27,7 @@ import { TAB_PATHS, tabForFilter } from "@/lib/tabs";
 import { useFeatures } from "@/hooks/useFeatures";
 
 import { Modal } from "@/components/Modal";
+import { avatarEmoji } from "@/lib/avatars";
 export function VenueProfileClient({
   item,
   initialProfile,
@@ -483,7 +484,7 @@ export function VenueProfileClient({
                       href={`/u/${u.handle}`}
                       className="flex items-center gap-2.5 min-w-0 hover:opacity-90 transition flex-1"
                     >
-                      <span className="text-xl shrink-0 p-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-transparent">{u.avatar}</span>
+                      <span className="text-xl shrink-0 p-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-transparent">{avatarEmoji(u.avatar)}</span>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5 flex-wrap">
                           <span className="text-xs font-bold text-slate-900 dark:text-white truncate">

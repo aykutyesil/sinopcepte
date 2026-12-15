@@ -7,6 +7,7 @@ import type { AuthUser, Item } from "@/lib/types";
 import { getCheckInState, getMyActiveCheckIn, formatTimeAtVenue, type MyActiveCheckIn, type VenueCheckInState } from "@/lib/checkin";
 import { CheckInModal } from "./CheckInModal";
 import { useFeatures } from "@/hooks/useFeatures";
+import { avatarEmoji } from "@/lib/avatars";
 
 export function ItemCard({
   item,
@@ -102,7 +103,7 @@ export function ItemCard({
                         className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-800 border border-slate-700 hover:border-cyan-400 text-xs transition z-10"
                         title={`@${u.handle} profilini görüntüle`}
                       >
-                        {u.avatar}
+                        {avatarEmoji(u.avatar)}
                       </Link>
                     ))}
                   </div>

@@ -10,6 +10,8 @@ import {
 } from "@/lib/okeye4";
 import type { AuthUser } from "@/lib/types";
 import { venueHref } from "@/lib/venue-profile";
+import { Icon } from "../icons";
+import { avatarEmoji } from "@/lib/avatars";
 
 export function LobbyCard({
   lobby,
@@ -115,7 +117,7 @@ export function LobbyCard({
             className="flex items-center gap-1.5 hover:opacity-90 group/host"
             title={`@${lobby.host.handle} profilini görüntüle`}
           >
-            <span className="text-base group-hover/host:scale-110 transition">{lobby.host.avatar}</span>
+            <span className="text-base group-hover/host:scale-110 transition">{avatarEmoji(lobby.host.avatar)}</span>
             <span className="font-bold text-white text-xs group-hover/host:text-amber-300 group-hover/host:underline transition">
               @{lobby.host.handle}
             </span>
@@ -139,42 +141,42 @@ export function LobbyCard({
 
       {/* Masa Düzeni / Sandalye Görünümü */}
       <div className="mt-3.5 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5">
-          <span className="text-xs font-bold text-slate-400   mr-1">
-            Masa:
-          </span>
-          <div className="flex items-center -space-x-1 sm:space-x-1">
+        <div className="flex items-center gap-2">
+          <span className="text-sm text-[#45636F]">Masa</span>
+          <div className="flex items-center gap-1">
             {seats.map((s, idx) =>
               s.handle ? (
                 <Link
                   key={idx}
                   href={`/u/${s.handle}`}
-                  className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs transition border hover:scale-110 ${
+                  className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-semibold transition ${
                     s.type === "host"
-                      ? "bg-amber-500/20 border-amber-500/60 text-amber-300 ring-2 ring-amber-500/20 hover:border-amber-400"
-                      : "bg-slate-800 border-slate-700 text-slate-300 hover:border-cyan-400"
+                      ? "bg-[#0B3A4A] text-[#fff] hover:bg-[#0E4A5E]"
+                      : "bg-[#E8F0F3] text-[#0B3A4A] hover:bg-[#D6E4EA]"
                   }`}
-                  title={`${s.label} — Profili gör`}
+                  title={`@${s.handle}${s.type === "host" ? " (masa sahibi)" : ""}`}
+                  aria-label={`@${s.handle} profilini gör`}
                 >
-                  {s.avatar || ""}
+                  {s.handle.replace(/^@/, "").charAt(0).toLocaleUpperCase("tr-TR")}
                 </Link>
               ) : (
-                <div
+                <span
                   key={idx}
-                  className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs transition border ${
+                  className={`flex h-8 w-8 items-center justify-center rounded-full text-sm ${
                     s.type === "empty"
-                      ? "border-dashed border-rose-500/60 bg-rose-500/10 text-rose-400 animate-pulse font-bold"
-                      : "bg-slate-800 border-slate-700 text-slate-300"
+                      ? "border border-dashed border-[#86A3AF] text-[#86A3AF]"
+                      : "bg-[#E8F0F3] text-[#0B3A4A]"
                   }`}
                   title={s.label}
+                  aria-label={s.type === "empty" ? "Boş koltuk" : "Katılımcı"}
                 >
-                  {s.type === "empty" ? "?" : s.avatar || ""}
-                </div>
+                  {s.type === "empty" ? null : <Icon name="user" className="h-4 w-4" />}
+                </span>
               )
             )}
           </div>
-          <span className="text-xs tabular-nums text-slate-400 ml-1">
-            ({lobby.currentCount}/{lobby.totalCount})
+          <span className="text-sm tabular-nums text-[#45636F]">
+            {lobby.currentCount}/{lobby.totalCount}
           </span>
         </div>
 

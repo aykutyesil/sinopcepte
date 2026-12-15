@@ -282,7 +282,7 @@ export function CheckInModal({
         <div className="mb-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 dark:border-amber-500/30 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="relative shrink-0">
-              <span className="text-3xl p-1 block">{venueData.mayor.avatar}</span>
+              <span className="text-3xl p-1 block">{avatarEmoji(venueData.mayor.avatar)}</span>
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
@@ -345,7 +345,7 @@ export function CheckInModal({
                     className="flex items-center gap-2.5 min-w-0 hover:opacity-90 transition flex-1"
                     title={`@${u.handle} profilini görüntüle`}
                   >
-                    <span className="text-xl shrink-0 p-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-transparent group-hover/user:scale-105 transition">{u.avatar}</span>
+                    <span className="text-xl shrink-0 p-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-transparent group-hover/user:scale-105 transition">{avatarEmoji(u.avatar)}</span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
                         <span className="text-xs font-bold text-slate-900 dark:text-white truncate group-hover/user:text-cyan-600 dark:group-hover/user:text-cyan-300 transition">
