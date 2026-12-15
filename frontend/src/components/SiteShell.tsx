@@ -30,7 +30,7 @@ export function SiteShell({ children, aside }: { children: ReactNode; aside?: Re
     <>
       <div className="max-w-[1920px] mx-auto flex min-h-screen w-full lg:px-[5%] bg-[#F4F8FA]">
         <Dock filter={null} onFilter={go} onSecretTrigger={() => router.push("/")} onOpenNotifications={() => setNotifOpen(true)} me={me} />
-        <main id="icerik" tabIndex={-1} className="flex-1 min-w-0 pb-24 lg:max-w-[640px] lg:border-r border-[#D6E4EA]">
+        <main id="icerik" tabIndex={-1} className="flex-1 min-w-0 pb-24 lg:border-r border-[#D6E4EA]">
           {children}
         </main>
         {aside && <aside className="hidden lg:block w-80 xl:w-96 shrink-0 space-y-4 p-5">{aside}</aside>}
