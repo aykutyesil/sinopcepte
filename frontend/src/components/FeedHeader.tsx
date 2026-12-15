@@ -57,8 +57,8 @@ export function FeedHeader({
       <h1 className="mb-2.5 font-display text-xl font-bold tracking-tight text-[#0B3A4A]">{PAGE_TITLES[tab]}</h1>
       {/* Dolmuş ve kampüsün kendi durak/ders araması var; ikinci kutu gösterilmez. */}
       {tab !== "dolmus" && tab !== "kampus" && (
-        // Akışta büyük ekranda arama sağ sütunda (gündemin üstünde).
-        <div className={tab === "sosyal" ? "lg:hidden" : undefined}>
+        // Sağ sütunu olan sekmelerde (mekan, akış) büyük ekranda arama sağ sütunda.
+        <div className={CITY_TABS.has(tab) ? "lg:hidden" : undefined}>
           <SearchBox query={query} onQuery={onQuery} placeholder={SEARCH_HINTS[tab]} />
         </div>
       )}
