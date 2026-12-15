@@ -34,6 +34,26 @@ export function EditVenueModal({
   const [newMenuPrice, setNewMenuPrice] = useState("");
   const [newMenuDesc, setNewMenuDesc] = useState("");
   const [newMenuImage, setNewMenuImage] = useState<string | null>(null);
+  /** Düzenlenen ürünün id'si; null ise form yeni ürün ekler. */
+  const [editingId, setEditingId] = useState<string | null>(null);
+
+  const startEdit = (m: MenuItem) => {
+    setEditingId(m.id);
+    setNewMenuName(m.name);
+    setNewMenuPrice(m.price.replace(/₺|\bTL\b/gi, "").trim());
+    setNewMenuCat(m.category);
+    setNewMenuDesc(m.desc ?? "");
+    setNewMenuImage(m.image ?? null);
+    setImageError(null);
+  };
+
+  const resetForm = () => {
+    setEditingId(null);
+    setNewMenuName("");
+    setNewMenuPrice("");
+    setNewMenuDesc("");
+    setNewMenuImage(null);
+  };
   const [imageBusy, setImageBusy] = useState<string | null>(null);
   const [imageError, setImageError] = useState<string | null>(null);
 
@@ -72,21 +92,20 @@ export function EditVenueModal({
   const handleAddMenuItem = () => {
     if (!newMenuName.trim() || !newMenuPrice.trim()) return;
     const item: MenuItem = {
-      id: "menu-"+ Date.now(),
+      id: editingId ?? "menu-" + Date.now(),
       category: newMenuCat.trim() || "Diğer",
       name: newMenuName.trim(),
       price: newMenuPrice.trim(),
       desc: newMenuDesc.trim() || undefined,
       image: newMenuImage ?? undefined,
     };
-    setMenu([...menu, item]);
-    setNewMenuName("");
-    setNewMenuPrice("");
-    setNewMenuDesc("");
-    setNewMenuImage(null);
+    // Düzenlemede ürün listedeki yerinde kalır.
+    setMenu(editingId ? menu.map((m) => (m.id === editingId ? item : m)) : [...menu, item]);
+    resetForm();
   };
 
   const handleRemoveMenuItem = (id: string) => {
+    if (id === editingId) resetForm();
     setMenu(menu.filter((m) => m.id !== id));
   };
 
@@ -283,7 +302,8 @@ export function EditVenueModal({
 
           {activeTab === "menu" && (
             <div className="space-y-3">
-              <div className="space-y-2 rounded-2xl border border-[#D6E4EA] bg-[#F4F8FA] p-3">
+              <div className={`space-y-2 rounded-2xl border p-3 ${editingId ? "border-[#0B3A4A] bg-[#E8F0F3]" : "border-[#D6E4EA] bg-[#F4F8FA]"}`}>
+                {editingId && <p className="text-xs font-semibold text-[#0B3A4A]">Ürünü düzenliyorsun</p>}
                 <div className="flex gap-3">
                   <ImagePicker
                     id="menu-new-image"
@@ -340,8 +360,17 @@ export function EditVenueModal({
                     disabled={!newMenuName.trim() || !newMenuPrice.trim() || imageBusy === "new"}
                     className="shrink-0 rounded-full bg-[#0B3A4A] px-4 py-2 text-sm font-bold text-[#fff] transition hover:bg-[#0E4A5E] disabled:opacity-40"
                   >
-                    Ürünü ekle
+                    {editingId ? "Değişikliği kaydet" : "Ürünü ekle"}
                   </button>
+                  {editingId && (
+                    <button
+                      type="button"
+                      onClick={resetForm}
+                      className="shrink-0 rounded-full border border-[#D6E4EA] bg-[#FFFFFF] px-4 py-2 text-sm font-semibold text-[#0B3A4A] hover:bg-[#F4F8FA]"
+                    >
+                      Vazgeç
+                    </button>
+                  )}
                 </div>
                 {imageError && (
                   <p role="alert" className="text-xs font-semibold text-[#B02E25]">
@@ -352,7 +381,10 @@ export function EditVenueModal({
 
               <ul className="max-h-72 space-y-1.5 overflow-y-auto pr-1">
                 {menu.map((m) => (
-                  <li key={m.id} className="flex items-center gap-3 rounded-xl border border-[#D6E4EA] bg-[#FFFFFF] p-2.5">
+                  <li
+                    key={m.id}
+                    className={`flex items-center gap-3 rounded-xl border bg-[#FFFFFF] p-2.5 ${m.id === editingId ? "border-[#0B3A4A]" : "border-[#D6E4EA]"}`}
+                  >
                     <ImagePicker
                       id={`menu-img-${m.id}`}
                       small
@@ -371,6 +403,14 @@ export function EditVenueModal({
                         {m.desc ? ` · ${m.desc}` : ""}
                       </p>
                     </div>
+                    <button
+                      type="button"
+                      onClick={() => startEdit(m)}
+                      className="shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold text-[#0B3A4A] hover:bg-[#E8F0F3]"
+                      aria-label={`${m.name} ürününü düzenle`}
+                    >
+                      Düzenle
+                    </button>
                     <button
                       type="button"
                       onClick={() => handleRemoveMenuItem(m.id)}
