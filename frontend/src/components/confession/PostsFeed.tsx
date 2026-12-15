@@ -20,6 +20,7 @@ import type { AuthUser } from "@/lib/types";
 import { ListSkeleton } from "../ui";
 import { matchesQuery } from "@/lib/trends";
 import { fetchFollowingHandles, followingFeed, rankForYou } from "@/lib/follow";
+import { Icon } from "../icons";
 import { RichText } from "../RichText";
 import { mentionAtCursor } from "@/lib/richtext";
 
@@ -286,7 +287,7 @@ function PostRow({
     }
   };
 
-  const btn = "flex items-center gap-1.5 px-2 py-1 rounded-full text-xs transition hover:bg-slate-800/80";
+  const btn = "flex min-w-14 items-center gap-0.5 text-[13px] text-[#45636F] transition";
 
   return (
     <li id={reply ? undefined : `post-${post.id}`} className="scroll-mt-24 border-b border-slate-800/80 last:border-b-0">
@@ -305,30 +306,34 @@ function PostRow({
             )}
           </div>
           <p className="text-[15px] text-slate-100 leading-relaxed whitespace-pre-wrap break-words mt-0.5"><RichText text={post.body} /></p>
-          <div className="flex items-center gap-1 mt-2 -ml-2 text-slate-400">
+          <div className="mt-1 -ml-1.5 flex max-w-sm items-center justify-between">
             {!reply && (
-              <button type="button" onClick={toggleOpen} className={`${btn} hover:text-cyan-300`} aria-expanded={open} aria-label="Yanıtla">
-                <span className="tabular-nums">{post.replies > 0 ? post.replies : "Yanıtla"}</span>
+              <button type="button" onClick={toggleOpen} className={`${btn} group hover:text-[#0E6E8C]`} aria-expanded={open} aria-label={`Yanıtla, ${post.replies} yanıt`}>
+                <span className="rounded-full p-1.5 group-hover:bg-[#0E6E8C]/10"><Icon name="reply" className="h-[18px] w-[18px]" /></span>
+                <span className="tabular-nums">{post.replies > 0 ? post.replies : ""}</span>
               </button>
             )}
             <button
               type="button"
               onClick={() => act(toggleRepost)}
-              className={`${btn} ${post.reposted ? "text-emerald-300" : "hover:text-emerald-300"}`}
+              className={`${btn} group ${post.reposted ? "text-[#1F8A5B]" : "hover:text-[#1F8A5B]"}`}
               aria-pressed={post.reposted}
-              aria-label="Repost"
+              aria-label={`Yeniden paylaş, ${post.reposts}`}
             >
-              <span className="tabular-nums">{post.reposts}</span>
+              <span className="rounded-full p-1.5 group-hover:bg-[#1F8A5B]/10"><Icon name="repost" className="h-[18px] w-[18px]" /></span>
+              <span className="tabular-nums">{post.reposts > 0 ? post.reposts : ""}</span>
             </button>
             <button
               type="button"
               onClick={() => act(toggleLike)}
-              className={`${btn} ${post.liked ? "text-rose-400" : "hover:text-rose-400"}`}
+              className={`${btn} group ${post.liked ? "text-[#B02E25]" : "hover:text-[#B02E25]"}`}
               aria-pressed={post.liked}
-              aria-label="Beğen"
+              aria-label={`Beğen, ${post.likes}`}
             >
-              <span aria-hidden>{post.liked ? "" : ""}</span>
-              <span className="tabular-nums">{post.likes}</span>
+              <span className="rounded-full p-1.5 group-hover:bg-[#B02E25]/10">
+                <Icon name="heart" className="h-[18px] w-[18px]" fill={post.liked ? "currentColor" : "none"} />
+              </span>
+              <span className="tabular-nums">{post.likes > 0 ? post.likes : ""}</span>
             </button>
           </div>
           {error && <p className="text-xs text-rose-300 mt-1">{error}</p>}
