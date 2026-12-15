@@ -40,6 +40,22 @@ tarayıcı ──► nginx (:FRONTEND_PORT, tek giriş) ──► Next.js (front
 > **Proje bitene kadar Docker kullanmıyoruz.** Her şey bilgisayarda doğrudan çalışır:
 > PostgreSQL + backend (Spring Boot) + frontend (Next.js). `docker-compose.yml` ve `docker-*.bat` dosyalarına dokunma, sonra lazım olacak.
 
+### ⚡ Kısa yol (önerilen)
+
+Proje kökünde PowerShell'de:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\kurulum.ps1
+```
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\baslat.ps1
+```
+
+`kurulum.ps1` programları kontrol eder (eksikse nasıl kurulacağını yazar), veritabanını açar, örnek verileri (`scripts/db/sinopcepte.sql`: mekanlar, menüler, görseller, Akış gönderileri…) yükler, `.env` oluşturur ve `npm install` çalıştırır. `baslat.ps1` backend'i ve siteyi iki pencerede açar.
+Veritabanını sıfırdan yeniden yüklemek için `kurulum.ps1 -Sifirla` (yereldeki veriyi siler). Örnek verideki tüm hesapların şifresi aynıdır; Oğuzhan'a sor.
+
+Aşağıdaki adımlar elle yapmak isteyenler için.
+
 ### 1. Bir kere kurulacaklar
 
 | Program | Sürüm | Not |

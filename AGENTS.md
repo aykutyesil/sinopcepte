@@ -1,3 +1,25 @@
+# ⚠️ ÖNCE BUNU OKU: Projeyi ilk kez / pull'dan sonra çalıştırma
+
+Kullanıcı projeyi çalıştırmak istediğinde (ilk kez ya da pull'dan sonra) sırayla şunları yap; Docker KULLANMA:
+
+1. Proje kökünde kurulum betiğini çalıştır. Eksik program varsa betik hangi `winget` komutuyla kurulacağını yazar; o komutu çalıştırıp betiği yeniden başlat.
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts\kurulum.ps1
+   ```
+   Betik PostgreSQL'in `postgres` yönetici şifresini sorar: bunu kullanıcıya sor (PostgreSQL kurulurken verdiği şifre). Sormamak için önce `$env:PGPASSWORD_POSTGRES` ayarlanabilir.
+2. Başlat:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts\baslat.ps1
+   ```
+   Backend penceresinde `Started SinopcepteApplication` görünce site http://localhost:3000 adresindedir.
+3. Pull'dan sonra veritabanını Oğuzhan'ınkiyle birebir aynı yapmak için (yereldeki veriyi SİLER, kullanıcıya sormadan yapma):
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts\kurulum.ps1 -Sifirla
+   ```
+
+Giriş: örnek verideki bütün hesapların (admin, deniz, mert, oguzhan…) şifresi aynıdır; şifreyi Oğuzhan'a sor, bu dosyaya yazma.
+Veritabanı yedeği `scripts/db/sinopcepte.sql`; yenilemek için `python scripts/db/export.py` (.env yüklüyken). Yedekte gerçek e-posta/telefon/şifre yoktur, öyle kalmalı.
+
 # Model Routing & Token Optimization Rules
 
 Sen baş mimar olarak **Gemini 4 Argon** modelinde çalışıyorsun. Argon kotasını ve bağlam (context) penceresini korumak birinci önceliğindir.
