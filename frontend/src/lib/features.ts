@@ -7,14 +7,14 @@ export type FeatureKey = "checkin" | "okeye4" | "taxi" | "campus" | "jobs" | "ma
 export type FeatureFlags = Partial<Record<FeatureKey, boolean>>;
 
 export const FEATURE_LABELS: Record<FeatureKey, string> = {
-  checkin: "📍 Mekan check-in",
-  okeye4: "🀄 Okeye 4. masaları",
-  taxi: "🚕 Ortak taksi",
-  campus: "🎓 SNÜ notları",
-  jobs: "💼 İş ilanları & usta",
-  marketplace: "🏷️ 2. el & al-sat",
-  confession: "🤫 Sosyal akış & itiraf",
-  business: "🏪 İşletmeler için (başvuru)",
+  checkin: "Mekan check-in",
+  okeye4: "Okeye 4. masaları",
+  taxi: "Ortak taksi",
+  campus: "SNÜ notları",
+  jobs: "İş ilanları & usta",
+  marketplace: " 2. el & al-sat",
+  confession: "Sosyal akış & itiraf",
+  business: "İşletmeler için (başvuru)",
 };
 
 /** Sekme/filtre → bayrak. Listede olmayanlar (mekan, dolmuş, keşfet) her zaman açık. */

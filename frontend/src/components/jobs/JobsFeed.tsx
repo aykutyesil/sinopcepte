@@ -17,6 +17,7 @@ import {
 } from "@/lib/jobs";
 
 import { Modal } from "@/components/Modal";
+import { Chip, TabIntro } from "../ui";
 const KIND_ORDER: JobKind[] = ["ariyorum", "hizmet", "is_ilani"];
 const CATEGORY_KEYS = Object.keys(JOB_CATEGORIES) as JobCategory[];
 
@@ -60,48 +61,36 @@ export function JobsFeed({ me }: { me?: AuthUser | null }) {
   return (
     <div className="space-y-4">
       {/* Başlık */}
-      <div className="rounded-2xl p-4 sm:p-5 bg-[#FFFFFF] border border-slate-800">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 className="text-base sm:text-lg font-bold text-white">İş İlanları & Usta Bul</h2>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Tesisatçı, elektrikçi, temizlikçi mi arıyorsun? Ustaysan numaranı bırak. Eleman arayan işletmeler de burada.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={openForm}
-            className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-[#fff] font-bold text-xs sm:text-sm transition shrink-0"
-          >
-            + İlan Ver
-          </button>
-        </div>
-
-        {/* Tür sekmeleri */}
-        <div className="grid grid-cols-3 gap-1 mt-4 p-1 rounded-xl bg-[#F4F8FA] border border-slate-800">
+      <TabIntro
+        text="Tesisatçı, elektrikçi, temizlikçi mi arıyorsun? Ustaysan numaranı bırak. Eleman arayan işletmeler de burada."
+        action="İlan ver"
+        onAction={openForm}
+      >
+        <div className="mt-4 grid grid-cols-3 gap-1 rounded-xl bg-[#F4F8FA] p-1" role="tablist">
           {KIND_ORDER.map((k) => (
             <button
               key={k}
               type="button"
+              role="tab"
+              aria-selected={kind === k}
               onClick={() => setKind(k)}
-              className={`py-2 px-1 rounded-lg text-[11px] sm:text-xs font-bold transition ${
-                kind === k ? "bg-slate-800 text-white" : "text-slate-400 hover:text-white"
+              className={`rounded-lg px-1 py-2 text-sm font-semibold transition ${
+                kind === k ? "bg-[#FFFFFF] text-[#0B3A4A] ring-1 ring-[#D6E4EA]" : "text-[#45636F] hover:text-[#0B3A4A]"
               }`}
             >
-              <span className="mr-1">{JOB_KINDS[k].icon}</span>
               {JOB_KINDS[k].label}
             </button>
           ))}
         </div>
-        <p className="text-[11px] text-slate-500 mt-2">{info.hint}</p>
-      </div>
+        <p className="mt-2 text-sm text-[#45636F]">{info.hint}</p>
+      </TabIntro>
 
       {/* Kategori hapları */}
       <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
         <Chip on={category === "all"} onClick={() => setCategory("all")}>Tümü</Chip>
         {CATEGORY_KEYS.map((c) => (
           <Chip key={c} on={category === c} onClick={() => setCategory(c)}>
-            {JOB_CATEGORIES[c].icon} {JOB_CATEGORIES[c].label}
+            {JOB_CATEGORIES[c].label}
           </Chip>
         ))}
       </div>
@@ -113,7 +102,6 @@ export function JobsFeed({ me }: { me?: AuthUser | null }) {
         <div className="p-8 text-center text-slate-400 text-xs">İlanlar yükleniyor...</div>
       ) : jobs.length === 0 ? (
         <div className="p-8 rounded-2xl bg-[#FFFFFF] border border-slate-800 text-center space-y-3">
-          <div className="text-3xl">{info.icon}</div>
           <p className="text-sm text-white font-bold">Bu bölümde henüz ilan yok</p>
           <button
             type="button"
@@ -150,19 +138,6 @@ export function JobsFeed({ me }: { me?: AuthUser | null }) {
   );
 }
 
-function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap border transition ${
-        on ? "bg-rose-600 text-[#fff] border-rose-500" : "bg-[#FFFFFF] text-slate-400 hover:text-white border-slate-800"
-      }`}
-    >
-      {children}
-    </button>
-  );
-}
 
 function JobCard({ job, onClosed }: { job: JobListing; onClosed: (id: string) => void }) {
   const cat = JOB_CATEGORIES[job.category] ?? JOB_CATEGORIES.diger;
@@ -181,19 +156,19 @@ function JobCard({ job, onClosed }: { job: JobListing; onClosed: (id: string) =>
 
   return (
     <article className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-800 space-y-2.5">
-      <div className="flex items-center gap-2 text-[11px] text-slate-400 flex-wrap">
+      <div className="flex items-center gap-2 text-xs text-slate-400 flex-wrap">
         <span className="px-2 py-0.5 rounded-full bg-slate-800 text-slate-200 font-bold">
-          {cat.icon} {cat.label}
+          {cat.label}
         </span>
         <span>{JOB_KINDS[job.kind]?.short}</span>
         <span>•</span>
-        <span>📍 {job.location}</span>
+        <span> {job.location}</span>
         <span className="ml-auto">{timeAgo(job.createdAt)}</span>
       </div>
       <h3 className="text-sm sm:text-base font-bold text-white leading-snug">{job.title}</h3>
       {job.description && <p className="text-xs text-slate-300 whitespace-pre-line">{job.description}</p>}
       <div className="flex items-center justify-between gap-2 flex-wrap pt-1">
-        <div className="text-[11px] text-slate-500">
+        <div className="text-xs text-slate-500">
           @{job.authorHandle}
           {job.budget && <span className="ml-2 text-emerald-400 font-bold">{job.budget}</span>}
         </div>
@@ -213,7 +188,7 @@ function JobCard({ job, onClosed }: { job: JobListing; onClosed: (id: string) =>
               href={`tel:${job.contactPhone}`}
               className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition"
             >
-              📞 {job.contactPhone}
+               {job.contactPhone}
             </a>
           )}
           {wa && (
@@ -221,7 +196,7 @@ function JobCard({ job, onClosed }: { job: JobListing; onClosed: (id: string) =>
               href={`https://wa.me/${wa}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-[#fff] text-xs font-bold transition"
+              className="px-3 py-1.5 rounded-lg hover: text-xs font-bold transition border border-[#0B3A4A]/30 bg-[#FFFFFF] text-[#0B3A4A] hover:bg-[#E8F0F3]"
             >
               WhatsApp
             </a>
@@ -306,11 +281,11 @@ function CreateJobModal({
               key={k}
               type="button"
               onClick={() => setKind(k)}
-              className={`py-2 rounded-lg text-[11px] font-bold transition ${
+              className={`py-2 rounded-lg text-xs font-bold transition ${
                 kind === k ? "bg-slate-800 text-white" : "text-slate-400 hover:text-white"
               }`}
             >
-              {JOB_KINDS[k].icon} {JOB_KINDS[k].label}
+              {JOB_KINDS[k].label}
             </button>
           ))}
         </div>
@@ -322,7 +297,7 @@ function CreateJobModal({
           <select value={category} onChange={(e) => setCategory(e.target.value as JobCategory)} className={FIELD}>
             {CATEGORY_KEYS.map((c) => (
               <option key={c} value={c}>
-                {JOB_CATEGORIES[c].icon} {JOB_CATEGORIES[c].label}
+                {JOB_CATEGORIES[c].label}
               </option>
             ))}
           </select>
@@ -352,14 +327,14 @@ function CreateJobModal({
         <label className="block space-y-1 text-xs text-slate-400 font-bold">
           <span>Telefon (zorunlu)</span>
           <input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" placeholder="0532 123 45 67" className={FIELD} />
-          <span className="block font-normal text-[11px] text-slate-500">Numaran ilanda herkese görünür.</span>
+          <span className="block font-normal text-xs text-slate-500">Numaran ilanda herkese görünür.</span>
         </label>
 
         <div className="flex justify-end gap-2 pt-1">
           <button type="button" onClick={onClose} disabled={busy} className="px-4 py-2 rounded-xl bg-slate-900 text-slate-300 text-xs font-bold">
             Vazgeç
           </button>
-          <button type="submit" disabled={busy} className="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-[#fff] text-xs font-bold">
+          <button type="submit" disabled={busy} className="px-5 py-2 rounded-xl hover: disabled:opacity-50 text-[#fff] text-xs font-bold bg-[#0B3A4A] hover:bg-[#0E4A5E] text-[#fff]">
             {busy ? "Yayınlanıyor..." : "İlanı Yayınla"}
           </button>
         </div>

@@ -17,7 +17,7 @@ export default function AykutBurayiOkuPage() {
           </Link>
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-[11px] tabular-nums text-emerald-400 font-bold  ">
+            <span className="text-xs tabular-nums text-emerald-400 font-bold  ">
               Aykut Özel Brifingi • v2.0
             </span>
           </div>
@@ -29,11 +29,10 @@ export default function AykutBurayiOkuPage() {
         <section className="relative overflow-hidden rounded-3xl bg-linear-to-br from-rose-950/40 via-purple-950/30 to-slate-900 border border-rose-500/30 p-6 sm:p-10 ">
           <div className="relative z-10 space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold">
-              <span>👑</span>
               <span>Proje Kurucu Ortağı Özel Rehberi</span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white font-display">
-              👋 Selam Aykut! SinopCepte&apos;de Neler Yaptık, Şu An Neler Var &amp; Sırada Ne Var?
+               Selam Aykut! SinopCepte&apos;de Neler Yaptık, Şu An Neler Var &amp; Sırada Ne Var?
             </h1>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
               Kanka seni hiçbir karmaşık kod veya teknik terimle boğmadan; sitenin şu anki gerçek gücünü, senin
@@ -45,7 +44,6 @@ export default function AykutBurayiOkuPage() {
         {/* Bölüm 1: Eskiden Nasıldı, Şimdi Ne Oldu? */}
         <section className="space-y-4">
           <div className="flex items-center gap-3">
-            <span className="text-2xl">🧠</span>
             <h2 className="text-xl sm:text-2xl font-black text-white">
               1. Eskiden Nasıldı, Şimdi Ne Oldu? (En Önemli Devrim)
             </h2>
@@ -54,7 +52,6 @@ export default function AykutBurayiOkuPage() {
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="p-5 rounded-2xl bg-rose-950/20 border border-rose-900/40 space-y-3">
               <div className="flex items-center gap-2 text-rose-400 font-bold text-sm">
-                <span>❌</span>
                 <span>Eski Durum (Vitrin Tasarımı):</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -64,7 +61,6 @@ export default function AykutBurayiOkuPage() {
 
             <div className="p-5 rounded-2xl bg-emerald-950/20 border border-emerald-900/40 space-y-3">
               <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
-                <span>✅</span>
                 <span>Şimdiki Durum (Gerçek Canlı Veritabanı):</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -77,7 +73,6 @@ export default function AykutBurayiOkuPage() {
         {/* Bölüm 2: Aykut'un Admin Yetkileri */}
         <section className="space-y-4 rounded-3xl bg-linear-to-r from-amber-950/30 via-slate-900 to-amber-950/20 border border-amber-500/40 p-6 sm:p-8">
           <div className="flex items-center gap-3">
-            <span className="text-2xl">🛡️</span>
             <div>
               <h2 className="text-xl sm:text-2xl font-black text-amber-300">
                 2. Senin Admin Hesabın &amp; &quot;Tanrı Modu&quot; Yetkilerin
@@ -90,13 +85,12 @@ export default function AykutBurayiOkuPage() {
             <div className="text-slate-400">Giriş Ekranı: <Link href="/giris" className="text-cyan-400 underline">/giris</Link></div>
             <div><strong className="text-white">Kullanıcı Adın:</strong> <span className="text-amber-400 font-bold">aykut</span> (veya <span className="text-amber-400 font-bold">oskibash</span>)</div>
             <div><strong className="text-white">Şifren:</strong> <span className="text-emerald-400 font-bold">Sinop1234!</span></div>
-            <div className="text-[11px] text-slate-400 pt-1">💡 Not: Sitedeki diğer 44 kullanıcının (berk, deniz, zeynep vb.) şifresi de kolayca test edebilmen için <code className="text-rose-400">Sinop1234!</code> yapıldı.</div>
+            <div className="text-xs text-slate-400 pt-1"> Not: Sitedeki diğer 44 kullanıcının (berk, deniz, zeynep vb.) şifresi de kolayca test edebilmen için <code className="text-rose-400">Sinop1234!</code> yapıldı.</div>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-3 pt-2">
             <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1.5">
               <div className="font-bold text-xs text-amber-300 flex items-center gap-1.5">
-                <span>👁️</span>
                 <span>Herkesin Her Şeyini Görme:</span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
@@ -106,7 +100,6 @@ export default function AykutBurayiOkuPage() {
 
             <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1.5">
               <div className="font-bold text-xs text-amber-300 flex items-center gap-1.5">
-                <span>🤫</span>
                 <span>Gizli İtirafların Gerçek Yazarını Görme:</span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
@@ -116,7 +109,6 @@ export default function AykutBurayiOkuPage() {
 
             <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1.5">
               <div className="font-bold text-xs text-amber-300 flex items-center gap-1.5">
-                <span>👑</span>
                 <span>Mekanlara Patron Atama &amp; Yönetim:</span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
@@ -126,7 +118,6 @@ export default function AykutBurayiOkuPage() {
 
             <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1.5">
               <div className="font-bold text-xs text-amber-300 flex items-center gap-1.5">
-                <span>🀄</span>
                 <span>Okeye 4 Masalarını Yönetme:</span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
@@ -139,7 +130,6 @@ export default function AykutBurayiOkuPage() {
         {/* Bölüm 3: Tamamlanan 8 Büyük Sistem */}
         <section className="space-y-4">
           <div className="flex items-center gap-3">
-            <span className="text-2xl">🚀</span>
             <div>
               <h2 className="text-xl sm:text-2xl font-black text-white">
                 3. Şu An Canlıda Çalışan 8 Büyük Sistem
@@ -152,7 +142,7 @@ export default function AykutBurayiOkuPage() {
             {[
               {
                 num: "01",
-                icon: "🔒",
+                icon: "",
                 title: "Üyelik & Güvenlik Sistemi",
                 desc: "Giriş yapmayan misafirler siteyi okur ama masa açamaz, itiraf yazamaz ve check-in yapamaz. Şifre göster/gizle göz ikonu mevcuttur.",
                 link: "/giris",
@@ -160,7 +150,7 @@ export default function AykutBurayiOkuPage() {
               },
               {
                 num: "02",
-                icon: "🍸",
+                icon: "",
                 title: "Mekan Profilleri & Patron Sistemi",
                 desc: "Tüm mekan isimleri tıklanabilir. Açılan sayfada menü, fiyatlar, galeri, adres ve Google Haritalar konumu gelir. Patronlar menüsünü düzenleyebilir.",
                 link: "/mekan/m-1",
@@ -168,7 +158,7 @@ export default function AykutBurayiOkuPage() {
               },
               {
                 num: "03",
-                icon: "👤",
+                icon: "",
                 title: "Tıklanabilir Kullanıcı Profilleri",
                 desc: "Sitedeki tüm kullanıcı isimlerine (@berk, @deniz vb.) tıklanabilir. Rozetleri, biyografileri ve Instagram linkleri açılır.",
                 link: "/u/deniz",
@@ -176,7 +166,7 @@ export default function AykutBurayiOkuPage() {
               },
               {
                 num: "04",
-                icon: "🤫",
+                icon: "",
                 title: "Gizli Gece & Kampüs İtirafları",
                 desc: "Sinop temalı anonim rumuzlarla (Gizli Martı, Kordon Gölgesi) itiraf yazma, mekana bağlama, alev/kahkaha tepkisi bırakma ve yorum yapma.",
                 link: "/?filter=itiraf",
@@ -184,7 +174,7 @@ export default function AykutBurayiOkuPage() {
               },
               {
                 num: "05",
-                icon: "🀄",
+                icon: "",
                 title: "Okeye 4. Aranıyor Masaları",
                 desc: "Tarihi Cezaevi veya İskele'de masa açma, 'Gelebilir miyim?' başvurusu yapma ve onaylanınca WhatsApp köprüsünün açılması.",
                 link: "/okeye4",
@@ -192,15 +182,15 @@ export default function AykutBurayiOkuPage() {
               },
               {
                 num: "06",
-                icon: "📍",
+                icon: "",
                 title: "Swarm Check-In & Mayorluk",
-                desc: "Mekanlara tek tıkla check-in yapma, mekandaki insanları görme ve en çok check-in yapan müdavimin Mayor (👑) tacını alması.",
+                desc: "Mekanlara tek tıkla check-in yapma, mekandaki insanları görme ve en çok check-in yapan müdavimin Mayor () tacını alması.",
                 link: "/mekan/m-2",
                 btn: "Nihavent'te Dene",
               },
               {
                 num: "07",
-                icon: "🔔",
+                icon: "",
                 title: "Canlı Bildirim Merkezi",
                 desc: "Masa başvurusu geldiğinde veya mekanına biri check-in yaptığında sağ üstteki zilden anında bildirim düşer.",
                 link: "/",
@@ -208,7 +198,7 @@ export default function AykutBurayiOkuPage() {
               },
               {
                 num: "08",
-                icon: "💊",
+                icon: "",
                 title: "Otomatik Nöbetçi Eczane & Hava",
                 desc: "Her sabah Sinop nöbetçi eczanesini otomatik çeken robot ve canlı Sinop derece göstergesi.",
                 link: "/",
@@ -219,7 +209,7 @@ export default function AykutBurayiOkuPage() {
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="text-xl">{m.icon}</span>
-                    <span className="text-[10px] tabular-nums text-slate-500 font-bold">{m.num}</span>
+                    <span className="text-xs tabular-nums text-slate-500 font-bold">{m.num}</span>
                   </div>
                   <h3 className="font-bold text-sm text-white">{m.title}</h3>
                   <p className="text-xs text-slate-400 leading-relaxed">{m.desc}</p>
@@ -239,7 +229,6 @@ export default function AykutBurayiOkuPage() {
         {/* Bölüm 4: Sırada Ne Var? */}
         <section className="space-y-4 rounded-3xl bg-slate-900/40 border border-slate-800 p-6 sm:p-8">
           <div className="flex items-center gap-3">
-            <span className="text-2xl">🎉</span>
             <div>
               <h2 className="text-xl sm:text-2xl font-black text-white">
                 4. Yol Haritasındaki 4 Büyük Hedef (Tamamı Canlıda!)
@@ -251,30 +240,30 @@ export default function AykutBurayiOkuPage() {
           <div className="space-y-3">
             {[
               {
-                icon: "🎓",
+                icon: "",
                 title: "SNÜ Kampüs & Vize-Final Ders Notları Paylaşımı",
-                status: "✅ Tamamlandı (Canlıda)",
+                status: "Tamamlandı (Canlıda)",
                 desc: "Sinop Üniversitesi öğrencilerinin bölümlerine göre çıkmış sınav sorularını ve ders notlarını PDF/görsel olarak paylaşacağı özel öğrenci odası. Fakülte ve bölüm filtreleme, soru indirme, upvote ve paylaşım aktif!",
                 link: "/",
               },
               {
-                icon: "🚖",
+                icon: "",
                 title: "Uzak Mesafe Ortak Taksi / Masraf Paylaşımı",
-                status: "✅ Tamamlandı (Canlıda)",
+                status: "Tamamlandı (Canlıda)",
                 desc: "Havalimanı, Otogar ve Kampüs için 'Taksiye 2 kişi arıyoruz, masrafı 4'e bölelim' canlı taksi lobisi. Koltuk rezervasyonu, masraf bölüşümü, anlık bildirimler, telefon/WhatsApp iletişimi ve filtreleme yayında!",
                 link: "/taksi",
               },
               {
-                icon: "📧",
+                icon: "",
                 title: "Gerçek E-Posta Servisi (Şifremi Unuttum)",
-                status: "✅ Tamamlandı (Canlıda)",
+                status: "Tamamlandı (Canlıda)",
                 desc: "Kullanıcılar için tek kullanımlık 1 saat geçerli güvenli token altyapısı, /sifremi-unuttum ve /sifre-sifirla ekranları, e-posta maskeleme ve SMTP e-posta motoru hazırlandı.",
                 link: "/sifremi-unuttum",
               },
               {
-                icon: "⚖️",
+                icon: "",
                 title: "Resmi KVKK Metni & Domain (sinopcepte.com)",
-                status: "✅ Tamamlandı (Canlıda)",
+                status: "Tamamlandı (Canlıda)",
                 desc: "6698 sayılı Kişisel Verilerin Korunması Kanunu standartlarında kapsamlı aydınlatma metni /kvkk sayfasında sinopcepte.com tüzel yapısına uygun şekilde yayına alındı.",
                 link: "/kvkk",
               },
@@ -284,14 +273,14 @@ export default function AykutBurayiOkuPage() {
                 <div className="space-y-1 w-full">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-sm font-bold text-white">{item.title}</span>
-                    <span className="text-[11px] tabular-nums px-2 py-0.5 rounded-md font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                    <span className="text-xs tabular-nums px-2 py-0.5 rounded-md font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                       {item.status}
                     </span>
                   </div>
                   <p className="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
                   {item.link && (
                     <div className="pt-1">
-                      <Link href={item.link} className="text-[11px] font-bold text-rose-400 hover:text-rose-300 transition">
+                      <Link href={item.link} className="text-xs font-bold text-rose-400 hover:text-rose-300 transition">
                         Sayfayı İncele →
                       </Link>
                     </div>
@@ -305,7 +294,6 @@ export default function AykutBurayiOkuPage() {
         {/* Bölüm 5: Aykut'a Özel 3 Altın Kural */}
         <section className="space-y-3 rounded-2xl bg-[#0B3A4A] border border-purple-500/30 p-6">
           <div className="flex items-center gap-2 text-purple-300 font-black text-sm">
-            <span>🤖</span>
             <span>Aykut&apos;a Özel: Yapay Zeka ile Geliştirme Yaparken 3 Altın Kural</span>
           </div>
           <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside leading-relaxed">

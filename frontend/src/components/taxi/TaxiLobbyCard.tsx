@@ -24,7 +24,7 @@ export function TaxiLobbyCard({
   const [showMembers, setShowMembers] = useState(false);
 
   const isFull = lobby.occupiedSeats >= lobby.totalSeats || lobby.status === "FULL";
-  const isOpen = lobby.status === "OPEN" && !isFull;
+  const isOpen = lobby.status === "OPEN"&& !isFull;
   const isCompleted = lobby.status === "COMPLETED";
 
   const handleJoinClick = () => {
@@ -93,16 +93,16 @@ export function TaxiLobbyCard({
                 <span className="text-xs font-bold text-slate-900 dark:text-white">
                   {lobby.hostName}
                 </span>
-                <span className="text-[11px] text-slate-500 tabular-nums">
+                <span className="text-xs text-slate-500 tabular-nums">
                   @{lobby.hostHandle}
                 </span>
                 {lobby.isHost && (
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold border border-amber-500/20">
+                  <span className="text-xs px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold border border-amber-500/20">
                     Senin Lobin
                   </span>
                 )}
               </div>
-              <span className="text-[10px] text-slate-400">
+              <span className="text-xs text-slate-400">
                 {lobby.createdAt ? new Date(lobby.createdAt).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) : ""}
               </span>
             </div>
@@ -110,16 +110,16 @@ export function TaxiLobbyCard({
 
           <div>
             {isCompleted ? (
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
-                ⚪ Kapandı
+              <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                 Kapandı
               </span>
             ) : isFull ? (
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60">
-                🟡 Tam Dolu
+              <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60">
+                 Tam Dolu
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
-                🟢 {lobby.totalSeats - lobby.occupiedSeats} Koltuk Boş
+              <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
+                 {lobby.totalSeats - lobby.occupiedSeats} Koltuk Boş
               </span>
             )}
           </div>
@@ -128,24 +128,23 @@ export function TaxiLobbyCard({
         {/* Güzergah Blok: Kalkış -> Varış */}
         <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 space-y-2">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300">
-            <span className="text-emerald-500 font-bold shrink-0">📍 Kalkış:</span>
+            <span className="text-emerald-500 font-bold shrink-0"> Kalkış:</span>
             <span className="font-semibold text-slate-800 dark:text-slate-100">{lobby.departurePoint}</span>
           </div>
 
           <div className="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300">
-            <span className="text-rose-500 font-bold shrink-0">🏁 Hedef:</span>
+            <span className="text-rose-500 font-bold shrink-0"> Hedef:</span>
             <span className="font-bold text-slate-900 dark:text-white text-sm">{lobby.destination}</span>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/60 dark:border-slate-800/60 text-xs">
             <div className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-400">
-              <span>⏰</span>
               <span className="font-medium text-slate-900 dark:text-slate-200">{lobby.departureTime}</span>
             </div>
 
             {lobby.estimatedFare && (
-              <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold tabular-nums text-[11px]">
-                <span>💰 {lobby.estimatedFare}</span>
+              <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold tabular-nums text-xs">
+                <span> {lobby.estimatedFare}</span>
               </div>
             )}
           </div>
@@ -178,7 +177,7 @@ export function TaxiLobbyCard({
                   }`}
                   title={seat.member ? `@${seat.member.userHandle} (${seat.member.userName})` : "Boş Koltuk"}
                 >
-                  {seat.isOccupied ? (seat.member ? avatarEmoji(seat.member.userAvatar) : "👤") : "○"}
+                  {seat.isOccupied ? (seat.member ? avatarEmoji(seat.member.userAvatar) : "") : "○"}
                 </span>
               ))}
             </div>
@@ -188,7 +187,7 @@ export function TaxiLobbyCard({
             <button
               type="button"
               onClick={() => setShowMembers(!showMembers)}
-              className="text-[11px] text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline font-medium"
+              className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline font-medium"
             >
               {showMembers ? "Yolcuları Gizle" : "Yolcuları Gör"}
             </button>
@@ -198,7 +197,7 @@ export function TaxiLobbyCard({
         {/* Açılabilir Yolcu Listesi */}
         {showMembers && (
           <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 space-y-1.5 text-xs">
-            <div className="font-semibold text-slate-700 dark:text-slate-300 text-[11px]  ">
+            <div className="font-semibold text-slate-700 dark:text-slate-300 text-xs  ">
               Lobideki Yolcular:
             </div>
             {lobby.members.map((m, i) => (
@@ -206,9 +205,9 @@ export function TaxiLobbyCard({
                 <div className="flex items-center gap-1.5 truncate">
                   <span>{avatarEmoji(m.userAvatar)}</span>
                   <span className="font-medium text-slate-900 dark:text-slate-100">{m.userName}</span>
-                  <span className="text-slate-500 text-[11px]">@{m.userHandle}</span>
+                  <span className="text-slate-500 text-xs">@{m.userHandle}</span>
                   {m.userHandle === lobby.hostHandle && (
-                    <span className="text-[10px] px-1 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                    <span className="text-xs px-1 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
                       Host
                     </span>
                   )}
@@ -217,9 +216,9 @@ export function TaxiLobbyCard({
                 {(lobby.joinedByMe || lobby.isHost) && m.userPhone && (
                   <a
                     href={`tel:${m.userPhone}`}
-                    className="text-[11px] tabular-nums text-emerald-600 dark:text-emerald-400 hover:underline shrink-0"
+                    className="text-xs tabular-nums text-emerald-600 dark:text-emerald-400 hover:underline shrink-0"
                   >
-                    📞 {m.userPhone}
+                     {m.userPhone}
                   </a>
                 )}
               </div>
@@ -242,7 +241,7 @@ export function TaxiLobbyCard({
                 type="button"
                 onClick={confirmJoin}
                 disabled={loading}
-                className="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs disabled:opacity-50"
+                className="px-3 py-1.5 rounded-xl hover: font-bold text-xs disabled:opacity-50 bg-[#0B3A4A] hover:bg-[#0E4A5E] text-[#fff]"
               >
                 {loading ? "..." : "Onayla"}
               </button>
@@ -272,9 +271,9 @@ export function TaxiLobbyCard({
                   type="button"
                   onClick={handleJoinClick}
                   disabled={loading}
-                  className="flex-1 py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs   transition flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2 px-3 rounded-xl hover: font-bold text-xs transition flex items-center justify-center gap-1.5 bg-[#0B3A4A] hover:bg-[#0E4A5E] text-[#fff]"
                 >
-                  <span>🚖 Lobiye Katıl (Koltuk Ayır)</span>
+                  <span> Lobiye Katıl (Koltuk Ayır)</span>
                 </button>
               )}
 

@@ -63,7 +63,7 @@ export function CreateListingModal({
         sellerName: me.handle || me.username,
         sellerAvatar: me.avatar || "marti",
         phone: cleanPhone,
-        wa: cleanWa.startsWith("90") ? cleanWa : cleanWa.startsWith("0") ? "9" + cleanWa : "90" + cleanWa,
+        wa: cleanWa.startsWith("90") ? cleanWa : cleanWa.startsWith("0") ? "9"+ cleanWa : "90"+ cleanWa,
         photos: photoUrl.trim() ? [photoUrl.trim()] : [],
       });
       onCreated();
@@ -81,10 +81,9 @@ export function CreateListingModal({
         <div className="flex justify-between items-center pb-3 border-b border-slate-800">
           <div>
             <h3 className="font-bold text-base sm:text-lg text-white font-display flex items-center gap-2">
-              <span>📢</span>
               <span>2. El &amp; Öğrenci İlanı Ver</span>
             </h3>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-xs text-slate-400">
               Ders notu, bisiklet, eşya veya elektronik eşyalarını Sinoplu öğrencilere ulaştır
             </p>
           </div>
@@ -101,7 +100,7 @@ export function CreateListingModal({
         <form onSubmit={handleSubmit} className="space-y-3.5">
           {/* Başlık */}
           <div>
-            <label className="block text-[11px] font-bold text-slate-300 mb-1">
+            <label className="block text-xs font-bold text-slate-300 mb-1">
               İlan Başlığı <span className="text-rose-400">*</span>
             </label>
             <input
@@ -117,7 +116,7 @@ export function CreateListingModal({
           {/* Kategori & Fiyat */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-bold text-slate-300 mb-1">Kategori</label>
+              <label className="block text-xs font-bold text-slate-300 mb-1">Kategori</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as Exclude<MarketplaceCategory, "all">)}
@@ -125,14 +124,14 @@ export function CreateListingModal({
               >
                 {Object.entries(MARKETPLACE_CATEGORIES).map(([catKey, catVal]) => (
                   <option key={catKey} value={catKey}>
-                    {catVal.icon} {catVal.label}
+                    {catVal.label}
                   </option>
                 ))}
               </select>
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-slate-300 mb-1">
                 Fiyat (₺) <span className="text-slate-500 font-normal">(0 = Ücretsiz)</span>
               </label>
               <input
@@ -148,7 +147,7 @@ export function CreateListingModal({
           {/* Durum & Konum */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-bold text-slate-300 mb-1">Ürün Durumu</label>
+              <label className="block text-xs font-bold text-slate-300 mb-1">Ürün Durumu</label>
               <select
                 value={condition}
                 onChange={(e) => setCondition(e.target.value as ItemCondition)}
@@ -163,7 +162,7 @@ export function CreateListingModal({
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-slate-300 mb-1">Teslim / Konum</label>
+              <label className="block text-xs font-bold text-slate-300 mb-1">Teslim / Konum</label>
               <input
                 type="text"
                 value={location}
@@ -176,7 +175,7 @@ export function CreateListingModal({
 
           {/* İletişim Telefonu */}
           <div>
-            <label className="block text-[11px] font-bold text-slate-300 mb-1">
+            <label className="block text-xs font-bold text-slate-300 mb-1">
               İletişim Telefon / WhatsApp <span className="text-rose-400">*</span>
             </label>
             <input
@@ -191,7 +190,7 @@ export function CreateListingModal({
 
           {/* Görsel URL (Opsiyonel) */}
           <div>
-            <label className="block text-[11px] font-bold text-slate-300 mb-1">
+            <label className="block text-xs font-bold text-slate-300 mb-1">
               Fotoğraf Bağlantısı (URL) <span className="text-slate-500 font-normal">(Opsiyonel)</span>
             </label>
             <input
@@ -205,7 +204,7 @@ export function CreateListingModal({
 
           {/* Açıklama */}
           <div>
-            <label className="block text-[11px] font-bold text-slate-300 mb-1">
+            <label className="block text-xs font-bold text-slate-300 mb-1">
               Açıklama &amp; Detaylar <span className="text-rose-400">*</span>
             </label>
             <textarea
@@ -232,7 +231,7 @@ export function CreateListingModal({
               disabled={submitting}
               className="px-5 py-2.5 rounded-xl bg-linear-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-black text-xs transition   active:scale-98 disabled:opacity-50"
             >
-              {submitting ? "Kaydediliyor..." : "📢 İlanı Yayınla"}
+              {submitting ? "Kaydediliyor..." : "İlanı Yayınla"}
             </button>
           </div>
         </form>

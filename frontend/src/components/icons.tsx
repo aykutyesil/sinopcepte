@@ -34,7 +34,8 @@ export type IconName =
   | "castle"
   | "cart"
   | "car"
-  | "flower";
+  | "flower"
+  | "taxi";
 
 const PATHS: Record<IconName, string> = {
   venue: "M5 4h14l-7 8zM12 12v7M8 20h8",
@@ -68,6 +69,7 @@ const PATHS: Record<IconName, string> = {
   castle: "M4 21V9h3V6h3v3h4V6h3v3h3v12zM10 21v-5h4v5",
   cart: "M3 4h2l2.5 11h11L21 7H6.5M9 20h.01M18 20h.01",
   car: "M5 16h14v-4l-2-5H7l-2 5zM5 12h14M7 19v-3M17 19v-3M8 14.5h.01M16 14.5h.01",
+  taxi: "M5 16h14v-4l-2-5H7l-2 5zM5 12h14M7 19v-3M17 19v-3M10 4h4v3h-4z",
   flower: "M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 7a3 3 0 0 1 3-3M12 13v8M12 17c-2 0-4-1-5-3M9 7a3 3 0 0 0-3-3",
 };
 

@@ -93,21 +93,20 @@ export function NotificationsModal({
         {/* Başlık Alanı */}
         <div className="flex items-center justify-between gap-3 mb-4 pr-8">
           <div className="flex items-center gap-2">
-            <span className="text-2xl">🔔</span>
             <div>
               <h3 className="text-lg font-black text-white font-display flex items-center gap-2">
                 <span>Bildirimler</span>
                 {unreadCount > 0 ? (
-                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-rose-700 text-[#fff] font-bold">
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-rose-700 text-[#fff] font-bold">
                     {unreadCount} yeni
                   </span>
                 ) : notifications.length > 0 ? (
-                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-bold">
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-bold">
                     Hepsi okundu
                   </span>
                 ) : null}
               </h3>
-              <p className="text-[11px] text-slate-400">İşlemlerine ve şehre dair bildirimler</p>
+              <p className="text-xs text-slate-400">İşlemlerine ve şehre dair bildirimler</p>
             </div>
           </div>
         </div>
@@ -118,7 +117,7 @@ export function NotificationsModal({
           <div className="flex items-center gap-1 overflow-x-auto py-1">
             <button
               onClick={() => setFilterType("all")}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap ${
+              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition whitespace-nowrap ${
                 filterType === "all"
                   ? "bg-rose-600 text-[#fff]"
                   : "bg-slate-900 text-slate-400 hover:text-white"
@@ -128,33 +127,33 @@ export function NotificationsModal({
             </button>
             <button
               onClick={() => setFilterType("match")}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap ${
+              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition whitespace-nowrap ${
                 filterType === "match"
                   ? "bg-amber-600 text-white"
                   : "bg-slate-900 text-slate-400 hover:text-white"
               }`}
             >
-              🀄 Masa & Oyun
+               Masa & Oyun
             </button>
             <button
               onClick={() => setFilterType("mayor")}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap ${
+              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition whitespace-nowrap ${
                 filterType === "mayor"
                   ? "bg-cyan-600 text-[#fff]"
                   : "bg-slate-900 text-slate-400 hover:text-white"
               }`}
             >
-              👑 Swarm
+               Swarm
             </button>
             <button
               onClick={() => setFilterType("city")}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap ${
+              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition whitespace-nowrap ${
                 filterType === "city"
                   ? "bg-emerald-600 text-[#fff]"
                   : "bg-slate-900 text-slate-400 hover:text-white"
               }`}
             >
-              🌊 Şehir
+               Şehir
             </button>
           </div>
 
@@ -162,7 +161,7 @@ export function NotificationsModal({
             {unreadCount > 0 && (
               <button
                 onClick={handleMarkAll}
-                className="text-[10px] font-bold text-cyan-400 hover:text-cyan-300 transition whitespace-nowrap"
+                className="text-xs font-bold text-cyan-400 hover:text-cyan-300 transition whitespace-nowrap"
                 title="Tümünü Okundu Say"
               >
                 ✓ Tümünü Oku
@@ -171,10 +170,10 @@ export function NotificationsModal({
             {notifications.length > 0 && (
               <button
                 onClick={handleClearAll}
-                className="text-[10px] text-slate-500 hover:text-rose-400 transition"
+                className="text-xs text-slate-500 hover:text-rose-400 transition"
                 title="Tüm Bildirimleri Sil"
               >
-                🗑️
+                
               </button>
             )}
           </div>
@@ -184,7 +183,6 @@ export function NotificationsModal({
         <div className="flex-1 overflow-y-auto space-y-2.5 my-3 pr-1">
           {filtered.length === 0 ? (
             <div className="py-12 text-center text-slate-500 text-xs">
-              <span className="text-3xl block mb-2 opacity-60">🔕</span>
               {filterType === "all"
                 ? "Henüz yeni bir bildirim yok."
                 : "Bu kategoride bildirim bulunmuyor."}
@@ -207,7 +205,7 @@ export function NotificationsModal({
 
                 {/* İkon */}
                 <div className="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition ">
-                  {notif.icon || "🔔"}
+                  {notif.icon || ""}
                 </div>
 
                 {/* İçerik */}
@@ -217,20 +215,20 @@ export function NotificationsModal({
                       {notif.title}
                     </span>
                     {notif.badge && (
-                      <span className="text-[9px] tabular-nums font-bold px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-300 border border-slate-700 shrink-0">
+                      <span className="text-xs tabular-nums font-bold px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-300 border border-slate-700 shrink-0">
                         {notif.badge}
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-300 leading-relaxed break-words">
+                  <p className="text-xs text-slate-300 leading-relaxed break-words">
                     {notif.message}
                   </p>
                   <div className="flex items-center justify-between gap-2 mt-1.5 pt-1.5 border-t border-slate-800/50">
-                    <span className="text-[10px] text-slate-400 tabular-nums">
+                    <span className="text-xs text-slate-400 tabular-nums">
                       {formatTimeAgo(notif.timestamp)}
                     </span>
                     {notif.actionUrl && (
-                      <span className="text-[10px] text-cyan-400 group-hover:underline font-bold">
+                      <span className="text-xs text-cyan-400 group-hover:underline font-bold">
                         Görüntüle →
                       </span>
                     )}
@@ -242,7 +240,7 @@ export function NotificationsModal({
         </div>
 
         {/* Alt Kısım */}
-        <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+        <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
           <span>SinopCepte Bildirimler</span>
           <button
             onClick={onClose}

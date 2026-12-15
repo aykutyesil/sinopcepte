@@ -11,13 +11,14 @@ import {
 import type { AuthUser } from "@/lib/types";
 import { TaxiLobbyCard } from "./TaxiLobbyCard";
 import { CreateTaxiLobbyModal } from "./CreateTaxiLobbyModal";
+import { TabIntro } from "../ui";
 
 const DESTINATION_FILTERS = [
   { key: "all", label: "Tüm Güzergahlar" },
-  { key: "Havalimanı", label: "✈️ Havalimanı" },
-  { key: "Otogar", label: "🚌 Otogar" },
-  { key: "Kampüs", label: "🎓 SNÜ Kampüs" },
-  { key: "Hamsilos", label: "🌲 Hamsilos & Akliman" },
+  { key: "Havalimanı", label: "Havalimanı" },
+  { key: "Otogar", label: "Otogar" },
+  { key: "Kampüs", label: "SNÜ Kampüs" },
+  { key: "Hamsilos", label: "Hamsilos & Akliman" },
 ];
 
 export function SharedTaxiFeed({ currentUser }: { currentUser?: AuthUser | null }) {
@@ -72,34 +73,17 @@ export function SharedTaxiFeed({ currentUser }: { currentUser?: AuthUser | null 
   return (
     <div className="space-y-4">
       {/* Tanıtım / Bilgilendirme Bannerı */}
-      <div className="rounded-2xl bg-[#0B3A4A] border border-amber-500/20 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <span className="text-xl">🚖</span>
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-              Ortak Taksi &amp; Masraf Paylaşımı
-            </h2>
-          </div>
-          <p className="text-xs text-slate-600 dark:text-slate-400 max-w-lg leading-relaxed">
-            Havalimanı, Otogar ve Kampüs yolculuklarında taksi ücretini 4&apos;e böl! Hem bütçeni koru hem de aynı güzergaha giden SinopCepte üyeleriyle güvenle seyahat et.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => {
-            if (!currentUser) {
-              alert("Lobi açmak için lütfen giriş yapın.");
-              return;
-            }
-            setModalOpen(true);
-          }}
-          className="shrink-0 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs   transition flex items-center justify-center gap-1.5"
-        >
-          <span>🚕</span>
-          <span>Taksiye Kişi Ara / Lobi Aç</span>
-        </button>
-      </div>
+      <TabIntro
+        text="Havalimanı, otogar ve kampüs yolunda aynı yöne gidenleri bul, taksi ücretini paylaş."
+        action="Yol arkadaşı ara"
+        onAction={() => {
+          if (!currentUser) {
+            alert("Lobi açmak için giriş yapmalısın.");
+            return;
+          }
+          setModalOpen(true);
+        }}
+      />
 
       {/* Filtre Çubukları */}
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -111,8 +95,8 @@ export function SharedTaxiFeed({ currentUser }: { currentUser?: AuthUser | null 
               onClick={() => setSelectedDest(f.key)}
               className={`px-3 py-1.5 rounded-xl text-xs font-medium transition ${
                 selectedDest === f.key
-                  ? "bg-amber-500 text-slate-950 font-bold "
-                  : "bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800"
+                  ? "bg-[#0B3A4A] text-[#fff] border border-[#0B3A4A] font-semibold"
+                  : "bg-[#FFFFFF] text-[#45636F] border border-[#D6E4EA] hover:text-[#0B3A4A] hover:border-[#0B3A4A]/40"
               }`}
             >
               {f.label}
@@ -139,7 +123,6 @@ export function SharedTaxiFeed({ currentUser }: { currentUser?: AuthUser | null 
         </div>
       ) : lobbies.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 p-8 text-center space-y-3">
-          <span className="text-3xl block">🚕💨</span>
           <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200">
             Şu an bu kriterlerde açık taksi lobisi yok
           </h3>
@@ -149,7 +132,7 @@ export function SharedTaxiFeed({ currentUser }: { currentUser?: AuthUser | null 
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs transition"
+            className="px-4 py-2 rounded-xl hover: font-bold text-xs transition bg-[#0B3A4A] hover:bg-[#0E4A5E] text-[#fff]"
           >
             Hemen Lobi Başlat →
           </button>

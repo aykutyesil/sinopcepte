@@ -10,11 +10,11 @@ export function EventCard({ ev }: { ev: LiveEvent }) {
         <div className="flex items-center justify-between gap-1.5 mb-2.5">
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
             <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse shrink-0" />
-            <span className="text-[10px] tabular-nums font-bold px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/30 truncate">
+            <span className="text-xs tabular-nums font-bold px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/30 truncate">
               {ev.badge}
             </span>
           </div>
-          <span className="text-[10px] sm:text-xs tabular-nums font-semibold text-slate-400 bg-slate-900 border border-slate-800 px-2 py-0.5 rounded-md shrink-0">
+          <span className="text-xs sm:text-xs tabular-nums font-semibold text-slate-400 bg-slate-900 border border-slate-800 px-2 py-0.5 rounded-md shrink-0">
             {ev.date}
           </span>
         </div>
@@ -29,7 +29,7 @@ export function EventCard({ ev }: { ev: LiveEvent }) {
             className="hover:underline hover:text-white transition truncate text-cyan-400"
             title={`${ev.venue} mekan profili ve menüsü`}
           >
-            📍 {ev.venue}
+             {ev.venue}
           </Link>
           <span className="text-slate-500 truncate">• {ev.location}</span>
         </div>
@@ -37,7 +37,7 @@ export function EventCard({ ev }: { ev: LiveEvent }) {
         <p className="text-xs text-slate-300 mt-2 leading-relaxed break-words">{ev.desc}</p>
 
         <div className="mt-3.5 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2.5">
-          <span className="text-[11px] tabular-nums font-medium text-emerald-400 truncate">Etkinlik &amp; Rezervasyon</span>
+          <span className="text-xs tabular-nums font-medium text-emerald-400 truncate">Etkinlik &amp; Rezervasyon</span>
           <a
             href={eventReserveHref(ev)}
             target="_blank"

@@ -11,7 +11,7 @@ import { TAB_FEATURE, isOn } from "@/lib/features";
 import { TAB_DEFAULT_FILTER, TAB_META, TAB_PATHS, tabForFilter, tabForPath } from "@/lib/tabs";
 import { Dock } from "./Dock";
 import { MobileBrand } from "./MobileBrand";
-import { FeedHeader, type MainTab } from "./FeedHeader";
+import { CITY_TABS, FeedHeader, type MainTab } from "./FeedHeader";
 import { FeedStream } from "./FeedStream";
 import { RightRail } from "./rail/RightRail";
 import { PortalSkeleton } from "./PortalSkeleton";
@@ -170,7 +170,7 @@ export function Portal({ data }: { data: PortalData | null }) {
           events={events}
         />
 
-        <main id="icerik" tabIndex={-1} className="flex-1 min-w-0 w-full border-r border-slate-800/80 p-2.5 xs:p-3 sm:p-6 pb-20 overflow-x-clip">
+        <main id="icerik" tabIndex={-1} className="flex-1 min-w-0 w-full lg:border-r border-[#D6E4EA] p-2.5 xs:p-3 sm:p-6 pb-20 overflow-x-clip">
           <MobileBrand onTrigger={openAdmin} isAdmin={isAdmin} />
           <FeedHeader
             query={query}
@@ -209,12 +209,12 @@ export function Portal({ data }: { data: PortalData | null }) {
           )}
         </main>
 
-        <RightRail weather={weather} pharmacy={data?.pharmacy ?? null} events={events} />
+        {CITY_TABS.has(activeTab) && <RightRail weather={weather} pharmacy={data?.pharmacy ?? null} events={events} />}
       </div>
 
       {isAdmin && <AdminFloatingBar onPanel={() => setPanelOpen(true)} onLogout={handleLogout} />}
 
-      {/* 🔔 Canlı Bildirimler Modalı */}
+      {/*  Canlı Bildirimler Modalı */}
       <NotificationsModal
         isOpen={notifOpen}
         onClose={() => setNotifOpen(false)}

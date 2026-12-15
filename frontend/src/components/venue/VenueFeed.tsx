@@ -2,7 +2,6 @@
 
 import { useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
-import { avatarEmoji } from "@/lib/avatars";
 import type { AuthUser, Item } from "@/lib/types";
 import Link from "next/link";
 import { venueCoverPhoto, venueHasOwnPhoto, venueHref } from "@/lib/venue-profile";
@@ -13,6 +12,7 @@ import { SinopMap } from "./SinopMap";
 import { PLACE_CATEGORIES, categoryColor, categoryLabel, categoryShort, hasLocation, type PlaceCategory } from "@/lib/places";
 import { MapSymbols, MiniMap } from "./MiniMap";
 import { Icon, type IconName } from "../icons";
+import { TabIntro } from "../ui";
 
 const CATEGORY_ICONS: Record<string, IconName> = {
   kahvalti: "egg", yemek: "plate", kahve: "cup", mekan: "venue", cocuk: "tree", plaj: "wave",
@@ -67,7 +67,7 @@ export function VenueFeed({
   const cleanQ = query.toLowerCase().trim();
 
   const filteredItems = items.filter((item) => {
-    if (subFilter !== "all" && item.category !== subFilter) return false;
+    if (subFilter !== "all"&& item.category !== subFilter) return false;
 
     if (!cleanQ) return true;
     return (
@@ -89,21 +89,7 @@ export function VenueFeed({
     <div className="space-y-4">
       {/* Twitter (X) Tarzı Sade Check-In Kutusu */}
       {checkinOn && (
-      <section className="p-3 sm:p-4 rounded-xl bg-[#FFFFFF] border border-slate-800/80 flex items-center gap-3">
-        <div className="w-9 h-9 rounded-full bg-slate-800 text-slate-300 border border-slate-700 flex items-center justify-center text-base shrink-0 select-none">
-          {me ? avatarEmoji(me.avatar) : "👤"}
-        </div>
-        <button
-          type="button"
-          onClick={handleQuickCheckinClick}
-          className="flex-1 text-left px-3.5 py-2 rounded-lg bg-[#EAF2F5] hover:bg-slate-900 border border-slate-800/80 text-xs sm:text-sm text-slate-400 hover:text-slate-300 transition flex items-center justify-between"
-        >
-          <span className="truncate">📍 Şu an hangi mekandasın? Bir check-in bırak...</span>
-          <span className="hidden xs:inline-block px-2.5 py-1 rounded-md bg-white text-slate-950 font-bold text-xs shrink-0 ml-2">
-            Check-in
-          </span>
-        </button>
-      </section>
+      <TabIntro text="Bir mekanda mısın? Arkadaşların görsün." action="Check-in yap" onAction={handleQuickCheckinClick} />
       )}
 
       {/* Alt Kategori Filtre Çipleri */}
@@ -170,7 +156,7 @@ export function VenueFeed({
                     {item.location && (
                       <>
                         <span aria-hidden="true">·</span>
-                        <span className="truncate">{item.location.replace(/^📍\s*/, "")}</span>
+                        <span className="truncate">{item.location.replace(/^\s*/, "")}</span>
                       </>
                     )}
                   </p>

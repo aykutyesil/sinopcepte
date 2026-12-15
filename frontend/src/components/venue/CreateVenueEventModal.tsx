@@ -18,7 +18,7 @@ export function CreateVenueEventModal({
 }) {
   const [title, setTitle] = useState("");
   const [date, setDate] = useState("Bu Akşam • 21:00");
-  const [badge, setBadge] = useState("⚡ PROGRAM");
+  const [badge, setBadge] = useState("PROGRAM");
   const [desc, setDesc] = useState("");
   const [wa, setWa] = useState(profile.wa || "");
 
@@ -34,7 +34,7 @@ export function CreateVenueEventModal({
       location: profile.location,
       title: title.trim(),
       date: date.trim() || "Etkinlik",
-      badge: badge.trim() || "⚡ PROGRAM",
+      badge: badge.trim() || "PROGRAM",
       desc: desc.trim() || `${profile.title} mekanında özel etkinlik.`,
       wa: wa.trim() || profile.wa || "",
     });
@@ -48,12 +48,11 @@ export function CreateVenueEventModal({
       <div className="relative w-full max-w-md bg-[#EAF2F5] border border-rose-500/40 rounded-3xl p-5 sm:p-6  text-slate-100 max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2.5">
-            <span className="text-2xl">🎉</span>
             <div>
               <h3 className="text-base sm:text-lg font-black text-white font-display">
                 Yeni Mekan Etkinliği Oluştur
               </h3>
-              <p className="text-[11px] text-rose-300 tabular-nums truncate max-w-xs">
+              <p className="text-xs text-rose-300 tabular-nums truncate max-w-xs">
                 {profile.title}
               </p>
             </div>
@@ -68,7 +67,7 @@ export function CreateVenueEventModal({
 
         <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
           <div>
-            <label className="block text-[11px] font-bold text-slate-300 mb-1">
+            <label className="block text-xs font-bold text-slate-300 mb-1">
               Etkinlik Başlığı
             </label>
             <input
@@ -83,7 +82,7 @@ export function CreateVenueEventModal({
 
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="block text-[11px] font-bold text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-slate-300 mb-1">
                 Tarih & Saat
               </label>
               <input
@@ -96,21 +95,21 @@ export function CreateVenueEventModal({
               />
             </div>
             <div>
-              <label className="block text-[11px] font-bold text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-slate-300 mb-1">
                 Rozet / Kategori
               </label>
               <input
                 type="text"
                 value={badge}
                 onChange={(e) => setBadge(e.target.value)}
-                placeholder="Örn: 🎸 CANLI SAHNE"
+                placeholder="Örn:  CANLI SAHNE"
                 className="w-full p-2.5 rounded-xl bg-[#F4F8FA] border border-slate-800 text-white focus:border-rose-500 focus:outline-hidden"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-slate-300 mb-1">
+            <label className="block text-xs font-bold text-slate-300 mb-1">
               Etkinlik Detayı / Açıklaması
             </label>
             <textarea
@@ -123,7 +122,7 @@ export function CreateVenueEventModal({
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-slate-300 mb-1">
+            <label className="block text-xs font-bold text-slate-300 mb-1">
               Rezervasyon WhatsApp Numarası
             </label>
             <input
@@ -147,7 +146,7 @@ export function CreateVenueEventModal({
               type="submit"
               className="flex-2 py-3 px-4 rounded-xl bg-[#0B3A4A] hover:opacity-95 text-[#fff] font-black   transition flex items-center justify-center gap-1.5"
             >
-              <span>🚀 Etkinliği Yayına Al</span>
+              <span> Etkinliği Yayına Al</span>
             </button>
           </div>
         </form>

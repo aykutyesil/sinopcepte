@@ -93,7 +93,6 @@ export function CreateCampusNoteModal({
 
         <div className="mb-4 pr-6">
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xl">🎓</span>
             <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white font-display">
               Ders Notu / Çıkmış Soru Paylaş
             </h3>
@@ -113,7 +112,7 @@ export function CreateCampusNoteModal({
           {/* Fakülte & Bölüm */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Fakülte / Yüksekokul
               </label>
               <select
@@ -130,7 +129,7 @@ export function CreateCampusNoteModal({
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Bölüm
               </label>
               <select
@@ -150,7 +149,7 @@ export function CreateCampusNoteModal({
           {/* Ders Kodu & Ders Adı */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div>
-              <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Ders Kodu *
               </label>
               <input
@@ -164,7 +163,7 @@ export function CreateCampusNoteModal({
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Dersin Tam Adı *
               </label>
               <input
@@ -181,7 +180,7 @@ export function CreateCampusNoteModal({
           {/* Dönem & Sınav Türü */}
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Dönem
               </label>
               <select
@@ -195,7 +194,7 @@ export function CreateCampusNoteModal({
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Materyal / Sınav Türü
               </label>
               <select
@@ -214,7 +213,7 @@ export function CreateCampusNoteModal({
 
           {/* Not Başlığı */}
           <div>
-            <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
               Başlık *
             </label>
             <input
@@ -229,7 +228,7 @@ export function CreateCampusNoteModal({
 
           {/* Açıklama */}
           <div>
-            <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
               Açıklama / İpuçları (İsteğe Bağlı)
             </label>
             <textarea
@@ -244,7 +243,7 @@ export function CreateCampusNoteModal({
           {/* Dosya İndirme Linki (Drive / Dropbox) & Dosya Adı */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 İndirme Linki (Google Drive / Bulut) *
               </label>
               <input
@@ -258,7 +257,7 @@ export function CreateCampusNoteModal({
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Dosya Adı &amp; Boyut
               </label>
               <div className="flex gap-1.5">
@@ -286,7 +285,7 @@ export function CreateCampusNoteModal({
               disabled={loading}
               className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-cyan-600 dark:hover:bg-cyan-500 font-bold text-xs   transition  disabled:opacity-50"
             >
-              {loading ? "Paylaşılıyor..." : "🎓 Notu / Soruyu Paylaş"}
+              {loading ? "Paylaşılıyor..." : "Notu / Soruyu Paylaş"}
             </button>
           </div>
         </form>

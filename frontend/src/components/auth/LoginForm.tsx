@@ -101,7 +101,7 @@ export function LoginForm() {
               title={showPassword ? "Şifreyi Gizle" : "Şifreyi Göster"}
               aria-label={showPassword ? "Şifreyi Gizle" : "Şifreyi Göster"}
             >
-              {showPassword ? "👁️" : "🙈"}
+              {showPassword ? "" : ""}
             </button>
           </div>
         </div>

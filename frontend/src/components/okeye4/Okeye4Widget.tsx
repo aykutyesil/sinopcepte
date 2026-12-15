@@ -27,7 +27,6 @@ export function Okeye4Widget({
     <div className="mb-4 rounded-3xl p-3.5 sm:p-4 bg-[#0B3A4A] border border-amber-500/30 ">
       <div className="flex items-center justify-between gap-2 mb-2.5">
         <div className="flex items-center gap-2">
-          <span className="text-lg">🀄</span>
           <div>
             <div className="flex items-center gap-1.5">
               <span className="text-xs font-black text-white font-display">
@@ -35,7 +34,7 @@ export function Okeye4Widget({
               </span>
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
             </div>
-            <p className="text-[10px] text-slate-400">
+            <p className="text-xs text-slate-400">
               Şu an {lobbies.filter((l) => l.status === "open").length} masada eksik var
             </p>
           </div>
@@ -45,14 +44,14 @@ export function Okeye4Widget({
           <button
             type="button"
             onClick={onOpenCreate}
-            className="hidden xs:inline-flex px-2.5 py-1 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-[11px] font-bold transition"
+            className="hidden xs:inline-flex px-2.5 py-1 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-xs font-bold transition"
           >
             + İlan Aç
           </button>
           <button
             type="button"
             onClick={onViewAll}
-            className="px-2.5 py-1 rounded-xl bg-rose-600 hover:bg-rose-500 text-[#fff] text-[11px] font-bold transition flex items-center gap-1"
+            className="px-2.5 py-1 rounded-xl hover: text-[#fff] text-xs font-bold transition flex items-center gap-1 bg-[#0B3A4A] hover:bg-[#0E4A5E] text-[#fff]"
           >
             <span>Tümü ({lobbies.length})</span>
             <span>→</span>
@@ -71,18 +70,17 @@ export function Okeye4Widget({
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-1 mb-0.5">
-                  <span className="text-xs">{cat.icon}</span>
-                  <span className="text-[10px] tabular-nums font-bold text-amber-400 truncate">
+                  <span className="text-xs tabular-nums font-bold text-amber-400 truncate">
                     {l.venue}
                   </span>
                 </div>
-                <h4 className="text-[11px] font-bold text-white truncate group-hover:text-amber-300 transition">
+                <h4 className="text-xs font-bold text-white truncate group-hover:text-amber-300 transition">
                   {l.title}
                 </h4>
               </div>
 
               <div className="shrink-0 text-right">
-                <span className="text-[10px] tabular-nums font-bold px-1.5 py-0.5 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                <span className="text-xs tabular-nums font-bold px-1.5 py-0.5 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/30">
                   {l.neededCount} Kişi Lazım
                 </span>
               </div>

@@ -17,11 +17,15 @@ export async function generateMetadata(): Promise<Metadata> {
   return (await isOpen()) ? { ...META, openGraph: META } : {};
 }
 
-export default async function IsletmelerPage() {
+async function Gate() {
   if (!(await isOpen())) redirect("/");
+  return <BusinessPage />;
+}
+
+export default function IsletmelerPage() {
   return (
     <Suspense fallback={null}>
-      <BusinessPage />
+      <Gate />
     </Suspense>
   );
 }

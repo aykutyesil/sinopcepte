@@ -14,7 +14,7 @@ export default function KvkkPage() {
         <div className="border-b border-slate-200 dark:border-slate-800 pb-6 mb-8">
           <div className="flex items-center justify-between mb-4">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
-              ⚖️ Resmi Metin · Sürüm 1.0 (2026)
+               Resmi Metin · Sürüm 1.0 (2026)
             </span>
             <Link
               href="/"
@@ -120,7 +120,7 @@ export default function KvkkPage() {
           {/* Bölüm 7 */}
           <section className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
             <h2 className="text-sm font-bold text-slate-900 dark:text-white mb-1">
-              📬 İletişim ve Veri Sahibi Başvurusu
+               İletişim ve Veri Sahibi Başvurusu
             </h2>
             <p className="text-xs text-slate-600 dark:text-slate-300">
               KVKK kapsamındaki tüm talep, başvuru ve sorularınız için bizimle{" "}

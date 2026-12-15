@@ -9,15 +9,15 @@ function PointCard({ point, nowMin }: { point: DolmusPoint; nowMin: number }) {
   return (
     <div className="rounded-xl p-4 bg-[#FFFFFF] border border-slate-800/80">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[10px] tabular-nums font-bold text-rose-400  ">
-          📍 {point.from} kalkış
+        <p className="text-xs tabular-nums font-bold text-rose-400  ">
+           {point.from} kalkış
         </p>
-        {day && <span className="text-[9px] tabular-nums bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded">{day}</span>}
+        {day && <span className="text-xs tabular-nums bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded">{day}</span>}
       </div>
 
       <div className="mt-3 flex items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] text-slate-400">Sıradaki kalkış</p>
+          <p className="text-xs text-slate-400">Sıradaki kalkış</p>
           <p className="text-4xl font-bold text-white tabular-nums tabular-nums" data-testid="next-departure">
             {point.next[0] ?? "—"}
           </p>
@@ -27,7 +27,7 @@ function PointCard({ point, nowMin }: { point: DolmusPoint; nowMin: number }) {
 
       {point.next.length > 0 ? (
         <div className="mt-4">
-          <p className="text-[11px] text-slate-400 mb-1.5">Şimdiden sonraki {point.next.length} sefer</p>
+          <p className="text-xs text-slate-400 mb-1.5">Şimdiden sonraki {point.next.length} sefer</p>
           <ul className="flex gap-2">
             {point.next.map((t) => (
               <li key={t} className="flex-1 text-center py-2 rounded-lg bg-slate-900 border border-slate-800 tabular-nums font-bold text-sm text-slate-100">
@@ -59,7 +59,7 @@ function PointCard({ point, nowMin }: { point: DolmusPoint; nowMin: number }) {
                 key={t}
                 className={`text-center py-1.5 rounded-md tabular-nums text-xs border ${
                   isNext
-                    ? "bg-rose-600 border-rose-500 text-[#fff] font-bold"
+                    ? "text-[#fff] bg-[#0B3A4A] text-[#fff] border border-[#0B3A4A] font-semibold"
                     : past
                       ? "bg-slate-900/40 border-slate-800/60 text-slate-600 line-through"
                       : "bg-slate-900 border-slate-800 text-slate-100"
@@ -72,10 +72,10 @@ function PointCard({ point, nowMin }: { point: DolmusPoint; nowMin: number }) {
         </ul>
       )}
 
-      <p className="mt-3 text-[11px] text-slate-400">
+      <p className="mt-3 text-xs text-slate-400">
         Bugün ilk / son sefer: <span className="text-slate-200 tabular-nums">{point.firstDeparture} / {point.lastDeparture}</span>
       </p>
-      {point.note && <p className="mt-1 text-[11px] text-slate-500">{point.note}</p>}
+      {point.note && <p className="mt-1 text-xs text-slate-500">{point.note}</p>}
     </div>
   );
 }
@@ -101,8 +101,8 @@ function StopView({ data }: { data: DolmusData }) {
             onClick={() => setStop(g.stop)}
             className={`px-3 py-1.5 rounded-full text-xs font-bold border transition ${
               g.stop === group.stop
-                ? "bg-rose-600 border-rose-500 text-[#fff]"
-                : "bg-[#FFFFFF] border-slate-800 text-slate-300 hover:border-slate-700"
+                ? "text-[#fff] bg-[#0B3A4A] text-[#fff] border border-[#0B3A4A] font-semibold"
+                : "bg-[#FFFFFF] bg-[#FFFFFF] text-[#45636F] border border-[#D6E4EA] hover:text-[#0B3A4A] hover:border-[#0B3A4A]/40"
             }`}
           >
             {g.stop}
@@ -111,8 +111,8 @@ function StopView({ data }: { data: DolmusData }) {
       </div>
 
       <div className="rounded-xl bg-[#FFFFFF] border border-slate-800/80 overflow-hidden">
-        <p className="px-4 pt-3 pb-2 text-[10px] tabular-nums font-bold text-rose-400  ">
-          📍 {group.stop} — yaklaşan kalkışlar
+        <p className="px-4 pt-3 pb-2 text-xs tabular-nums font-bold text-rose-400  ">
+           {group.stop} — yaklaşan kalkışlar
         </p>
         {group.departures.length === 0 ? (
           <p className="px-4 pb-4 text-xs text-slate-300">Bu duraktan bugün için kalkış kalmadı.</p>
@@ -191,14 +191,14 @@ export function DolmusFeed() {
     <section className="space-y-3" aria-label="Dolmuş saatleri">
       <div className="flex items-center gap-2">
         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-        <h2 className="text-sm font-bold text-white">🚐 Şehir İçi Dolmuş Saatleri</h2>
-        <span className="text-[10px] tabular-nums text-slate-500 ml-auto">
+        <h2 className="text-sm font-bold text-white"> Şehir İçi Dolmuş Saatleri</h2>
+        <span className="text-xs tabular-nums text-slate-500 ml-auto">
           Şimdi {new Date(data.now).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" })}
         </span>
       </div>
 
       <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#FFFFFF] border border-slate-800/80" role="tablist" aria-label="Görünüm">
-        {([["stop", "📍 Duraktan bak"], ["line", "🚐 Hat seç"]] as const).map(([key, label]) => (
+        {([["stop", "Duraktan bak"], ["line", "Hat seç"]] as const).map(([key, label]) => (
           <button
             key={key}
             type="button"
@@ -212,9 +212,9 @@ export function DolmusFeed() {
         ))}
       </div>
 
-      {mode === "stop" && <StopView data={data} />}
+      {mode === "stop"&& <StopView data={data} />}
 
-      {mode === "line" && <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Hat seç">
+      {mode === "line"&& <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Hat seç">
         {data.lines.map((l) => (
           <button
             key={l.id}
@@ -222,10 +222,10 @@ export function DolmusFeed() {
             role="tab"
             aria-selected={l.id === line?.id}
             onClick={() => setSelected(l.id)}
-            className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition ${
+            className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition ${
               l.id === line?.id
-                ? "bg-rose-600 border-rose-500 text-[#fff]"
-                : "bg-[#FFFFFF] border-slate-800 text-slate-300 hover:border-slate-700"
+                ? "text-[#fff] bg-[#0B3A4A] text-[#fff] border border-[#0B3A4A] font-semibold"
+                : "bg-[#FFFFFF] bg-[#FFFFFF] text-[#45636F] border border-[#D6E4EA] hover:text-[#0B3A4A] hover:border-[#0B3A4A]/40"
             }`}
           >
             {l.name}
@@ -233,7 +233,7 @@ export function DolmusFeed() {
         ))}
       </div>}
 
-      {mode === "line" && line && (
+      {mode === "line"&& line && (
         <>
           <h3 className="text-base font-bold text-white">{line.name}</h3>
           {line.points.length > 0 ? (
@@ -246,8 +246,8 @@ export function DolmusFeed() {
         </>
       )}
 
-      <p className="text-[10px] leading-relaxed text-amber-300/80 bg-amber-500/5 border border-amber-500/20 rounded-lg p-2.5">
-        ⚠️ {data.disclaimer} Kaynak: {data.source}. Veri alınma tarihi: {data.retrievedAt}.
+      <p className="text-xs leading-relaxed text-amber-300/80 bg-amber-500/5 border border-amber-500/20 rounded-lg p-2.5">
+         {data.disclaimer} Kaynak: {data.source}. Veri alınma tarihi: {data.retrievedAt}.
       </p>
     </section>
   );

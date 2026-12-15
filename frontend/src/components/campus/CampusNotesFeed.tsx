@@ -11,6 +11,7 @@ import {
 import { CampusCard } from "./CampusCard";
 import { CreateCampusNoteModal } from "./CreateCampusNoteModal";
 import type { AuthUser } from "@/lib/types";
+import { TabIntro } from "../ui";
 
 export function CampusNotesFeed({ me }: { me?: AuthUser | null }) {
   const [notes, setNotes] = useState<CampusNote[]>([]);
@@ -71,43 +72,25 @@ export function CampusNotesFeed({ me }: { me?: AuthUser | null }) {
 
   return (
     <div className="space-y-4">
-      {/* 🎓 Kampüs Karşılama & Paylaş Bannerı */}
-      <section className="rounded-xl p-4 sm:p-5 bg-[#FFFFFF] border border-slate-800/80 space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="text-xl">🎓</span>
-              <h2 className="text-lg sm:text-2xl font-bold text-slate-900 dark:text-white font-display tracking-tight">
-                SNÜ Kampüs &amp; Sınav Notları
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed">
-              Sinop Üniversitesi fakülte ve bölümlerine ait çıkmış vize-final soruları, çözümler ve ders özetleri.
-            </p>
-          </div>
+      {/*  Kampüs Karşılama & Paylaş Bannerı */}
+      <TabIntro
+        text="Sinop Üniversitesi bölümlerinin çıkmış vize-final soruları, çözümleri ve ders özetleri."
+        action="Not paylaş"
+        onAction={() => {
+          if (!me) {
+            alert("Ders notu paylaşmak için giriş yapmalısın.");
+            return;
+          }
+          setModalOpen(true);
+        }}
+      />
 
-          <button
-            type="button"
-            onClick={() => {
-              if (!me) {
-                alert("Ders notu paylaşmak için lütfen giriş yapın.");
-                return;
-              }
-              setModalOpen(true);
-            }}
-            className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-rose-600 dark:hover:bg-rose-500 font-bold text-xs transition flex items-center justify-center gap-1.5 shrink-0  active:scale-98"
-          >
-            <span>➕ Not / Soru Paylaş</span>
-          </button>
-        </div>
-      </section>
-
-      {/* 🔍 Filtreler: Fakülte, Bölüm & Arama */}
+      {/*  Filtreler: Fakülte, Bölüm & Arama */}
       <div className="p-3.5 rounded-2xl bg-white dark:bg-[#FFFFFF] border border-slate-200 dark:border-slate-800/80  dark:shadow-none space-y-2.5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
           {/* Fakülte Seçimi */}
           <div>
-            <label className="block text-[10px] tabular-nums font-bold text-slate-500 dark:text-slate-400 mb-1">
+            <label className="block text-xs tabular-nums font-bold text-slate-500 dark:text-slate-400 mb-1">
               Fakülte Seç
             </label>
             <select
@@ -126,7 +109,7 @@ export function CampusNotesFeed({ me }: { me?: AuthUser | null }) {
 
           {/* Bölüm Seçimi */}
           <div>
-            <label className="block text-[10px] tabular-nums font-bold text-slate-500 dark:text-slate-400 mb-1">
+            <label className="block text-xs tabular-nums font-bold text-slate-500 dark:text-slate-400 mb-1">
               Bölüm Seç
             </label>
             <select
@@ -156,8 +139,8 @@ export function CampusNotesFeed({ me }: { me?: AuthUser | null }) {
                 onClick={() => setSelectedExamType(t.key)}
                 className={`transition shrink-0 text-xs px-3 py-1 rounded-lg ${
                   isSelected
-                    ? "bg-slate-900 text-white dark:bg-white dark:text-slate-950 font-bold "
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent"
+                    ? "bg-[#0B3A4A] text-[#fff] border border-[#0B3A4A] font-semibold"
+                    : "bg-[#FFFFFF] text-[#45636F] border border-[#D6E4EA] hover:text-[#0B3A4A] hover:border-[#0B3A4A]/40"
                 }`}
               >
                 {t.label}
@@ -195,7 +178,6 @@ export function CampusNotesFeed({ me }: { me?: AuthUser | null }) {
           </div>
         ) : notes.length === 0 ? (
           <div className="p-10 rounded-2xl bg-white dark:bg-[#FFFFFF] border border-slate-200 dark:border-slate-800 text-center space-y-2.5">
-            <span className="text-3xl block">📚</span>
             <p className="text-sm font-bold text-slate-900 dark:text-white">
               Aradığınız kriterde ders notu veya sınav sorusu bulunamadı
             </p>

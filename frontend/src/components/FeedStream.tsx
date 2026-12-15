@@ -2,8 +2,9 @@ import { sortEventsNewestFirst, type FeedResult } from "@/lib/feed";
 import type { AuthUser } from "@/lib/types";
 import { EventCard } from "./EventCard";
 import { ItemCard } from "./ItemCard";
+import { ListSkeleton } from "./ui";
 
-// Legacy `#feedStreamContainer` (220) + `renderFeedStream` boş durumu (726-728).
+// Legacy `#feedStreamContainer`(220) + `renderFeedStream` boş durumu (726-728).
 
 export function FeedStream({
   feed,
@@ -31,7 +32,7 @@ export function FeedStream({
       )}
 
       {loading ? (
-        <div className="p-12 text-center text-slate-500 text-xs">Yükleniyor...</div>
+        <ListSkeleton />
       ) : (
         <>
           {sortEventsNewestFirst(feed.events).map((ev) => (

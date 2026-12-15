@@ -17,6 +17,7 @@ import {
   type Post,
 } from "@/lib/posts";
 import type { AuthUser } from "@/lib/types";
+import { ListSkeleton } from "../ui";
 
 /** Twitter tarzı akış: üstte yazma kutusu, altında zaman sıralı isimli gönderiler. */
 export function PostsFeed({ me }: { me?: AuthUser | null }) {
@@ -90,7 +91,7 @@ export function PostsFeed({ me }: { me?: AuthUser | null }) {
               <button
                 type="submit"
                 disabled={busy || !body.trim()}
-                className="px-4 py-1.5 rounded-full bg-rose-500 hover:bg-rose-400 disabled:opacity-40 text-slate-950 font-bold text-sm transition"
+                className="px-4 py-1.5 rounded-full disabled:opacity-40 font-bold text-sm transition bg-[#0B3A4A] hover:bg-[#0E4A5E] text-[#fff]"
               >
                 {busy ? "Paylaşılıyor..." : "Paylaş"}
               </button>
@@ -100,7 +101,7 @@ export function PostsFeed({ me }: { me?: AuthUser | null }) {
       ) : (
         <div className="p-4 border-b border-slate-800/80 text-sm text-slate-300 flex items-center justify-between gap-3">
           <span>Napisin la? Yazmak için giriş yap.</span>
-          <Link href="/giris" className="px-4 py-1.5 rounded-full bg-rose-500 hover:bg-rose-400 text-slate-950 font-bold text-sm shrink-0">
+          <Link href="/giris" className="px-4 py-1.5 rounded-full font-bold text-sm shrink-0 bg-[#0B3A4A] hover:bg-[#0E4A5E] text-[#fff]">
             Giriş yap
           </Link>
         </div>
@@ -114,7 +115,7 @@ export function PostsFeed({ me }: { me?: AuthUser | null }) {
           </button>
         </div>
       ) : posts === null ? (
-        <div className="p-8 text-center text-sm text-slate-500">Yükleniyor...</div>
+        <ListSkeleton />
       ) : posts.length === 0 ? (
         <div className="p-8 text-center text-sm text-slate-400">Henüz gönderi yok. İlk sen yaz.</div>
       ) : (
@@ -223,7 +224,6 @@ function PostRow({
           <div className="flex items-center gap-1 mt-2 -ml-2 text-slate-400">
             {!reply && (
               <button type="button" onClick={toggleOpen} className={`${btn} hover:text-cyan-300`} aria-expanded={open} aria-label="Yanıtla">
-                <span aria-hidden>💬</span>
                 <span className="tabular-nums">{post.replies > 0 ? post.replies : "Yanıtla"}</span>
               </button>
             )}
@@ -234,7 +234,6 @@ function PostRow({
               aria-pressed={post.reposted}
               aria-label="Repost"
             >
-              <span aria-hidden>🔁</span>
               <span className="tabular-nums">{post.reposts}</span>
             </button>
             <button
@@ -244,7 +243,7 @@ function PostRow({
               aria-pressed={post.liked}
               aria-label="Beğen"
             >
-              <span aria-hidden>{post.liked ? "❤️" : "🤍"}</span>
+              <span aria-hidden>{post.liked ? "" : ""}</span>
               <span className="tabular-nums">{post.likes}</span>
             </button>
           </div>
@@ -289,7 +288,7 @@ function PostRow({
             <button
               type="submit"
               disabled={busy || !text.trim()}
-              className="px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-400 disabled:opacity-40 text-slate-950 font-bold text-sm transition"
+              className="px-4 py-2 rounded-full disabled:opacity-40 font-bold text-sm transition bg-[#0B3A4A] hover:bg-[#0E4A5E] text-[#fff]"
             >
               Yanıtla
             </button>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import type { MainTab } from "./FeedHeader";
 import { PortalPage } from "./PortalPage";
@@ -22,9 +23,20 @@ export function tabRoute(tab: MainTab) {
     const { title, description } = TAB_META[tab];
     return { title, description, openGraph: { title, description } };
   }
-  async function Page() {
+  async function Gate() {
     if (!(await tabEnabled(tab))) redirect("/");
-    return <PortalPage />;
+    return null;
+  }
+  function Page() {
+    // Bayrak kontrolü Suspense içinde: sayfa iskeleti hemen gelir, kontrol akışta biter.
+    return (
+      <>
+        <Suspense fallback={null}>
+          <Gate />
+        </Suspense>
+        <PortalPage />
+      </>
+    );
   }
   return { generateMetadata, Page };
 }

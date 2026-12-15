@@ -8,9 +8,9 @@ export function PharmacyCard({ pharmacy, state }: { pharmacy: Pharmacy | null; s
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-          <span className="text-[10px] tabular-nums font-bold text-rose-400  ">Günün Nöbetçi Eczanesi</span>
+          <span className="text-xs tabular-nums font-bold text-rose-400  ">Günün Nöbetçi Eczanesi</span>
         </div>
-        {pharmacy && <span className="text-[9px] tabular-nums bg-rose-500 text-[#fff] font-bold px-1.5 py-0.5 rounded">AÇIK</span>}
+        {pharmacy && <span className="text-xs tabular-nums bg-rose-500 text-[#fff] font-bold px-1.5 py-0.5 rounded">AÇIK</span>}
       </div>
 
       {pharmacy ? (
@@ -26,7 +26,7 @@ export function PharmacyCard({ pharmacy, state }: { pharmacy: Pharmacy | null; s
                 rel="noopener noreferrer"
                 className="flex-1 py-2 px-3 rounded-lg bg-rose-600 hover:bg-rose-500 text-[#fff] font-bold text-xs text-center transition flex items-center justify-center gap-1.5"
               >
-                <span>📍 Haritada Yol Tarifi</span>
+                <span> Haritada Yol Tarifi</span>
               </a>
             )}
             {pharmacy.phoneFormatted && (
@@ -35,7 +35,7 @@ export function PharmacyCard({ pharmacy, state }: { pharmacy: Pharmacy | null; s
                 className="py-2 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white border border-slate-800 font-bold text-xs transition"
                 aria-label={`${pharmacy.name} telefon`}
               >
-                📞
+                
               </a>
             )}
           </div>

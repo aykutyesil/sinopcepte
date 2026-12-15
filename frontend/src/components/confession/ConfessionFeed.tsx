@@ -15,6 +15,7 @@ import {
 import { ConfessionCard } from "./ConfessionCard";
 import { CreateConfessionModal } from "./CreateConfessionModal";
 import { PostsFeed } from "./PostsFeed";
+import { CHIP_OFF, CHIP_ON, ListSkeleton } from "../ui";
 
 function ConfessionsList({ me }: { me?: AuthUser | null }) {
   const router = useRouter();
@@ -105,14 +106,14 @@ function ConfessionsList({ me }: { me?: AuthUser | null }) {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
             <div className="flex items-center gap-2.5">
               <div className="w-11 h-11 rounded-2xl bg-indigo-500/20 border border-indigo-500/50 flex items-center justify-center text-2xl  shrink-0">
-                🤫
+                
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <h2 className="text-base sm:text-xl font-black text-white font-display">
                     Sinop Gece İtirafları
                   </h2>
-                  <span className="text-[10px] tabular-nums font-bold px-2 py-0.5 rounded-full bg-rose-500 text-[#fff] animate-pulse">
+                  <span className="text-xs tabular-nums font-bold px-2 py-0.5 rounded-full bg-rose-500 text-[#fff] animate-pulse">
                     %100 ANONİM
                   </span>
                 </div>
@@ -128,7 +129,6 @@ function ConfessionsList({ me }: { me?: AuthUser | null }) {
               className="px-4 py-2 rounded-2xl bg-[#0B3A4A] hover:from-rose-500 hover:to-indigo-500 text-[#fff] font-bold text-xs sm:text-sm transition  flex items-center justify-center gap-1.5 shrink-0 active:scale-95"
             >
               <span>+ İtiraf Yaz</span>
-              <span>🤫</span>
             </button>
           </div>
 
@@ -146,9 +146,9 @@ function ConfessionsList({ me }: { me?: AuthUser | null }) {
                 placeholder="Sinop gecesinde ne oldu? İtirafını buraya yaz, rumuzunla anonim paylaşılır..."
                 className="w-full bg-transparent text-sm text-white placeholder-slate-500 focus:outline-hidden resize-none"
               />
-              {quickError && <p className="text-[11px] text-rose-400 font-bold mb-1.5">{quickError}</p>}
+              {quickError && <p className="text-xs text-rose-400 font-bold mb-1.5">{quickError}</p>}
               <div className="flex items-center justify-between gap-2">
-                <span className={`tabular-nums text-[11px] ${500 - quickBody.length < 50 ? "text-rose-400" : "text-slate-500"}`}>
+                <span className={`tabular-nums text-xs ${500 - quickBody.length < 50 ? "text-rose-400" : "text-slate-500"}`}>
                   {500 - quickBody.length} karakter
                 </span>
                 <button
@@ -156,16 +156,16 @@ function ConfessionsList({ me }: { me?: AuthUser | null }) {
                   disabled={quickBusy || !quickBody.trim()}
                   className="px-4 py-1.5 rounded-xl bg-[#0B3A4A] hover:from-rose-500 hover:to-indigo-500 disabled:opacity-50 text-[#fff] font-bold text-xs transition active:scale-95"
                 >
-                  {quickBusy ? "Paylaşılıyor..." : "Paylaş 🤫"}
+                  {quickBusy ? "Paylaşılıyor..." : "Paylaş "}
                 </button>
               </div>
             </form>
           )}
 
           {/* İstatistik & Bilgi Çubuğu */}
-          <div className="pt-2 border-t border-indigo-500/20 flex flex-wrap items-center justify-between gap-2 text-[11px] text-indigo-200/80 tabular-nums">
-            <span>🌙 Karadeniz dalgaları sırrını saklar</span>
-            <span>🔒 Sıfır isim sızıntısı garantisi</span>
+          <div className="pt-2 border-t border-indigo-500/20 flex flex-wrap items-center justify-between gap-2 text-xs text-indigo-200/80 tabular-nums">
+            <span> Karadeniz dalgaları sırrını saklar</span>
+            <span> Sıfır isim sızıntısı garantisi</span>
           </div>
         </div>
       </div>
@@ -179,8 +179,8 @@ function ConfessionsList({ me }: { me?: AuthUser | null }) {
             onClick={() => setActiveCategory("all")}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap border ${
               activeCategory === "all"
-                ? "bg-rose-600 text-[#fff] border-rose-500 "
-                : "bg-slate-900/90 text-slate-400 hover:text-white border-slate-800"
+                ? "text-[#fff] bg-[#0B3A4A] text-[#fff] border border-[#0B3A4A] font-semibold"
+                : "bg-[#FFFFFF] text-[#45636F] border border-[#D6E4EA] hover:text-[#0B3A4A] hover:border-[#0B3A4A]/40"
             }`}
           >
             Tümü ({confessions.length})
@@ -199,7 +199,6 @@ function ConfessionsList({ me }: { me?: AuthUser | null }) {
                     : "bg-slate-900/90 text-slate-400 hover:text-white border-slate-800"
                 }`}
               >
-                <span>{info.icon}</span>
                 <span>{info.label}</span>
               </button>
             );
@@ -215,7 +214,7 @@ function ConfessionsList({ me }: { me?: AuthUser | null }) {
               sort === "new" ? "bg-indigo-600 text-[#fff]" : "text-slate-400 hover:text-white"
             }`}
           >
-            ✨ En Yeniler
+             En Yeniler
           </button>
           <button
             type="button"
@@ -224,19 +223,17 @@ function ConfessionsList({ me }: { me?: AuthUser | null }) {
               sort === "hot" ? "bg-amber-600 text-white" : "text-slate-400 hover:text-white"
             }`}
           >
-            🔥 Trendler
+             Trendler
           </button>
         </div>
       </div>
 
       {/* İtiraf Akışı */}
       {loading && confessions.length === 0 ? (
-        <div className="p-8 text-center text-slate-400 tabular-nums text-xs">
-          İtiraflar yükleniyor...
-        </div>
+<ListSkeleton />
       ) : confessions.length === 0 ? (
         <div className="p-10 rounded-3xl bg-[#F4F8FA] border border-slate-800 text-center space-y-3">
-          <div className="text-4xl">🤫</div>
+          <div className="text-4xl"></div>
           <h3 className="text-white font-bold text-base">Bu kategoride henüz itiraf yok</h3>
           <p className="text-xs text-slate-400 max-w-sm mx-auto">
             İlk itirafı sen yaz, Sinop gecesi hareketlensin!
@@ -273,7 +270,7 @@ function ConfessionsList({ me }: { me?: AuthUser | null }) {
   );
 }
 
-/** İki sekme: "Feed" (isimli, Twitter tarzı gönderiler) ve "İtiraflar" (anonim). */
+/** İki sekme: "Feed"(isimli, Twitter tarzı gönderiler) ve "İtiraflar"(anonim). */
 export function ConfessionFeed({ me }: { me?: AuthUser | null }) {
   const [tab, setTab] = useState<"feed" | "itiraf">("feed");
   const tabs = [
@@ -282,7 +279,7 @@ export function ConfessionFeed({ me }: { me?: AuthUser | null }) {
   ];
   return (
     <div className="space-y-4">
-      <div role="tablist" aria-label="Akış türü" className="flex border-b border-slate-800/80">
+      <div role="tablist" aria-label="Akış türü" className="flex gap-2">
         {tabs.map((t) => (
           <button
             key={t.key}
@@ -290,12 +287,9 @@ export function ConfessionFeed({ me }: { me?: AuthUser | null }) {
             role="tab"
             aria-selected={tab === t.key}
             onClick={() => setTab(t.key)}
-            className={`flex-1 py-3 text-sm font-bold transition relative ${
-              tab === t.key ? "text-white" : "text-slate-500 hover:text-slate-300 hover:bg-slate-900/40"
-            }`}
+            className={tab === t.key ? CHIP_ON : CHIP_OFF}
           >
             {t.label}
-            {tab === t.key && <span className="absolute bottom-0 left-1/2 -translate-x-1/2 h-1 w-14 rounded-full bg-rose-500" />}
           </button>
         ))}
       </div>

@@ -10,14 +10,14 @@ import {
 
 import { Modal } from "@/components/Modal";
 const ALIAS_THEMES = [
-  { key: "marti", label: "🕊️ Gizli Martı" },
-  { key: "hamsi", label: "🐟 Hamsi Dedektifi" },
-  { key: "kordon", label: "👤 Kordon Gölgesi" },
-  { key: "iskele", label: "⚓ İskele Bekçisi" },
-  { key: "karakum", label: "💨 Karakum Rüzgarı" },
-  { key: "kale", label: "🏰 Kale Muhafızı" },
-  { key: "fener", label: "🗼 Fener Hayaleti" },
-  { key: "cinaralti", label: "☕ Çınaraltı Bilgesi" },
+  { key: "marti", label: "Gizli Martı" },
+  { key: "hamsi", label: "Hamsi Dedektifi" },
+  { key: "kordon", label: "Kordon Gölgesi" },
+  { key: "iskele", label: "İskele Bekçisi" },
+  { key: "karakum", label: "Karakum Rüzgarı" },
+  { key: "kale", label: "Kale Muhafızı" },
+  { key: "fener", label: "Fener Hayaleti" },
+  { key: "cinaralti", label: "Çınaraltı Bilgesi" },
 ];
 
 export function CreateConfessionModal({
@@ -86,12 +86,11 @@ export function CreateConfessionModal({
         {/* Başlık ve Kapat */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-800">
           <div className="flex items-center gap-2.5">
-            <span className="text-2xl">🤫</span>
             <div>
               <h3 className="font-bold text-white text-base sm:text-lg">
                 Anonim Gece İtirafı Yaz
               </h3>
-              <p className="text-[11px] text-slate-400 tabular-nums">
+              <p className="text-xs text-slate-400 tabular-nums">
                 Kimliğin %100 gizli kalır, Sinop duyar!
               </p>
             </div>
@@ -117,7 +116,7 @@ export function CreateConfessionModal({
           <div className="space-y-1">
             <div className="flex items-center justify-between text-slate-400 font-bold px-1">
               <span>İtirafın</span>
-              <span className={`tabular-nums text-[11px] ${remaining < 50 ? "text-rose-400" : "text-slate-500"}`}>
+              <span className={`tabular-nums text-xs ${remaining < 50 ? "text-rose-400" : "text-slate-500"}`}>
                 {remaining} karakter kaldı
               </span>
             </div>
@@ -149,8 +148,7 @@ export function CreateConfessionModal({
                         : "bg-[#F4F8FA] border-slate-800 text-slate-400 hover:text-white"
                     }`}
                   >
-                    <span className="text-base">{info.icon}</span>
-                    <span className="text-[11px]">{info.label}</span>
+                    <span className="text-xs">{info.label}</span>
                   </button>
                 );
               })}
@@ -184,7 +182,7 @@ export function CreateConfessionModal({
                     key={th.key}
                     type="button"
                     onClick={() => setCustomAliasTheme(th.key)}
-                    className={`py-1.5 px-2 rounded-xl border text-[11px] font-bold transition text-left truncate ${
+                    className={`py-1.5 px-2 rounded-xl border text-xs font-bold transition text-left truncate ${
                       isSel
                         ? "bg-indigo-600/30 text-indigo-300 border-indigo-500/60 "
                         : "bg-[#F4F8FA] border-slate-800 text-slate-400 hover:text-white"
@@ -198,8 +196,7 @@ export function CreateConfessionModal({
           </div>
 
           {/* Gizlilik Garantisi Bilgilendirmesi */}
-          <div className="p-3 rounded-2xl bg-indigo-950/30 border border-indigo-500/20 text-indigo-200/90 text-[11px] flex items-start gap-2.5">
-            <span className="text-base shrink-0">🛡️</span>
+          <div className="p-3 rounded-2xl bg-indigo-950/30 border border-indigo-500/20 text-indigo-200/90 text-xs flex items-start gap-2.5">
             <p className="leading-relaxed">
               <strong>Sıfır İsim Sızıntısı:</strong> İtirafın akışta sadece seçtiğin anonim Sinop rumuzuyla yayınlanır. Gerçek kullanıcı profilin hiçbir şekilde gösterilmez.
             </p>
@@ -221,7 +218,6 @@ export function CreateConfessionModal({
               className="px-5 py-2 rounded-xl bg-[#0B3A4A] hover:from-indigo-500 hover:to-rose-500 disabled:opacity-50 text-[#fff] font-bold transition  flex items-center gap-1.5"
             >
               <span>{busy ? "Paylaşılıyor..." : "İtirafı Paylaş"}</span>
-              <span>🤫</span>
             </button>
           </div>
         </form>

@@ -38,7 +38,7 @@ export function GuestWelcomeBanner({
         </p>
 
         {/* Sade Minimalist Gri Haplar */}
-        <div className="flex items-center gap-2 flex-wrap pt-1 text-[11px] text-slate-400">
+        <div className="flex items-center gap-2 flex-wrap pt-1 text-xs text-slate-400">
           <span className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">Mekan Rehberi</span>
           <span className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">Gece İtirafları</span>
           <span className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">Okeye 4.</span>

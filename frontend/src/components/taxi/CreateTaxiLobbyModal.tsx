@@ -87,7 +87,7 @@ export function CreateTaxiLobbyModal({
         <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
           <div>
             <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <span>🚖</span> Ortak Taksi Lobisi Aç
+               Ortak Taksi Lobisi Aç
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               Uzak mesafelerde masrafı bölüşmek için diğer SinopCepte üyelerini davet et.
@@ -112,7 +112,7 @@ export function CreateTaxiLobbyModal({
           {/* Kalkış Noktası */}
           <div className="space-y-1.5">
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-              📍 Kalkış Noktası
+               Kalkış Noktası
             </label>
             <select
               value={departurePoint}
@@ -124,9 +124,9 @@ export function CreateTaxiLobbyModal({
                   {p}
                 </option>
               ))}
-              <option value="custom">✏️ Farklı bir yer yaz...</option>
+              <option value="custom"> Farklı bir yer yaz...</option>
             </select>
-            {departurePoint === "custom" && (
+            {departurePoint === "custom"&& (
               <input
                 type="text"
                 value={customDeparture}
@@ -141,7 +141,7 @@ export function CreateTaxiLobbyModal({
           {/* Varış Noktası (Hedef) */}
           <div className="space-y-1.5">
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-              🏁 Varış Yeri (Hedef)
+               Varış Yeri (Hedef)
             </label>
             <select
               value={destination}
@@ -153,9 +153,9 @@ export function CreateTaxiLobbyModal({
                   {d}
                 </option>
               ))}
-              <option value="custom">✏️ Farklı bir yer yaz...</option>
+              <option value="custom"> Farklı bir yer yaz...</option>
             </select>
-            {destination === "custom" && (
+            {destination === "custom"&& (
               <input
                 type="text"
                 value={customDestination}
@@ -171,7 +171,7 @@ export function CreateTaxiLobbyModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                ⏰ Kalkış Saati / Günü
+                 Kalkış Saati / Günü
               </label>
               <input
                 type="text"
@@ -185,7 +185,7 @@ export function CreateTaxiLobbyModal({
 
             <div className="space-y-1.5">
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                👥 Toplam Koltuk Sayısı
+                 Toplam Koltuk Sayısı
               </label>
               <select
                 value={totalSeats}
@@ -205,7 +205,7 @@ export function CreateTaxiLobbyModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                💰 Tahmini Taksimetre Ücreti
+                 Tahmini Taksimetre Ücreti
               </label>
               <input
                 type="text"
@@ -218,7 +218,7 @@ export function CreateTaxiLobbyModal({
 
             <div className="space-y-1.5">
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                📞 İletişim Telefonu (WhatsApp)
+                 İletişim Telefonu (WhatsApp)
               </label>
               <input
                 type="text"
@@ -233,7 +233,7 @@ export function CreateTaxiLobbyModal({
           {/* Not / Açıklama */}
           <div className="space-y-1.5">
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-              📝 Not &amp; Bagaj Bilgisi (İsteğe bağlı)
+               Not &amp; Bagaj Bilgisi (İsteğe bağlı)
             </label>
             <textarea
               value={note}
@@ -255,9 +255,9 @@ export function CreateTaxiLobbyModal({
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs   disabled:opacity-50 transition"
+              className="px-5 py-2 rounded-xl hover: font-bold text-xs disabled:opacity-50 transition bg-[#0B3A4A] hover:bg-[#0E4A5E] text-[#fff]"
             >
-              {submitting ? "Oluşturuluyor..." : "Lobiyi Başlat 🚖"}
+              {submitting ? "Oluşturuluyor..." : "Lobiyi Başlat "}
             </button>
           </div>
         </form>

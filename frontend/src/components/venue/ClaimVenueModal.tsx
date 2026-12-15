@@ -27,7 +27,7 @@ export function ClaimVenueModal({
   if (!isOpen) return null;
 
   const digits = (v: string) => v.replace(/\D/g, "").replace(/^(90|0)/, "");
-  const sameAsVenue = phone.trim() !== "" && !!profile.phone && digits(phone) === digits(profile.phone);
+  const sameAsVenue = phone.trim() !== ""&& !!profile.phone && digits(phone) === digits(profile.phone);
 
   const handleHandle = (currentUser?.handle || currentUser?.username || "").replace(/^@/, "");
 
@@ -53,12 +53,11 @@ export function ClaimVenueModal({
       <div className="relative w-full max-w-md bg-[#EAF2F5] border border-amber-500/40 rounded-3xl p-5 sm:p-6  text-slate-100 max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2.5">
-            <span className="text-2xl">🏪</span>
             <div>
               <h3 className="text-base sm:text-lg font-black text-white font-display">
                 Mekan Sahipliği Talebi
               </h3>
-              <p className="text-[11px] text-amber-300 tabular-nums truncate max-w-xs">
+              <p className="text-xs text-amber-300 tabular-nums truncate max-w-xs">
                 {profile.title}
               </p>
             </div>
@@ -74,7 +73,7 @@ export function ClaimVenueModal({
         {!handleHandle ? (
           <div className="py-6 text-center space-y-4">
             <div className="w-16 h-16 rounded-3xl bg-amber-500/20 border border-amber-500/40 text-amber-400 text-3xl flex items-center justify-center mx-auto">
-              🔒
+              
             </div>
             <div>
               <h4 className="text-base font-black text-white">
@@ -104,7 +103,7 @@ export function ClaimVenueModal({
         ) : submitted ? (
           <div className="py-6 text-center space-y-4">
             <div className="w-16 h-16 rounded-3xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-3xl flex items-center justify-center mx-auto animate-bounce">
-              🎉
+              
             </div>
             <div>
               <h4 className="text-base font-black text-white">
@@ -117,7 +116,7 @@ export function ClaimVenueModal({
             <button
               type="button"
               onClick={onClose}
-              className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-[#fff] font-bold transition text-xs"
+              className="w-full py-3 rounded-xl hover: font-bold transition text-xs border border-[#0B3A4A]/30 bg-[#FFFFFF] text-[#0B3A4A] hover:bg-[#E8F0F3]"
             >
               Tamamdır, Teşekkürler
             </button>
@@ -125,8 +124,8 @@ export function ClaimVenueModal({
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
             <div className="p-3 rounded-2xl bg-amber-950/30 border border-amber-500/30 text-amber-200">
-              <p className="font-bold">👑 Mekan Patronu Ayrıcalıkları:</p>
-              <ul className="list-disc list-inside mt-1 space-y-0.5 text-[11px] text-amber-300/90">
+              <p className="font-bold"> Mekan Patronu Ayrıcalıkları:</p>
+              <ul className="list-disc list-inside mt-1 space-y-0.5 text-xs text-amber-300/90">
                 <li>Mekan menüsünü ve fiyatlarını dilediğiniz gibi güncelleyin.</li>
                 <li>Fotoğraf galerisi ekleyin veya düzenleyin.</li>
                 <li>Mekanınızda gerçekleşecek etkinlikleri duyurun.</li>
@@ -134,17 +133,17 @@ export function ClaimVenueModal({
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-slate-300 mb-1">
                 Başvuran Kullanıcı
               </label>
               <div className="p-2.5 rounded-xl bg-[#F4F8FA] border border-slate-800 text-white tabular-nums font-bold flex items-center justify-between">
                 <span>@{handleHandle}</span>
-                <span className="text-[10px] text-emerald-400 font-sans">✓ Oturum Açık</span>
+                <span className="text-xs text-emerald-400 font-sans">✓ Oturum Açık</span>
               </div>
             </div>
 
             <div>
-              <label htmlFor="claim-phone" className="block text-[11px] font-bold text-slate-300 mb-1">
+              <label htmlFor="claim-phone" className="block text-xs font-bold text-slate-300 mb-1">
                 İletişim / Teyit Telefon Numarası
               </label>
               <input
@@ -159,18 +158,18 @@ export function ClaimVenueModal({
                 className="w-full p-2.5 rounded-xl bg-[#F4F8FA] border border-slate-800 text-white focus:border-amber-500 focus:outline-hidden"
                 required
               />
-              <p id="claim-phone-hint" className="mt-1 text-[11px] text-slate-400">
+              <p id="claim-phone-hint" className="mt-1 text-xs text-slate-400">
                 Sana ulaşabileceğimiz kendi numaran
               </p>
               {sameAsVenue && (
-                <p role="alert" className="mt-1 text-[11px] font-semibold text-amber-700">
+                <p role="alert" className="mt-1 text-xs font-semibold text-amber-700">
                   Bu, mekanın kayıtlı numarası. Teyit için seni arayabileceğimiz kendi numaranı yaz.
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-slate-300 mb-1">
                 İşletme Bilgisi / Yönetici Notu
               </label>
               <textarea
@@ -195,7 +194,7 @@ export function ClaimVenueModal({
                 type="submit"
                 className="flex-2 py-3 px-4 rounded-xl bg-[#0B3A4A] hover:opacity-95 text-[#fff] font-black   transition flex items-center justify-center gap-1.5"
               >
-                <span>🏪 Patron Yetkisi İste</span>
+                <span> Patron Yetkisi İste</span>
               </button>
             </div>
           </form>

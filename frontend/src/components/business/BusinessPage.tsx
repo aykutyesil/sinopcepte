@@ -66,7 +66,7 @@ export function BusinessPage() {
       setState("idle");
       if (err instanceof ApiError && err.status === 429) {
         setError("Çok fazla başvuru gönderildi. Biraz sonra tekrar dene.");
-      } else if (err instanceof ApiError && err.body && typeof err.body === "object" && "message" in err.body) {
+      } else if (err instanceof ApiError && err.body && typeof err.body === "object"&& "message" in err.body) {
         setError(String((err.body as { message: unknown }).message));
       } else {
         setError("Gönderilemedi. Bağlantını kontrol edip tekrar dene.");
@@ -190,7 +190,7 @@ export function BusinessPage() {
                 >
                   {state === "sending" ? "Gönderiliyor..." : "Başvuruyu gönder"}
                 </button>
-                <p className="text-[11px] leading-relaxed text-[#4F6F7C]">
+                <p className="text-xs leading-relaxed text-[#4F6F7C]">
                   Bilgilerin yalnızca seninle iletişim için kullanılır.{" "}
                   <Link href="/kvkk" className="underline">
                     KVKK aydınlatma metni

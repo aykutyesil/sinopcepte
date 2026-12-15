@@ -119,7 +119,7 @@ function ResetPasswordContent() {
       ) : !tokenValid ? (
         <div className="space-y-4">
           <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs leading-relaxed">
-            <span className="font-bold block mb-1">⚠️ Bağlantı Geçersiz</span>
+            <span className="font-bold block mb-1"> Bağlantı Geçersiz</span>
             {tokenError}
           </div>
           <Link
@@ -132,7 +132,7 @@ function ResetPasswordContent() {
       ) : success ? (
         <div className="space-y-4 text-center">
           <div className="w-14 h-14 mx-auto rounded-full bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700 flex items-center justify-center text-2xl">
-            ✅
+            
           </div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">
             Şifreniz Başarıyla Değiştirildi!
@@ -168,7 +168,7 @@ function ResetPasswordContent() {
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 text-sm select-none"
               >
-                {showPassword ? "👁️" : "🙈"}
+                {showPassword ? "" : ""}
               </button>
             </div>
           </div>

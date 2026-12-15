@@ -79,19 +79,19 @@ export function CampusCard({
       {/* Üst Kısım: Fakülte, Bölüm & Sınav Türü */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-1.5 flex-wrap min-w-0">
-          <span className="text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80 truncate">
+          <span className="text-xs sm:text-xs font-bold px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80 truncate">
             {note.faculty}
           </span>
-          <span className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate">
+          <span className="text-xs sm:text-xs text-slate-500 dark:text-slate-400 font-medium truncate">
             • {note.department}
           </span>
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className={`text-[10px] tabular-nums font-bold px-2 py-0.5 rounded-md border ${badgeColor}`}>
+          <span className={`text-xs tabular-nums font-bold px-2 py-0.5 rounded-md border ${badgeColor}`}>
             {note.examType}
           </span>
-          <span className="text-[10px] tabular-nums text-slate-500 dark:text-slate-400">
+          <span className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
             {note.term}
           </span>
         </div>
@@ -122,12 +122,11 @@ export function CampusCard({
       {/* Dosya Bilgisi & İndir Kutusu */}
       <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className="text-xl shrink-0">📄</span>
           <div className="min-w-0">
             <span className="block text-xs font-bold text-slate-800 dark:text-slate-200 truncate tabular-nums">
               {note.fileName}
             </span>
-            <span className="text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
+            <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
               {note.fileSize} • {downloads} indirme
             </span>
           </div>
@@ -139,7 +138,6 @@ export function CampusCard({
           className="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-cyan-600 dark:hover:bg-cyan-500 font-bold text-xs transition flex items-center gap-1.5 shrink-0 "
         >
           <span>İndir / Aç</span>
-          <span>↗</span>
         </button>
       </div>
 
@@ -151,11 +149,10 @@ export function CampusCard({
             className="flex items-center gap-1.5 hover:underline group min-w-0"
             title={`@${note.authorHandle} profilini görüntüle`}
           >
-            <span className="text-sm shrink-0">🎓</span>
             <span className="font-semibold text-slate-800 dark:text-slate-200 truncate group-hover:text-cyan-600 dark:group-hover:text-cyan-400">
               {note.authorName}
             </span>
-            <span className="text-[10px] text-slate-400 tabular-nums hidden xs:inline truncate">
+            <span className="text-xs text-slate-400 tabular-nums hidden xs:inline truncate">
               @{note.authorHandle}
             </span>
           </Link>
@@ -173,7 +170,7 @@ export function CampusCard({
             }`}
             title={liked ? "Teşekkürü Geri Al" : "Faydalı Buldum / Teşekkür Et"}
           >
-            <span>{liked ? "❤️" : "🤍"}</span>
+            <span>{liked ? "" : ""}</span>
             <span>{likes}</span>
           </button>
 

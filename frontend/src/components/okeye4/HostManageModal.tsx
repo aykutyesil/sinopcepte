@@ -29,9 +29,9 @@ export function HostManageModal({
       if (accept && targetReq) {
         addNotification({
           type: "match",
-          title: "Katılımcıyı Masaya Kabul Ettin! 🎉",
+          title: "Katılımcıyı Masaya Kabul Ettin! ",
           message: `@${targetReq.user.handle} masana katıldı. WhatsApp bağlantısı hazır.`,
-          icon: "🎉",
+          icon: "",
           badge: "Kabul",
           actionUrl: "okeye4",
         });
@@ -49,12 +49,11 @@ export function HostManageModal({
         {/* Header */}
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2">
-            <span className="text-xl">👑</span>
             <div>
               <h3 className="text-base font-black text-white font-display">
                 Masa & Aday Yönetimi
               </h3>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-xs text-slate-400">
                 Gelen katılım taleplerini onayla veya yönet
               </p>
             </div>
@@ -72,13 +71,13 @@ export function HostManageModal({
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-white truncate">{lobby.title}</span>
             <span
-              className={`text-[10px] tabular-nums font-bold px-2 py-0.5 rounded-full ${
+              className={`text-xs tabular-nums font-bold px-2 py-0.5 rounded-full ${
                 lobby.status === "filled"
                   ? "bg-purple-500/20 text-purple-300 border border-purple-500/40"
                   : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
               }`}
             >
-              {lobby.status === "filled" ? "🎉 MASA DOLDU" : `🟢 ${lobby.neededCount} KİŞİ ARANIYOR`}
+              {lobby.status === "filled" ? "MASA DOLDU" : ` ${lobby.neededCount} KİŞİ ARANIYOR`}
             </span>
           </div>
 
@@ -105,7 +104,7 @@ export function HostManageModal({
               Başvuran Adaylar ({lobby.requests.length})
             </h4>
             {pendingRequests.length > 0 && (
-              <span className="text-[10px] font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">
+              <span className="text-xs font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">
                 {pendingRequests.length} Yeni İstek
               </span>
             )}
@@ -114,7 +113,7 @@ export function HostManageModal({
           {lobby.requests.length === 0 ? (
             <div className="p-8 text-center bg-[#F4F8FA] rounded-2xl border border-slate-800/80 text-slate-500 text-xs">
               Henüz bu masaya katılım talebi gelmedi.
-              <p className="text-[11px] text-slate-600 mt-1">
+              <p className="text-xs text-slate-600 mt-1">
                 İlanın akışta aktif, kullanıcılar &quot;Gelebilir miyim?&quot; dedikçe burada görünecek.
               </p>
             </div>
@@ -143,7 +142,7 @@ export function HostManageModal({
                           className="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-lg shrink-0 hover:scale-105 transition"
                           title={`@${req.user.handle} profilini gör`}
                         >
-                          {req.user.avatar || "👤"}
+                          {req.user.avatar || ""}
                         </Link>
                         <div>
                           <div className="flex items-center gap-2">
@@ -155,7 +154,7 @@ export function HostManageModal({
                             </Link>
                             <Link
                               href={`/u/${req.user.handle}`}
-                              className="text-[11px] text-rose-400 tabular-nums hover:underline"
+                              className="text-xs text-rose-400 tabular-nums hover:underline"
                             >
                               @{req.user.handle}
                             </Link>
@@ -168,18 +167,18 @@ export function HostManageModal({
 
                       <div className="shrink-0 text-right">
                         {isAccepted && (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                             ✓ Masaya Kabul Edildi
                           </span>
                         )}
                         {isRejected && (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">
+                          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">
                             Pas Geçildi
                           </span>
                         )}
                         {isPending && (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
-                            ⏳ Yanıt Bekliyor
+                          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                             Yanıt Bekliyor
                           </span>
                         )}
                       </div>
@@ -188,7 +187,7 @@ export function HostManageModal({
                     {/* İletişim & Aksiyonlar */}
                     {isAccepted ? (
                       <div className="mt-3 pt-2.5 border-t border-emerald-500/20 flex items-center justify-between gap-2 text-xs">
-                        <span className="text-[11px] text-emerald-400 font-medium">
+                        <span className="text-xs text-emerald-400 font-medium">
                           İletişim Köprüsü Açıldı:
                         </span>
                         <div className="flex items-center gap-2">
@@ -199,17 +198,17 @@ export function HostManageModal({
                               )}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-[#fff] font-bold text-[11px] transition flex items-center gap-1"
+                              className="px-2.5 py-1 rounded-lg hover: font-bold text-xs transition flex items-center gap-1 border border-[#0B3A4A]/30 bg-[#FFFFFF] text-[#0B3A4A] hover:bg-[#E8F0F3]"
                             >
-                              <span>💬 WhatsApp</span>
+                              <span> WhatsApp</span>
                             </a>
                           )}
                           {req.user.phone && (
                             <a
                               href={`tel:${req.user.phone}`}
-                              className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-[11px] transition flex items-center gap-1"
+                              className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition flex items-center gap-1"
                             >
-                              <span>📞 Ara ({req.user.phone})</span>
+                              <span> Ara ({req.user.phone})</span>
                             </a>
                           )}
                         </div>
@@ -226,9 +225,9 @@ export function HostManageModal({
                         <button
                           type="button"
                           onClick={() => handleAction(req.id, true)}
-                          className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-[#fff] text-xs font-bold transition flex items-center gap-1.5 "
+                          className="px-4 py-1.5 rounded-xl hover: text-xs font-bold transition flex items-center gap-1.5 border border-[#0B3A4A]/30 bg-[#FFFFFF] text-[#0B3A4A] hover:bg-[#E8F0F3]"
                         >
-                          <span>✅ Kabul Et / Masaya Çağır</span>
+                          <span> Kabul Et / Masaya Çağır</span>
                         </button>
                       </div>
                     ) : null}

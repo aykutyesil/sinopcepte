@@ -125,10 +125,9 @@ function OwnedVenuesSection({ handle }: { handle: string }) {
   return (
     <section className={CARD}>
       <div className="flex items-center gap-2 mb-3">
-        <span className="text-xl">🏪</span>
         <div>
           <h2 className="text-base font-black text-white font-display">Patronu Olduğunuz Mekanlar ({venues.length})</h2>
-          <p className="text-[11px] text-amber-300 tabular-nums">Menü, fotoğraf ve etkinlikleri yönetme yetkiniz var</p>
+          <p className="text-xs text-amber-300 tabular-nums">Menü, fotoğraf ve etkinlikleri yönetme yetkiniz var</p>
         </div>
       </div>
       <div className="space-y-2.5">
@@ -140,17 +139,17 @@ function OwnedVenuesSection({ handle }: { handle: string }) {
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <span className="text-sm font-bold text-white truncate">{v.title}</span>
-                <span className="text-[10px] tabular-nums text-cyan-400 font-bold bg-cyan-950/60 px-2 py-0.5 rounded-full border border-cyan-500/30">
+                <span className="text-xs tabular-nums text-cyan-400 font-bold bg-cyan-950/60 px-2 py-0.5 rounded-full border border-cyan-500/30">
                   {v.badge}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 truncate mt-1">📍 {v.location}</p>
+              <p className="text-xs text-slate-400 truncate mt-1"> {v.location}</p>
             </div>
             <Link
               href={`/mekan/${v.itemId}`}
               className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition self-start sm:self-auto shrink-0  flex items-center gap-1.5"
             >
-              <span>⚙️ Mekanı Yönet & Düzenle</span>
+              <span> Mekanı Yönet & Düzenle</span>
               <span>→</span>
             </Link>
           </div>
@@ -187,7 +186,7 @@ function ProfileHeader({ profile, admin }: { profile: OwnProfile; admin: boolean
           <h1 className="text-xl font-black text-white font-display truncate">@{profile.handle}</h1>
           {joined && <p className="text-xs text-slate-400 mt-0.5">{joined} tarihinde katıldı</p>}
           {admin && (
-            <span className="inline-block mt-1 text-[10px] tabular-nums font-bold px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300 border border-rose-500/30">
+            <span className="inline-block mt-1 text-xs tabular-nums font-bold px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300 border border-rose-500/30">
               YÖNETİCİ
             </span>
           )}
@@ -306,7 +305,7 @@ function ProfileForm({
             className={`${INPUT} resize-y ${errors.bio ? INPUT_ERROR : ""}`}
             disabled={busy}
           />
-          <p id="bioCount" className={`mt-1 text-[11px] text-right tabular-nums ${count > BIO_MAX ? "text-rose-400" : "text-slate-500"}`}>
+          <p id="bioCount" className={`mt-1 text-xs text-right tabular-nums ${count > BIO_MAX ? "text-rose-400" : "text-slate-500"}`}>
             {count}/{BIO_MAX}
           </p>
           <FieldError id="bioErr" message={errors.bio} />
@@ -332,7 +331,7 @@ function ProfileForm({
               disabled={busy}
             />
           </div>
-          <p id="instagramHint" className="mt-1 text-[11px] text-slate-500">
+          <p id="instagramHint" className="mt-1 text-xs text-slate-500">
             Bağlantı değil, yalnız kullanıcı adı. Boş bırakırsan profilinde görünmez.
           </p>
           <FieldError id="instagramErr" message={errors.instagram} />
@@ -343,8 +342,8 @@ function ProfileForm({
           <div role="radiogroup" aria-label="Check-in görünürlüğü" className="grid grid-cols-1 xs:grid-cols-2 gap-2">
             {(
               [
-                { v: "PUBLIC", t: "🌍 Herkese açık", d: "Check-in'lerin profilinde ve listelerde görünür." },
-                { v: "HIDDEN", t: "🙈 Gizli", d: "Check-in'lerin başkalarına gösterilmez." },
+                { v: "PUBLIC", t: "Herkese açık", d: "Check-in'lerin profilinde ve listelerde görünür." },
+                { v: "HIDDEN", t: "Gizli", d: "Check-in'lerin başkalarına gösterilmez." },
               ] as const
             ).map((o) => (
               <label
@@ -363,7 +362,7 @@ function ProfileForm({
                   disabled={busy}
                 />
                 <span className="block text-xs font-bold text-white">Check-in: {o.t}</span>
-                <span className="block text-[11px] text-slate-400 mt-0.5">{o.d}</span>
+                <span className="block text-xs text-slate-400 mt-0.5">{o.d}</span>
               </label>
             ))}
           </div>
@@ -378,7 +377,7 @@ function ProfileForm({
             />
             <span>
               <span className="font-bold text-white">Anonim mod</span>
-              <span className="block text-[11px] text-slate-400">Paylaşımlarında rumuzun yerine anonim görün.</span>
+              <span className="block text-xs text-slate-400">Paylaşımlarında rumuzun yerine anonim görün.</span>
             </span>
           </label>
           <FieldError id="anonErr" message={errors.anonymousMode} />
@@ -590,7 +589,7 @@ function DeleteSection({
       ) : (
         <form onSubmit={submit} className="space-y-4" noValidate>
           <div className="text-xs text-rose-200 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2.5 space-y-1">
-            <p className="font-bold">⚠️ Bu işlem geri alınamaz.</p>
+            <p className="font-bold"> Bu işlem geri alınamaz.</p>
             <p>Hesabın ve profil bilgilerin kalıcı olarak silinir, oturumun kapanır. Aynı rumuzu geri almak mümkün olmayabilir.</p>
           </div>
           <div>

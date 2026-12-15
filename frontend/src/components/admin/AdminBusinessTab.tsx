@@ -62,7 +62,7 @@ export function AdminBusinessTab() {
             <li key={l.id} className="space-y-2 p-3 rounded-xl bg-slate-900/80 border border-slate-800">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="text-sm font-bold text-white">{l.venueName}</p>
-                <span className="text-[10px] text-slate-500">{new Date(l.createdAt).toLocaleString("tr-TR")}</span>
+                <span className="text-xs text-slate-500">{new Date(l.createdAt).toLocaleString("tr-TR")}</span>
               </div>
               <p className="text-xs text-slate-300">
                 {l.contactName} ·{" "}
@@ -87,7 +87,7 @@ export function AdminBusinessTab() {
                     type="button"
                     disabled={busy === l.id || l.status === s.value}
                     onClick={() => change(l.id, s.value)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold transition ${
                       l.status === s.value ? s.cls : "bg-slate-800 text-slate-400 hover:bg-slate-700"
                     } disabled:cursor-default`}
                   >

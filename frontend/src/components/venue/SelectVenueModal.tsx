@@ -59,7 +59,6 @@ export function SelectVenueModal({
         {/* Modal Başlığı */}
         <div className="mb-4 pr-8">
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xl">📍</span>
             <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white font-display">
               Şu An Hangi Mekandasın?
             </h3>
@@ -75,7 +74,7 @@ export function SelectVenueModal({
             <span className="truncate">
               Şu an <strong>{myCheckIn.venueName}</strong> mekanındasın ({formatTimeAtVenue(myCheckIn.timestamp)}).
             </span>
-            <span className="text-[10px] text-cyan-700 dark:text-cyan-400 tabular-nums font-bold shrink-0 ml-2">Aktif</span>
+            <span className="text-xs text-cyan-700 dark:text-cyan-400 tabular-nums font-bold shrink-0 ml-2">Aktif</span>
           </div>
         )}
 
@@ -104,7 +103,6 @@ export function SelectVenueModal({
         <div className="flex-1 overflow-y-auto space-y-2 pr-1 no-scrollbar">
           {filteredVenues.length === 0 ? (
             <div className="py-10 text-center text-slate-500 dark:text-slate-400 text-xs">
-              <span className="text-2xl block mb-2">🔍</span>
               &quot;{search}&quot; ile eşleşen bir mekan bulunamadı.
             </div>
           ) : (
@@ -129,23 +127,23 @@ export function SelectVenueModal({
                         {venue.title}
                       </span>
                       {venue.badge && (
-                        <span className="text-[9px] tabular-nums px-1.5 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300/60 dark:border-slate-700/60 shrink-0">
+                        <span className="text-xs tabular-nums px-1.5 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300/60 dark:border-slate-700/60 shrink-0">
                           {venue.badge}
                         </span>
                       )}
                       {isHere && (
-                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/40 shrink-0">
+                        <span className="text-xs font-bold px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/40 shrink-0">
                           Buradasın ({formatTimeAtVenue(myCheckIn!.timestamp)})
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                    <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                       <span className="truncate">{venue.location}</span>
                       {activeCount > 0 ? (
                         <>
                           <span className="text-slate-400 dark:text-slate-600">•</span>
                           <span className="text-emerald-600 dark:text-emerald-400 font-semibold shrink-0">
-                            🟢 {activeCount} kişi burada
+                             {activeCount} kişi burada
                           </span>
                         </>
                       ) : (

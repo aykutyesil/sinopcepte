@@ -51,7 +51,7 @@ export function EditVenueModal({
   const handleAddMenuItem = () => {
     if (!newMenuName.trim() || !newMenuPrice.trim()) return;
     const item: MenuItem = {
-      id: "menu-" + Date.now(),
+      id: "menu-"+ Date.now(),
       category: newMenuCat.trim() || "Diğer",
       name: newMenuName.trim(),
       price: newMenuPrice.trim(),
@@ -90,12 +90,11 @@ export function EditVenueModal({
       <div className="relative w-full max-w-xl bg-[#EAF2F5] border border-amber-500/40 rounded-3xl p-5 sm:p-6  text-slate-100 max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2.5">
-            <span className="text-2xl">⚙️</span>
             <div>
               <h3 className="text-base sm:text-lg font-black text-white font-display">
                 Mekan Profilini Düzenle
               </h3>
-              <p className="text-[11px] text-amber-300 tabular-nums">
+              <p className="text-xs text-amber-300 tabular-nums">
                 {profile.title} • Patron Yetkisi
               </p>
             </div>
@@ -117,7 +116,7 @@ export function EditVenueModal({
               activeTab === "info" ? "bg-amber-500 text-slate-950 " : "text-slate-400 hover:text-white"
             }`}
           >
-            🏢 Temel Bilgiler
+             Temel Bilgiler
           </button>
           <button
             type="button"
@@ -126,7 +125,7 @@ export function EditVenueModal({
               activeTab === "photos" ? "bg-amber-500 text-slate-950 " : "text-slate-400 hover:text-white"
             }`}
           >
-            📸 Fotoğraflar ({photos.length})
+             Fotoğraflar ({photos.length})
           </button>
           <button
             type="button"
@@ -135,15 +134,15 @@ export function EditVenueModal({
               activeTab === "menu" ? "bg-amber-500 text-slate-950 " : "text-slate-400 hover:text-white"
             }`}
           >
-            🍽️ Menü ({menu.length})
+             Menü ({menu.length})
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4 text-xs">
-          {activeTab === "info" && (
+          {activeTab === "info"&& (
             <div className="space-y-3">
               <div>
-                <label className="block text-[11px] font-bold text-slate-300 mb-1">Mekan Başlığı</label>
+                <label className="block text-xs font-bold text-slate-300 mb-1">Mekan Başlığı</label>
                 <input
                   type="text"
                   value={title}
@@ -155,7 +154,7 @@ export function EditVenueModal({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-300 mb-1">Kategori / Rozet</label>
+                  <label className="block text-xs font-bold text-slate-300 mb-1">Kategori / Rozet</label>
                   <input
                     type="text"
                     value={badge}
@@ -164,7 +163,7 @@ export function EditVenueModal({
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-300 mb-1">Açık Adres / Konum</label>
+                  <label className="block text-xs font-bold text-slate-300 mb-1">Açık Adres / Konum</label>
                   <input
                     type="text"
                     value={location}
@@ -178,7 +177,7 @@ export function EditVenueModal({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-300 mb-1">Telefon Numarası</label>
+                  <label className="block text-xs font-bold text-slate-300 mb-1">Telefon Numarası</label>
                   <input
                     type="text"
                     value={phone}
@@ -188,7 +187,7 @@ export function EditVenueModal({
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-300 mb-1">WhatsApp Sipariş / Rezerve</label>
+                  <label className="block text-xs font-bold text-slate-300 mb-1">WhatsApp Sipariş / Rezerve</label>
                   <input
                     type="text"
                     value={wa}
@@ -200,7 +199,7 @@ export function EditVenueModal({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-300 mb-1">Google Maps / Harita Linki</label>
+                <label className="block text-xs font-bold text-slate-300 mb-1">Google Maps / Harita Linki</label>
                 <input
                   type="text"
                   value={mapUrl}
@@ -211,7 +210,7 @@ export function EditVenueModal({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-300 mb-1">Mekan Açıklaması & Konsepti</label>
+                <label className="block text-xs font-bold text-slate-300 mb-1">Mekan Açıklaması & Konsepti</label>
                 <textarea
                   value={desc}
                   onChange={(e) => setDesc(e.target.value)}
@@ -222,7 +221,7 @@ export function EditVenueModal({
             </div>
           )}
 
-          {activeTab === "photos" && (
+          {activeTab === "photos"&& (
             <div className="space-y-3">
               <div className="flex gap-2">
                 <input
@@ -235,7 +234,7 @@ export function EditVenueModal({
                 <button
                   type="button"
                   onClick={handleAddPhoto}
-                  className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition"
+                  className="px-4 py-2.5 rounded-xl font-bold transition bg-[#0B3A4A] hover:bg-[#0E4A5E] text-[#fff]"
                 >
                   + Ekle
                 </button>
@@ -259,7 +258,7 @@ export function EditVenueModal({
             </div>
           )}
 
-          {activeTab === "menu" && (
+          {activeTab === "menu"&& (
             <div className="space-y-3">
               <div className="p-3 rounded-2xl bg-[#F4F8FA] border border-slate-800 space-y-2">
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -296,7 +295,7 @@ export function EditVenueModal({
                   <button
                     type="button"
                     onClick={handleAddMenuItem}
-                    className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition text-xs shrink-0"
+                    className="px-3.5 py-2 rounded-xl font-bold transition text-xs shrink-0 bg-[#0B3A4A] hover:bg-[#0E4A5E] text-[#fff]"
                   >
                     + Ürünü Ekle
                   </button>
@@ -311,13 +310,13 @@ export function EditVenueModal({
                   >
                     <div className="min-w-0 flex-1 pr-2">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] tabular-nums text-amber-400 font-bold bg-amber-500/10 px-1.5 py-0.5 rounded">
+                        <span className="text-xs tabular-nums text-amber-400 font-bold bg-amber-500/10 px-1.5 py-0.5 rounded">
                           {m.category}
                         </span>
                         <span className="font-bold text-white truncate">{m.name}</span>
                         <span className="text-emerald-400 tabular-nums font-bold shrink-0">{m.price}</span>
                       </div>
-                      {m.desc && <p className="text-[11px] text-slate-400 truncate mt-0.5">{m.desc}</p>}
+                      {m.desc && <p className="text-xs text-slate-400 truncate mt-0.5">{m.desc}</p>}
                     </div>
                     <button
                       type="button"
@@ -344,7 +343,7 @@ export function EditVenueModal({
               type="submit"
               className="flex-2 py-3 px-4 rounded-xl bg-[#0B3A4A] hover:opacity-95 text-[#fff] font-black   transition"
             >
-              💾 Değişiklikleri Kaydet
+               Değişiklikleri Kaydet
             </button>
           </div>
         </form>

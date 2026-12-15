@@ -1,6 +1,6 @@
 ﻿"use client";
 
-// Legacy "ADMIN FLOATING BAR" (index.html:315-321). Metin kaynaktaki gibi "SinopCepte Yönetici Modu".
+// Legacy "ADMIN FLOATING BAR"(index.html:315-321). Metin kaynaktaki gibi "SinopCepte Yönetici Modu".
 
 export function AdminFloatingBar({ onPanel, onLogout }: { onPanel: () => void; onLogout: () => void }) {
   return (

@@ -152,31 +152,31 @@ export function ConfessionCard({
                 {confession.aliasName}
               </span>
               {confession.isMine && (
-                <span className="text-[10px] tabular-nums font-bold px-1.5 py-0.2 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                <span className="text-xs tabular-nums font-bold px-1.5 py-0.2 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/30">
                   Senin İtirafın
                 </span>
               )}
               {isAdmin && confession.realAuthorHandle && (
                 <Link
                   href={`/u/${confession.realAuthorHandle}`}
-                  className="text-[10px] tabular-nums font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 transition flex items-center gap-1 "
+                  className="text-xs tabular-nums font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 transition flex items-center gap-1 "
                   title="Admin Özel Görünümü: Gerçek Yazar"
                 >
                   <span>👁️</span>
                   <span>Gerçek: @{confession.realAuthorHandle}</span>
                   {confession.realAuthorPhone && (
-                    <span className="text-[9px] text-emerald-400">({confession.realAuthorPhone})</span>
+                    <span className="text-xs text-emerald-400">({confession.realAuthorPhone})</span>
                   )}
                 </Link>
               )}
             </div>
             <div className="flex items-center gap-2 mt-0.5">
-              <span className="text-[11px] text-slate-400 tabular-nums">{timeFormatted}</span>
+              <span className="text-xs text-slate-400 tabular-nums">{timeFormatted}</span>
               <span className="text-slate-600">•</span>
               <span
-                className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${categoryInfo.badgeClass}`}
+                className={`text-xs font-bold px-2 py-0.5 rounded-full border ${categoryInfo.badgeClass}`}
               >
-                {categoryInfo.icon} {categoryInfo.label}
+                {categoryInfo.label}
               </span>
             </div>
           </div>
@@ -302,7 +302,7 @@ export function ConfessionCard({
         >
           <span>💬</span>
           <span>{confession.comments?.length || 0} Yorum</span>
-          <span className="text-[10px] text-slate-500">
+          <span className="text-xs text-slate-500">
             {expandedComments ? "▲" : "▼"}
           </span>
         </button>
@@ -330,20 +330,20 @@ export function ConfessionCard({
                           className="font-bold text-cyan-400 hover:underline flex items-center gap-1"
                         >
                           <span>@{c.authorHandle}</span>
-                          <span className="text-[10px] text-slate-500">({c.aliasName})</span>
+                          <span className="text-xs text-slate-500">({c.aliasName})</span>
                         </Link>
                       )}
                       {isAdmin && c.realAuthorHandle && c.isAnonymous && (
                         <Link
                           href={`/u/${c.realAuthorHandle}`}
-                          className="text-[9px] tabular-nums font-bold px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:underline"
+                          className="text-xs tabular-nums font-bold px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:underline"
                           title="Admin Görünümü: Yorumun Gerçek Yazarı"
                         >
                           👁️ @{c.realAuthorHandle}
                         </Link>
                       )}
                     </div>
-                    <span className="text-[10px] tabular-nums text-slate-500">
+                    <span className="text-xs tabular-nums text-slate-500">
                       {formatRelativeTime(c.createdAt)}
                     </span>
                   </div>
@@ -377,7 +377,7 @@ export function ConfessionCard({
               </button>
             </div>
 
-            <div className="flex items-center justify-between text-[11px] text-slate-400 px-1">
+            <div className="flex items-center justify-between text-xs text-slate-400 px-1">
               <label className="flex items-center gap-1.5 cursor-pointer select-none">
                 <input
                   type="checkbox"

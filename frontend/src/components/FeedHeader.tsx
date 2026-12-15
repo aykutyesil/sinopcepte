@@ -5,6 +5,9 @@ import type { WeatherNow } from "@/lib/weather";
 import { CityNowStrip } from "./rail/CityNow";
 import { SearchBox } from "./SearchBox";
 
+/** Şehir kutusu (hava, eczane, etkinlik) yalnız mekan ve akışta anlamlı. */
+export const CITY_TABS: ReadonlySet<MainTab> = new Set<MainTab>(["mekan", "sosyal"]);
+
 export type MainTab = "mekan" | "sosyal" | "oyunlar" | "ilanlar" | "kampus" | "taksi" | "dolmus" | "isler";
 
 export const MAIN_TABS: { key: MainTab; label: string }[] = [
@@ -12,10 +15,10 @@ export const MAIN_TABS: { key: MainTab; label: string }[] = [
   { key: "sosyal", label: "Sosyal & İtiraf" },
   { key: "oyunlar", label: "Oyun Masaları" },
   { key: "ilanlar", label: "2. El İlanlar" },
-  { key: "kampus", label: "🎓 SNÜ Notlar" },
-  { key: "taksi", label: "🚖 Ortak Taksi" },
-  { key: "dolmus", label: "🚐 Dolmuş Saatleri" },
-  { key: "isler", label: "💼 İş & Usta" },
+  { key: "kampus", label: "SNÜ Notlar" },
+  { key: "taksi", label: "Ortak Taksi" },
+  { key: "dolmus", label: "Dolmuş Saatleri" },
+  { key: "isler", label: "İş & Usta" },
 ];
 
 const PAGE_TITLES: Record<MainTab, string> = {
@@ -52,8 +55,11 @@ export function FeedHeader({
   return (
     <div className="sticky top-0 z-20 -mx-2.5 xs:-mx-3 sm:-mx-6 mb-4 border-b border-[#D6E4EA] bg-[#F4F8FA]/95 px-2.5 xs:px-3 sm:px-6 pb-3 pt-1 backdrop-blur">
       <h1 className="mb-2.5 font-display text-xl font-bold tracking-tight text-[#0B3A4A]">{PAGE_TITLES[tab]}</h1>
-      <SearchBox query={query} onQuery={onQuery} placeholder={SEARCH_HINTS[tab]} />
-      <CityNowStrip weather={weather} pharmacy={pharmacy} events={events} />
+      {/* Dolmuş ve kampüsün kendi durak/ders araması var; ikinci kutu gösterilmez. */}
+      {tab !== "dolmus" && tab !== "kampus" && (
+        <SearchBox query={query} onQuery={onQuery} placeholder={SEARCH_HINTS[tab]} />
+      )}
+      {CITY_TABS.has(tab) && <CityNowStrip weather={weather} pharmacy={pharmacy} events={events} />}
     </div>
   );
 }

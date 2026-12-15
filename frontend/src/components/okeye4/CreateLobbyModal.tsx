@@ -24,7 +24,7 @@ const PRESET_VENUES = [
   "SNÜ Kampüs Kafeterya",
 ];
 
-const AVATAR_OPTIONS = ["🕊️", "🐟", "🗼", "🏰", "🌊", "😎", "👑", "🎧", "🎸", "☕", "🎲", "👨‍🦱", "👩‍🦰", "🧔"];
+const AVATAR_OPTIONS = ["", "", "", "", "", "", "", "", "", "", "", "", "", ""];
 
 export function CreateLobbyModal({
   isOpen,
@@ -50,7 +50,7 @@ export function CreateLobbyModal({
   // Profil & İlan Sahibi State'leri
   const [hostName, setHostName] = useState("");
   const [hostHandle, setHostHandle] = useState("");
-  const [hostAvatar, setHostAvatar] = useState("😎");
+  const [hostAvatar, setHostAvatar] = useState("");
   const [hostPhone, setHostPhone] = useState("");
   const [loggedInUser, setLoggedInUser] = useState<AuthUser | null>(currentUser ?? null);
 
@@ -126,7 +126,7 @@ export function CreateLobbyModal({
         handle: cleanHandle,
         avatar: hostAvatar,
         phone: cleanPhone,
-        wa: cleanPhone.replace(/\D/g, "") ? (cleanPhone.startsWith("0") ? "9" + cleanPhone.replace(/\D/g, "") : cleanPhone.replace(/\D/g, "")) : undefined,
+        wa: cleanPhone.replace(/\D/g, "") ? (cleanPhone.startsWith("0") ? "9"+ cleanPhone.replace(/\D/g, "") : cleanPhone.replace(/\D/g, "")) : undefined,
       },
       totalCount,
       neededCount,
@@ -137,9 +137,9 @@ export function CreateLobbyModal({
 
     addNotification({
       type: "match",
-      title: "Masa İlanın Yayında! 🀄",
+      title: "Masa İlanın Yayında! ",
       message: `${finalVenue} mekanında ${CATEGORY_INFO[category].label} için ${neededCount} kişi arıyorsun.`,
-      icon: "🀄",
+      icon: "",
       badge: "İlanım",
       actionUrl: "okeye4",
     });
@@ -155,13 +155,13 @@ export function CreateLobbyModal({
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2.5">
             <div className="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-xl">
-              🀄
+              
             </div>
             <div>
               <h3 className="text-base sm:text-lg font-black text-white font-display">
                 Yeni Masa İlanı Aç
               </h3>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-xs text-slate-400">
                 Okeye 4., maç arkadaşı veya kahve yoldaşı bul
               </p>
             </div>
@@ -177,7 +177,7 @@ export function CreateLobbyModal({
         {!loggedInUser ? (
           <div className="py-8 text-center space-y-4">
             <div className="w-16 h-16 rounded-3xl bg-amber-500/20 border border-amber-500/40 text-amber-400 text-3xl flex items-center justify-center mx-auto">
-              🔒
+              
             </div>
             <div>
               <h4 className="text-base font-black text-white">
@@ -208,7 +208,7 @@ export function CreateLobbyModal({
           <form onSubmit={handleSubmit} className="space-y-4 text-xs">
           {/* Kategori Seçimi */}
           <div>
-            <label className="block text-[11px] font-bold text-slate-300   mb-2">
+            <label className="block text-xs font-bold text-slate-300   mb-2">
               Etkinlik / Oyun Türü
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -226,7 +226,6 @@ export function CreateLobbyModal({
                         : "bg-[#F4F8FA] text-slate-300 border-slate-800 hover:border-slate-700"
                     }`}
                   >
-                    <span className="text-base">{info.icon}</span>
                     <span className="truncate">{info.label}</span>
                   </button>
                 );
@@ -236,7 +235,7 @@ export function CreateLobbyModal({
 
           {/* İlan Başlığı */}
           <div>
-            <label className="block text-[11px] font-bold text-slate-300   mb-1">
+            <label className="block text-xs font-bold text-slate-300   mb-1">
               İlan Başlığı
             </label>
             <input
@@ -250,7 +249,7 @@ export function CreateLobbyModal({
 
           {/* Mekan Seçimi */}
           <div>
-            <label className="block text-[11px] font-bold text-slate-300   mb-1.5">
+            <label className="block text-xs font-bold text-slate-300   mb-1.5">
               Mekan / Buluşma Yeri
             </label>
             <div className="flex flex-wrap gap-1.5 mb-2">
@@ -262,7 +261,7 @@ export function CreateLobbyModal({
                     setVenue(v);
                     setCustomVenue("");
                   }}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition ${
+                  className={`px-2.5 py-1 rounded-lg text-xs font-medium transition ${
                     venue === v
                       ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
                       : "bg-slate-800/80 text-slate-400 hover:text-white"
@@ -274,16 +273,16 @@ export function CreateLobbyModal({
               <button
                 type="button"
                 onClick={() => setVenue("Diğer")}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition ${
+                className={`px-2.5 py-1 rounded-lg text-xs font-medium transition ${
                   venue === "Diğer"
                     ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
                     : "bg-slate-800/80 text-slate-400 hover:text-white"
                 }`}
               >
-                ✏️ Başka Bir Yer
+                 Başka Bir Yer
               </button>
             </div>
-            {venue === "Diğer" && (
+            {venue === "Diğer"&& (
               <input
                 type="text"
                 value={customVenue}
@@ -305,7 +304,7 @@ export function CreateLobbyModal({
           {/* Kontenjan ve Süre */}
           <div className="grid grid-cols-3 gap-2">
             <div>
-              <label className="block text-[11px] font-bold text-slate-300   mb-1">
+              <label className="block text-xs font-bold text-slate-300   mb-1">
                 Toplam Masa
               </label>
               <select
@@ -324,7 +323,7 @@ export function CreateLobbyModal({
               </select>
             </div>
             <div>
-              <label className="block text-[11px] font-bold text-slate-300   mb-1">
+              <label className="block text-xs font-bold text-slate-300   mb-1">
                 Aranan Kişi
               </label>
               <select
@@ -338,7 +337,7 @@ export function CreateLobbyModal({
               </select>
             </div>
             <div>
-              <label className="block text-[11px] font-bold text-slate-300   mb-1">
+              <label className="block text-xs font-bold text-slate-300   mb-1">
                 İlan Süresi
               </label>
               <select
@@ -356,7 +355,7 @@ export function CreateLobbyModal({
 
           {/* Açıklama / Masa Notu */}
           <div>
-            <label className="block text-[11px] font-bold text-slate-300   mb-1">
+            <label className="block text-xs font-bold text-slate-300   mb-1">
               Masa Notu & Davet Mesajı
             </label>
             <textarea
@@ -372,20 +371,20 @@ export function CreateLobbyModal({
           <div className="p-3.5 rounded-2xl bg-[#F4F8FA] border border-slate-800 space-y-2.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5">
-                <span className="text-[11px] font-bold text-slate-200  ">
-                  👑 İlan Sahibi Bilgileri
+                <span className="text-xs font-bold text-slate-200  ">
+                   İlan Sahibi Bilgileri
                 </span>
                 {loggedInUser && (
-                  <span className="text-[10px] tabular-nums px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                  <span className="text-xs tabular-nums px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                     Oturum Açık (@{loggedInUser.handle || loggedInUser.username})
                   </span>
                 )}
               </div>
-              <span className="text-[10px] text-cyan-400 tabular-nums">Onay sonrası paylaşılır</span>
+              <span className="text-xs text-cyan-400 tabular-nums">Onay sonrası paylaşılır</span>
             </div>
 
             <div className="flex items-center gap-2 overflow-x-auto pb-1">
-              <span className="text-[10px] text-slate-400">Avatar:</span>
+              <span className="text-xs text-slate-400">Avatar:</span>
               {AVATAR_OPTIONS.map((av) => (
                 <button
                   key={av}
@@ -404,7 +403,7 @@ export function CreateLobbyModal({
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-[10px] text-slate-400 mb-0.5 font-medium">
+                <label className="block text-xs text-slate-400 mb-0.5 font-medium">
                   Rumuz / Handle
                 </label>
                 <input
@@ -415,12 +414,12 @@ export function CreateLobbyModal({
                     setHostName(e.target.value);
                   }}
                   placeholder="Rumuz (@aykut)"
-                  className="w-full p-2 rounded-lg bg-[#EAF2F5] border border-slate-800 text-white text-[11px] focus:border-rose-500 focus:outline-hidden"
+                  className="w-full p-2 rounded-lg bg-[#EAF2F5] border border-slate-800 text-white text-xs focus:border-rose-500 focus:outline-hidden"
                   required
                 />
               </div>
               <div>
-                <label className="block text-[10px] text-slate-400 mb-0.5 font-medium">
+                <label className="block text-xs text-slate-400 mb-0.5 font-medium">
                   WhatsApp / Telefon
                 </label>
                 <input
@@ -428,7 +427,7 @@ export function CreateLobbyModal({
                   value={hostPhone}
                   onChange={(e) => setHostPhone(e.target.value)}
                   placeholder="05xx xxx xx xx"
-                  className="w-full p-2 rounded-lg bg-[#EAF2F5] border border-slate-800 text-white text-[11px] focus:border-rose-500 focus:outline-hidden"
+                  className="w-full p-2 rounded-lg bg-[#EAF2F5] border border-slate-800 text-white text-xs focus:border-rose-500 focus:outline-hidden"
                 />
               </div>
             </div>

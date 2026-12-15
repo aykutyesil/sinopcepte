@@ -103,7 +103,7 @@ export function RegisterForm() {
             className={`${INPUT} ${errors.handle ? INPUT_ERROR : ""}`}
             disabled={busy}
           />
-          <p id="regHandleHint" className="mt-1 text-[11px] text-slate-500">
+          <p id="regHandleHint" className="mt-1 text-xs text-slate-500">
             3–20 karakter: küçük harf, rakam, alt çizgi (_) ve nokta (.).
             {handle && normalized !== handle && !validateHandle(handle) && (
               <span className="text-cyan-400"> Kaydedilecek: @{normalized}</span>
@@ -149,10 +149,10 @@ export function RegisterForm() {
               title={showPassword ? "Şifreyi Gizle" : "Şifreyi Göster"}
               aria-label={showPassword ? "Şifreyi Gizle" : "Şifreyi Göster"}
             >
-              {showPassword ? "👁️" : "🙈"}
+              {showPassword ? "" : ""}
             </button>
           </div>
-          <p id="regPasswordHint" className="mt-1 text-[11px] text-slate-500">
+          <p id="regPasswordHint" className="mt-1 text-xs text-slate-500">
             En az 8 karakter.
           </p>
           <FieldError id="regPasswordErr" message={errors.password} />

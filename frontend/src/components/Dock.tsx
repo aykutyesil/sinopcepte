@@ -18,6 +18,7 @@ const NAV: { filter: FeedFilter; icon: IconName; label: string; short: string }[
   { filter: "okeye4", icon: "okey", label: "Okey masaları", short: "Okey" },
   { filter: "ilan", icon: "tag", label: "2. el pazarı", short: "Pazar" },
   { filter: "kampus", icon: "campus", label: "SNÜ notları", short: "Kampüs" },
+  { filter: "taksi", icon: "taxi", label: "Ortak taksi", short: "Taksi" },
   { filter: "dolmus", icon: "bus", label: "Dolmuş saatleri", short: "Dolmuş" },
   { filter: "isler", icon: "briefcase", label: "İş ilanları", short: "İşler" },
 ];
@@ -191,7 +192,7 @@ function MobileTabBar({
   me: AuthUser | null | undefined;
 }) {
   const handle = me ? me.handle || me.username : "";
-  const cell = "flex min-w-[64px] flex-1 flex-col items-center justify-center gap-1 px-1 pt-2 pb-1.5 text-[11px] font-medium leading-none";
+  const cell = "flex min-w-[64px] flex-1 flex-col items-center justify-center gap-1 px-1 pt-2 pb-1.5 text-xs font-medium leading-none";
   const on = `${cell} text-[#0B3A4A] font-semibold`;
   const off = `${cell} text-[#45636F]`;
   return (
@@ -223,7 +224,7 @@ function MobileTabBar({
         <span className="relative">
           <Icon name="bell" className="h-6 w-6" />
           {unreadCount > 0 && (
-            <span aria-hidden="true" className="absolute -right-2 -top-1 rounded-full bg-[#B02E25] px-1.5 text-[10px] font-bold leading-4 text-[#fff]">
+            <span aria-hidden="true" className="absolute -right-2 -top-1 rounded-full bg-[#B02E25] px-1.5 text-xs font-bold leading-4 text-[#fff]">
               {unreadCount}
             </span>
           )}

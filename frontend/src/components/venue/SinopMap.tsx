@@ -454,7 +454,7 @@ export function SinopMap({
           </button>
         )}
 
-        <span className="absolute bottom-1.5 right-2 text-[10px] text-[#1F6F8B]/80">Harita verisi © OpenStreetMap katkıcıları</span>
+        <span className="absolute bottom-1.5 right-2 text-xs text-[#1F6F8B]/80">Harita verisi © OpenStreetMap katkıcıları</span>
       </div>
     </section>
   );

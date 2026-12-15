@@ -57,7 +57,7 @@ export function ItemCard({
         <div className="min-w-0">
           <div className="flex items-center justify-between gap-1.5 mb-2">
             <span
-              className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
+              className={`text-xs font-bold px-2 py-0.5 rounded-md ${
                 isEczane
                   ? "bg-rose-500/20 text-rose-300 border border-rose-500/30"
                   : "bg-slate-900 text-slate-300 border border-slate-800"
@@ -77,14 +77,14 @@ export function ItemCard({
             <p className="text-xs text-slate-400 truncate">{item.location}</p>
             <Link
               href={`/mekan/${item.id}`}
-              className="text-[11px] font-semibold text-cyan-400 hover:text-cyan-300 transition shrink-0 hover:underline"
+              className="text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition shrink-0 hover:underline"
             >
               Mekan Profili &amp; Menü →
             </Link>
           </div>
           <p className="text-xs text-slate-300 mt-2 leading-relaxed break-words">{item.desc}</p>
 
-          {/* 📍 SWARM MEKAN CHECK-IN ROZETİ */}
+          {/*  SWARM MEKAN CHECK-IN ROZETİ */}
           {isMekan && checkinOn && (
             <div
               onClick={() => setModalOpen(true)}
@@ -110,17 +110,17 @@ export function ItemCard({
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 leading-none">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping shrink-0" />
-                    <span className="text-[11px] font-bold text-white truncate">
+                    <span className="text-xs font-bold text-white truncate">
                       {activeUsers.length} kişi burada
                     </span>
                     {mayor && (
                       <Link
                         href={`/u/${mayor.handle}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="text-[10px] text-amber-300 hover:text-amber-200 hover:underline tabular-nums truncate hidden xs:inline"
+                        className="text-xs text-amber-300 hover:text-amber-200 hover:underline tabular-nums truncate hidden xs:inline"
                         title={`@${mayor.handle} profilini görüntüle`}
                       >
-                        • 👑 @{mayor.handle}
+                        •  @{mayor.handle}
                       </Link>
                     )}
                   </div>
@@ -129,13 +129,13 @@ export function ItemCard({
 
               <button
                 type="button"
-                className={`px-2.5 py-1 rounded-md text-[10px] font-bold shrink-0 transition flex items-center gap-1 ${
+                className={`px-2.5 py-1 rounded-md text-xs font-bold shrink-0 transition flex items-center gap-1 ${
                   isCheckedInHere
                     ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
                     : "bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700"
                 }`}
               >
-                <span>{isCheckedInHere && myCheckIn ? `✅ Buradasın (${formatTimeAtVenue(myCheckIn.timestamp)})` : "📍 Check-in"}</span>
+                <span>{isCheckedInHere && myCheckIn ? `Buradasın (${formatTimeAtVenue(myCheckIn.timestamp)})` : "Check-in"}</span>
               </button>
             </div>
           )}
@@ -160,7 +160,7 @@ export function ItemCard({
               className="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 text-xs font-bold transition shrink-0"
               aria-label={`${item.title} telefon`}
             >
-              📞
+              
             </a>
           ) : null}
         </div>

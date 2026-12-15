@@ -10,7 +10,7 @@ import { avatarEmoji } from "@/lib/avatars";
 import { getMemberPhone } from "@/lib/member-phones";
 
 import { Modal } from "@/components/Modal";
-const AVATAR_OPTIONS = ["😎", "👨‍🦱", "👩‍🦰", "🧔", "👩‍🎓", "🎸", "☕", "🎲", "🔥"];
+const AVATAR_OPTIONS = ["", "", "", "", "", "", "", "", ""];
 
 export function ApplyModal({
   lobby,
@@ -27,7 +27,7 @@ export function ApplyModal({
 }) {
   const [handle, setHandle] = useState("");
   const [name, setName] = useState("");
-  const [avatar, setAvatar] = useState("😎");
+  const [avatar, setAvatar] = useState("");
   const [phone, setPhone] = useState("");
   const [note, setNote] = useState("10 dakikaya oradayım, yer tutun!");
   const [submitted, setSubmitted] = useState(false);
@@ -103,7 +103,7 @@ export function ApplyModal({
         name: name.trim() || cleanHandle,
         avatar,
         phone: cleanPhone,
-        wa: cleanWa ? (cleanPhone.startsWith("0") ? "9" + cleanWa : cleanWa) : undefined,
+        wa: cleanWa ? (cleanPhone.startsWith("0") ? "9"+ cleanWa : cleanWa) : undefined,
       },
       note,
     );
@@ -111,9 +111,9 @@ export function ApplyModal({
     if (res.success) {
       addNotification({
         type: "match",
-        title: "Katılım İsteğin İletildi! 🙋‍♂️",
+        title: "Katılım İsteğin İletildi! ",
         message: `${lobby.venue} masasındaki @${lobby.host.handle}'e katılım talebin gönderildi.`,
-        icon: "🙋‍♂️",
+        icon: "",
         badge: "Başvuru",
         actionUrl: "okeye4",
       });
@@ -135,12 +135,11 @@ export function ApplyModal({
       <div className="relative w-full max-w-md bg-[#EAF2F5] border border-slate-700 rounded-3xl p-5 sm:p-6  text-slate-100 max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2">
-            <span className="text-xl">🙋‍♂️</span>
             <div>
               <h3 className="text-base font-black text-white font-display">
                 Masaya Katılma Talebi
               </h3>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-xs text-slate-400">
                 Masa sahibine davet isteği gönder
               </p>
             </div>
@@ -156,7 +155,7 @@ export function ApplyModal({
         {submitted ? (
           <div className="py-6 text-center space-y-4">
             <div className="w-16 h-16 rounded-3xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-3xl flex items-center justify-center mx-auto animate-bounce">
-              🎉
+              
             </div>
             <div>
               <h4 className="text-base font-black text-white">
@@ -166,14 +165,14 @@ export function ApplyModal({
                 Masa sahibi (<span className="text-rose-400 font-bold">@{lobby.host.handle}</span>) isteğini inceleyecek. Kabul edildiğinde bildirim ve iletişim linki açılacak.
               </p>
             </div>
-            <div className="p-3 rounded-2xl bg-[#F4F8FA] border border-slate-800 text-[11px] text-slate-400">
-              📍 <span className="text-white font-medium">{lobby.venue}</span>
-              {lobby.locationDetails && ` (${lobby.locationDetails})`}
+            <div className="p-3 rounded-2xl bg-[#F4F8FA] border border-slate-800 text-xs text-slate-400">
+               <span className="text-white font-medium">{lobby.venue}</span>
+              {lobby.locationDetails && `(${lobby.locationDetails})`}
             </div>
             <button
               type="button"
               onClick={handleClose}
-              className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-[#fff] font-bold transition text-xs"
+              className="w-full py-3 rounded-xl hover: font-bold transition text-xs border border-[#0B3A4A]/30 bg-[#FFFFFF] text-[#0B3A4A] hover:bg-[#E8F0F3]"
             >
               Tamamdır, Teşekkürler
             </button>
@@ -181,7 +180,7 @@ export function ApplyModal({
         ) : !loggedInUser ? (
           <div className="py-6 text-center space-y-4">
             <div className="w-16 h-16 rounded-3xl bg-rose-500/20 border border-rose-500/40 text-rose-400 text-3xl flex items-center justify-center mx-auto">
-              🔒
+              
             </div>
             <div>
               <h4 className="text-base font-black text-white">
@@ -213,18 +212,18 @@ export function ApplyModal({
             {/* İlan Özeti */}
             <div className="p-3 rounded-2xl bg-[#F4F8FA] border border-slate-800 space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${cat.badgeClass}`}>
-                  {cat.icon} {cat.label}
+                <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${cat.badgeClass}`}>
+                  {cat.label}
                 </span>
-                <span className="text-[10px] text-amber-400 tabular-nums font-bold">
+                <span className="text-xs text-amber-400 tabular-nums font-bold">
                   {lobby.neededCount} Kişi Aranıyor
                 </span>
               </div>
               <h4 className="text-xs font-bold text-white">{lobby.title}</h4>
-              <p className="text-[11px] text-slate-400 flex items-center gap-1">
-                <span>📍 {lobby.venue}</span>
+              <p className="text-xs text-slate-400 flex items-center gap-1">
+                <span> {lobby.venue}</span>
               </p>
-              <div className="pt-1.5 border-t border-slate-800/80 flex items-center gap-2 text-[11px] text-slate-300">
+              <div className="pt-1.5 border-t border-slate-800/80 flex items-center gap-2 text-xs text-slate-300">
                 <span>Masa Sahibi:</span>
                 <span className="font-bold text-rose-400">@{lobby.host.handle}</span>
                 <span className="text-slate-500">“{lobby.note}”</span>
@@ -240,11 +239,11 @@ export function ApplyModal({
             {/* Avatar Seçici */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-[11px] font-bold text-slate-300  ">
+                <label className="text-xs font-bold text-slate-300  ">
                   Profil Avatarın
                 </label>
                 {loggedInUser && (
-                  <span className="text-[10px] text-emerald-400 tabular-nums">
+                  <span className="text-xs text-emerald-400 tabular-nums">
                     @{loggedInUser.handle || loggedInUser.username}
                   </span>
                 )}
@@ -270,7 +269,7 @@ export function ApplyModal({
             {/* Bilgiler */}
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-[10px] font-bold text-slate-400   mb-1">
+                <label className="block text-xs font-bold text-slate-400   mb-1">
                   İsmin
                 </label>
                 <input
@@ -283,7 +282,7 @@ export function ApplyModal({
                 />
               </div>
               <div>
-                <label className="block text-[10px] font-bold text-slate-400   mb-1">
+                <label className="block text-xs font-bold text-slate-400   mb-1">
                   Rumuz / Handle
                 </label>
                 <input
@@ -298,7 +297,7 @@ export function ApplyModal({
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold text-slate-400   mb-1">
+              <label className="block text-xs font-bold text-slate-400   mb-1">
                 WhatsApp / İletişim Numarası
               </label>
               <input
@@ -308,13 +307,13 @@ export function ApplyModal({
                 placeholder="05xx xxx xx xx"
                 className="w-full p-2.5 rounded-xl bg-[#F4F8FA] border border-slate-800 focus:border-rose-500 focus:outline-hidden text-white"
               />
-              <span className="block text-[10px] text-slate-500 mt-0.5">
+              <span className="block text-xs text-slate-500 mt-0.5">
                 Masa sahibi kabul edene kadar kimseyle paylaşılmaz.
               </span>
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold text-slate-400   mb-1">
+              <label className="block text-xs font-bold text-slate-400   mb-1">
                 Masa Sahibine Notun
               </label>
               <textarea
@@ -338,7 +337,7 @@ export function ApplyModal({
                 type="submit"
                 className="flex-2 py-3 px-4 rounded-xl bg-[#0B3A4A] hover:opacity-95 text-[#fff] font-black   transition flex items-center justify-center gap-1.5"
               >
-                <span>🙋‍♂️ Gelebilir miyim? Gönder</span>
+                <span> Gelebilir miyim? Gönder</span>
               </button>
             </div>
           </form>

@@ -5,7 +5,7 @@ import { LoginForm } from "@/components/auth/LoginForm";
 
 export const metadata: Metadata = { title: "Giriş Yap | SinopCepte" };
 
-// `useSearchParams` (`?next=`) istemcide okunur; Suspense olmadan üretim derlemesi başarısız olur.
+// `useSearchParams`(`?next=`) istemcide okunur; Suspense olmadan üretim derlemesi başarısız olur.
 export default function GirisPage() {
   return (
     <AuthShell>

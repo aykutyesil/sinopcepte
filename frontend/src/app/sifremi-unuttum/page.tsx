@@ -73,7 +73,6 @@ export default function ForgotPasswordPage() {
           <div className="space-y-4">
             <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200">
               <div className="flex items-center gap-2 font-bold mb-1">
-                <span>✉️</span>
                 <span>Sıfırlama Bağlantısı Gönderildi</span>
               </div>
               <p className="text-xs leading-relaxed text-emerald-700 dark:text-emerald-300">
@@ -89,7 +88,7 @@ export default function ForgotPasswordPage() {
 
             {result.devResetToken && (
               <div className="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-200">
-                <span className="font-semibold block mb-1">🛠️ Geliştirici / Test Kısayolu:</span>
+                <span className="font-semibold block mb-1"> Geliştirici / Test Kısayolu:</span>
                 <Link
                   href={`/sifre-sifirla?token=${result.devResetToken}`}
                   className="inline-block mt-1 font-bold text-rose-600 dark:text-rose-400 underline hover:no-underline"

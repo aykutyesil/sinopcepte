@@ -17,6 +17,7 @@ import {
   type MarketplaceItem,
 } from "@/lib/marketplace";
 import { CreateListingModal } from "./CreateListingModal";
+import { TabIntro } from "../ui";
 
 export function MarketplaceFeed({
   me,
@@ -50,22 +51,7 @@ export function MarketplaceFeed({
 
   return (
     <div className="space-y-4">
-      {/* Twitter (X) Tarzı Sade İlan Kutusu */}
-      <section className="p-3 sm:p-4 rounded-xl bg-[#FFFFFF] border border-slate-800/80 flex items-center gap-3">
-        <div className="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center text-base shrink-0 select-none">
-          {me ? avatarEmoji(me.avatar) : "📦"}
-        </div>
-        <button
-          type="button"
-          onClick={handleOpenCreate}
-          className="flex-1 text-left px-3.5 py-2 rounded-xl bg-slate-900/60 hover:bg-slate-900 border border-slate-800/60 hover:border-slate-700 text-xs sm:text-sm text-slate-400 hover:text-slate-300 transition flex items-center justify-between"
-        >
-          <span className="truncate">Ders notu, eşya veya 2. el ilanı paylaş...</span>
-          <span className="hidden xs:inline-block px-2.5 py-1 rounded-lg bg-white text-slate-950 font-bold text-xs shrink-0 ml-2">
-            İlan Ver
-          </span>
-        </button>
-      </section>
+      <TabIntro text="Ders notu, eşya ya da ikinci el ürününü Sinop'taki öğrencilere ve komşularına sat." action="İlan ver" onAction={handleOpenCreate} />
 
       {/* Kategori Filtre Çipleri */}
       <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
@@ -74,8 +60,8 @@ export function MarketplaceFeed({
           onClick={() => setCategory("all")}
           className={`transition shrink-0 ${
             category === "all"
-              ? "bg-white text-slate-950 font-semibold text-xs px-3 py-1.5 rounded-lg"
-              : "text-slate-400 hover:text-slate-200 hover:bg-slate-900 text-xs px-3 py-1.5 rounded-lg border border-transparent"
+              ? "px-3 py-1.5 rounded-lg bg-[#0B3A4A] text-[#fff] border border-[#0B3A4A] font-semibold"
+              : "px-3 py-1.5 rounded-lg bg-[#FFFFFF] text-[#45636F] border border-[#D6E4EA] hover:text-[#0B3A4A] hover:border-[#0B3A4A]/40"
           }`}
         >
           Tümü ({items.length})
@@ -90,8 +76,8 @@ export function MarketplaceFeed({
               onClick={() => setCategory(catKey as MarketplaceCategory)}
               className={`transition shrink-0 ${
                 isSelected
-                  ? "bg-white text-slate-950 font-semibold text-xs px-3 py-1.5 rounded-lg"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-900 text-xs px-3 py-1.5 rounded-lg border border-transparent"
+                  ? "px-3 py-1.5 rounded-lg bg-[#0B3A4A] text-[#fff] border border-[#0B3A4A] font-semibold"
+                  : "px-3 py-1.5 rounded-lg bg-[#FFFFFF] text-[#45636F] border border-[#D6E4EA] hover:text-[#0B3A4A] hover:border-[#0B3A4A]/40"
               }`}
             >
               {catVal.label}
@@ -149,19 +135,19 @@ export function MarketplaceFeed({
                         >
                           @{item.sellerHandle}
                         </Link>
-                        <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-300">
+                        <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-300">
                           {catInfo.label}
                         </span>
-                        {item.status === "sold" && (
-                          <span className="text-[10px] tabular-nums px-2 py-0.5 rounded-md bg-rose-950/40 text-rose-300 border border-rose-800/60">
+                        {item.status === "sold"&& (
+                          <span className="text-xs tabular-nums px-2 py-0.5 rounded-md bg-rose-950/40 text-rose-300 border border-rose-800/60">
                             SATILDI
                           </span>
                         )}
                       </div>
-                      <div className="flex items-center gap-2 text-[11px] text-slate-400 tabular-nums mt-0.5">
+                      <div className="flex items-center gap-2 text-xs text-slate-400 tabular-nums mt-0.5">
                         <span>{item.location}</span>
                         <span>•</span>
-                        <span className="text-[10px] text-slate-400">
+                        <span className="text-xs text-slate-400">
                           {condInfo.label}
                         </span>
                       </div>
@@ -215,7 +201,7 @@ export function MarketplaceFeed({
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-[#fff] font-medium text-xs transition inline-flex items-center gap-1.5"
+                        className="px-3 py-1.5 rounded-lg hover: font-medium text-xs transition inline-flex items-center gap-1.5 border border-[#0B3A4A]/30 bg-[#FFFFFF] text-[#0B3A4A] hover:bg-[#E8F0F3]"
                       >
                         <span>WhatsApp</span>
                       </a>
@@ -236,7 +222,7 @@ export function MarketplaceFeed({
                       <button
                         type="button"
                         onClick={() => markItemAsSold(item.id)}
-                        className="px-2.5 py-1 rounded-md border border-slate-700 text-slate-300 text-[11px] font-medium transition hover:border-slate-500 hover:text-white"
+                        className="px-2.5 py-1 rounded-md border border-slate-700 text-slate-300 text-xs font-medium transition hover:border-slate-500 hover:text-white"
                       >
                         {item.status === "sold" ? "Yayına Al" : "Satıldı Yap"}
                       </button>
@@ -247,7 +233,7 @@ export function MarketplaceFeed({
                             deleteMarketplaceItem(item.id);
                           }
                         }}
-                        className="px-2 py-1 rounded-md bg-rose-950/40 hover:bg-rose-900 text-rose-300 text-[11px] font-medium border border-rose-800/60 transition"
+                        className="px-2 py-1 rounded-md bg-rose-950/40 hover:bg-rose-900 text-rose-300 text-xs font-medium border border-rose-800/60 transition"
                       >
                         Sil
                       </button>

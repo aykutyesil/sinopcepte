@@ -37,7 +37,6 @@ export function ConfessionWidget({
     <div className="mb-4 rounded-3xl p-3.5 sm:p-4 bg-[#0B3A4A] border border-indigo-500/30 ">
       <div className="flex items-center justify-between gap-2 mb-2.5">
         <div className="flex items-center gap-2">
-          <span className="text-lg">🤫</span>
           <div>
             <div className="flex items-center gap-1.5">
               <span className="text-xs font-black text-white font-display">
@@ -45,7 +44,7 @@ export function ConfessionWidget({
               </span>
               <span className="w-2 h-2 rounded-full bg-indigo-400 animate-ping"></span>
             </div>
-            <p className="text-[10px] text-slate-400">
+            <p className="text-xs text-slate-400">
               {confessions.length} anonim itiraf yayında
             </p>
           </div>
@@ -55,14 +54,14 @@ export function ConfessionWidget({
           <button
             type="button"
             onClick={onOpenCreate}
-            className="hidden xs:inline-flex px-2.5 py-1 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/30 text-[11px] font-bold transition"
+            className="hidden xs:inline-flex px-2.5 py-1 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/30 text-xs font-bold transition"
           >
             + İtiraf Et
           </button>
           <button
             type="button"
             onClick={onViewAll}
-            className="px-2.5 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-[#fff] text-[11px] font-bold transition flex items-center gap-1"
+            className="px-2.5 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-[#fff] text-xs font-bold transition flex items-center gap-1"
           >
             <span>Tümü ({confessions.length})</span>
             <span>→</span>
@@ -83,21 +82,20 @@ export function ConfessionWidget({
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5 mb-1">
                   <span className="text-xs">{avatarEmoji(c.aliasAvatar)}</span>
-                  <span className="text-[10px] tabular-nums font-bold text-indigo-300 truncate">
+                  <span className="text-xs tabular-nums font-bold text-indigo-300 truncate">
                     {c.aliasName}
                   </span>
-                  <span className="text-[10px] text-slate-500">•</span>
-                  <span className="text-[10px] text-slate-400 truncate">
+                  <span className="text-xs text-slate-500">•</span>
+                  <span className="text-xs text-slate-400 truncate">
                     {cat.label}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-200 line-clamp-1 group-hover:text-white transition">
+                <p className="text-xs text-slate-200 line-clamp-1 group-hover:text-white transition">
                   {c.body}
                 </p>
               </div>
 
-              <div className="shrink-0 flex items-center gap-1 text-[10px] tabular-nums font-bold px-1.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                <span>🔥</span>
+              <div className="shrink-0 flex items-center gap-1 text-xs tabular-nums font-bold px-1.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 <span>{totalReactions}</span>
               </div>
             </div>

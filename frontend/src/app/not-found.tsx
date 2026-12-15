@@ -9,7 +9,7 @@ export default function NotFound() {
     <AuthShell>
       <div className={`${CARD} text-center space-y-3`}>
         <p className="text-4xl" aria-hidden="true">
-          🧭
+          
         </p>
         <h1 className="text-xl font-black text-white font-display">Sayfa bulunamadı</h1>
         <p className="text-sm text-slate-400">Aradığın sayfa ya da kullanıcı mevcut değil, silinmiş olabilir.</p>

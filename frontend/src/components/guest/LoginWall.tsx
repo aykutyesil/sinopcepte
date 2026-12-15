@@ -24,7 +24,7 @@ export function LoginWall() {
             >
               Hesap oluştur
             </Link>
-            <p className="text-[11px] text-slate-500 leading-snug">
+            <p className="text-xs text-slate-500 leading-snug">
               Kayıt olarak{" "}
               <Link href="/kvkk" className="text-cyan-300 hover:underline">
                 KVKK aydınlatma metnini
