@@ -19,9 +19,19 @@ import {
 import type { AuthUser } from "@/lib/types";
 import { ListSkeleton } from "../ui";
 import { matchesQuery } from "@/lib/trends";
+import { fetchFollowingHandles, followingFeed, rankForYou } from "@/lib/follow";
 
 /** Twitter tarzı akış: üstte yazma kutusu, altında zaman sıralı isimli gönderiler. */
-export function PostsFeed({ me, query = "" }: { me?: AuthUser | null; query?: string }) {
+export type FeedMode = "foryou" | "following";
+
+export function PostsFeed({ me, query = "", mode = "foryou" }: { me?: AuthUser | null; query?: string; mode?: FeedMode }) {
+  const [following, setFollowingList] = useState<string[] | null>(null);
+  useEffect(() => {
+    if (mode !== "following" || !me) return;
+    fetchFollowingHandles()
+      .then(setFollowingList)
+      .catch(() => setFollowingList([]));
+  }, [mode, me]);
   const [posts, setPosts] = useState<Post[] | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [body, setBody] = useState("");
@@ -40,6 +50,12 @@ export function PostsFeed({ me, query = "" }: { me?: AuthUser | null; query?: st
   useEffect(load, [load]);
 
   const left = POST_MAX - body.length;
+
+  const visible = (() => {
+    if (!posts) return [];
+    const base = mode === "following" ? followingFeed(posts, following ?? [], me?.username) : rankForYou(posts);
+    return base.filter((p) => matchesQuery(`${p.body} ${p.authorHandle}`, query));
+  })();
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -67,7 +83,7 @@ export function PostsFeed({ me, query = "" }: { me?: AuthUser | null; query?: st
   };
 
   return (
-    <div className="border border-slate-800/80 rounded-xl overflow-hidden bg-[#FFFFFF]">
+    <div className="bg-[#FFFFFF]">
       {me ? (
         <form onSubmit={submit} className="flex gap-3 p-3 sm:p-4 border-b border-slate-800/80">
           <div className="w-10 h-10 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-lg shrink-0">
@@ -115,13 +131,26 @@ export function PostsFeed({ me, query = "" }: { me?: AuthUser | null; query?: st
             Tekrar dene
           </button>
         </div>
-      ) : posts === null ? (
+      ) : posts === null || (mode === "following" && following === null) ? (
         <ListSkeleton />
-      ) : posts.filter((p) => matchesQuery(`${p.body} ${p.authorHandle}`, query)).length === 0 ? (
-        <div className="p-8 text-center text-sm text-slate-400">Henüz gönderi yok. İlk sen yaz.</div>
+      ) : visible.length === 0 ? (
+        <div className="px-8 py-12 text-center">
+          {mode === "following" ? (
+            <>
+              <p className="font-display text-lg font-bold text-[#0B3A4A]">
+                {following && following.length > 0 ? "Takip ettiklerin henüz bir şey yazmadı" : "Henüz kimseyi takip etmiyorsun"}
+              </p>
+              <p className="mt-1 text-sm text-[#45636F]">Sana özel&apos;de bir adına dokun, profilinden takip et. Paylaşımları burada görünür.</p>
+            </>
+          ) : query.trim() ? (
+            <p className="text-sm text-[#45636F]">&ldquo;{query.trim()}&rdquo; geçen paylaşım yok.</p>
+          ) : (
+            <p className="text-sm text-[#45636F]">Henüz gönderi yok. İlk sen yaz.</p>
+          )}
+        </div>
       ) : (
         <ul>
-          {posts.filter((p) => matchesQuery(`${p.body} ${p.authorHandle}`, query)).map((p) => (
+          {visible.map((p) => (
             <PostRow
               key={p.id}
               post={p}

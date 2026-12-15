@@ -14,8 +14,9 @@ import {
 } from "@/lib/confessions";
 import { ConfessionCard } from "./ConfessionCard";
 import { CreateConfessionModal } from "./CreateConfessionModal";
-import { PostsFeed } from "./PostsFeed";
-import { CHIP_OFF, CHIP_ON, ListSkeleton } from "../ui";
+import { PostsFeed, type FeedMode } from "./PostsFeed";
+import { UnderlineTabs } from "../UnderlineTabs";
+import { ListSkeleton } from "../ui";
 import { matchesQuery } from "@/lib/trends";
 
 function ConfessionsList({ me, query = "" }: { me?: AuthUser | null; query?: string }) {
@@ -274,27 +275,37 @@ function ConfessionsList({ me, query = "" }: { me?: AuthUser | null; query?: str
 /** İki sekme: "Feed"(isimli, Twitter tarzı gönderiler) ve "İtiraflar"(anonim). */
 export function ConfessionFeed({ me, query = "" }: { me?: AuthUser | null; query?: string }) {
   const [tab, setTab] = useState<"feed" | "itiraf">("feed");
-  const tabs = [
-    { key: "feed" as const, label: "Akış" },
-    { key: "itiraf" as const, label: "İtiraflar" },
-  ];
+  const [mode, setMode] = useState<FeedMode>("foryou");
   return (
-    <div className="space-y-4">
-      <div role="tablist" aria-label="Akış türü" className="flex gap-2">
-        {tabs.map((t) => (
-          <button
-            key={t.key}
-            type="button"
-            role="tab"
-            aria-selected={tab === t.key}
-            onClick={() => setTab(t.key)}
-            className={tab === t.key ? CHIP_ON : CHIP_OFF}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
-      {tab === "feed" ? <PostsFeed me={me} query={query} /> : <ConfessionsList me={me} query={query} />}
+    // Twitter düzeni: sütun kenardan kenara, sekmeler alt çizgili, gönderiler çizgiyle ayrılır.
+    <div className="-mx-2.5 -mt-4 xs:-mx-3 sm:-mx-6">
+      <UnderlineTabs
+        label="Akış türü"
+        value={tab}
+        onChange={setTab}
+        tabs={[
+          { key: "feed", label: "Akış" },
+          { key: "itiraf", label: "İtiraflar" },
+        ]}
+      />
+      {tab === "feed" ? (
+        <>
+          <UnderlineTabs
+            label="Akışta ne gösterilsin"
+            value={mode}
+            onChange={setMode}
+            tabs={[
+              { key: "foryou", label: "Sana özel" },
+              { key: "following", label: "Takip ediliyor" },
+            ]}
+          />
+          <PostsFeed me={me} query={query} mode={mode} />
+        </>
+      ) : (
+        <div className="px-2.5 pt-4 xs:px-3 sm:px-6">
+          <ConfessionsList me={me} query={query} />
+        </div>
+      )}
     </div>
   );
 }

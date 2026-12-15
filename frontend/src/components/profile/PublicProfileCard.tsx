@@ -7,12 +7,13 @@ import { formatJoinDate } from "@/lib/format";
 import type { Item, PublicProfile, AuthUser } from "@/lib/types";
 import { instagramUrl, validateInstagram } from "@/lib/validation";
 import { getOwnedVenues } from "@/lib/venue-profile";
+import { fetchFollowStats, setFollowing, type FollowStats } from "@/lib/follow";
 import { fetchMe, isAdmin as checkIsAdmin } from "@/lib/client-api";
 import { fetchPosts, type Post } from "@/lib/posts";
 import { fetchLobbiesFromBackend, CATEGORY_INFO, type Lobby } from "@/lib/okeye4";
 import { SiteShell } from "../SiteShell";
 import { Icon } from "../icons";
-import { BTN_SECONDARY, ListSkeleton } from "../ui";
+import { BTN_PRIMARY, BTN_SECONDARY, ListSkeleton } from "../ui";
 import { ProfileAbout } from "./ProfileAbout";
 
 interface AdminUserDetail {
@@ -72,6 +73,32 @@ export function PublicProfileCard({ profile, items = [] }: { profile: PublicProf
   const [posts, setPosts] = useState<Post[] | null>(null);
   const [lobbies, setLobbies] = useState<Lobby[] | null>(null);
   const [tab, setTab] = useState<"posts" | "lobbies">("posts");
+  const [follow, setFollow] = useState<FollowStats | null>(null);
+  const [followBusy, setFollowBusy] = useState(false);
+  const [followError, setFollowError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    fetchFollowStats(profile.handle)
+      .then((s) => alive && setFollow(s))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [profile.handle]);
+
+  const toggleFollow = async () => {
+    if (!follow) return;
+    setFollowBusy(true);
+    setFollowError(null);
+    try {
+      setFollow(await setFollowing(profile.handle, !follow.followedByMe));
+    } catch (e) {
+      setFollowError(e instanceof Error ? e.message : "İşlem yapılamadı.");
+    } finally {
+      setFollowBusy(false);
+    }
+  };
 
   useEffect(() => {
     let alive = true;
@@ -179,11 +206,21 @@ export function PublicProfileCard({ profile, items = [] }: { profile: PublicProf
           >
             {avatarEmoji(profile.avatar)}
           </div>
-          {isOwn && (
+          {isOwn ? (
             <Link href="/profil" className={`${BTN_SECONDARY} mt-3 rounded-full`}>
               Profili düzenle
             </Link>
-          )}
+          ) : currentUser && follow ? (
+            <button
+              type="button"
+              onClick={toggleFollow}
+              disabled={followBusy}
+              aria-pressed={follow.followedByMe}
+              className={`${follow.followedByMe ? BTN_SECONDARY : BTN_PRIMARY} mt-3 min-w-28 rounded-full disabled:opacity-60`}
+            >
+              {follow.followedByMe ? "Takibi bırak" : "Takip et"}
+            </button>
+          ) : null}
         </div>
 
         <h1 className="mt-3 break-all font-display text-2xl font-bold text-[#0B3A4A]">@{profile.handle}</h1>
@@ -214,6 +251,22 @@ export function PublicProfileCard({ profile, items = [] }: { profile: PublicProf
             </li>
           )}
         </ul>
+
+        {follow && (
+          <p className="mt-3 flex gap-4 text-sm text-[#45636F]">
+            <span>
+              <strong className="font-bold text-[#0B3A4A] tabular-nums">{follow.following}</strong> Takip edilen
+            </span>
+            <span>
+              <strong className="font-bold text-[#0B3A4A] tabular-nums">{follow.followers}</strong> Takipçi
+            </span>
+          </p>
+        )}
+        {followError && (
+          <p role="alert" className="mt-2 text-sm text-[#B02E25]">
+            {followError}
+          </p>
+        )}
 
         <dl className="mt-4 grid grid-cols-4 gap-2 border-t border-[#D6E4EA] pt-4">
           {stats.map((s) => (
