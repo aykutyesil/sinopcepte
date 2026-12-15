@@ -12,8 +12,7 @@ import {
   deleteVenueEvent,
   toLiveEvent,
   type VenueProfileData,
-  VENUE_UPDATED_EVENT,
-} from "@/lib/venue-profile";
+  VENUE_UPDATED_EVENT, } from "@/lib/venue-profile";
 import { getCheckInState, formatTimeAtVenue, type VenueCheckInState } from "@/lib/checkin";
 import { CheckInModal } from "@/components/CheckInModal";
 import { sortEventsNewestFirst } from "@/lib/feed";
@@ -28,6 +27,7 @@ import { useFeatures } from "@/hooks/useFeatures";
 
 import { Modal } from "@/components/Modal";
 import { avatarEmoji } from "@/lib/avatars";
+import { formatPrice } from "@/lib/price";
 export function VenueProfileClient({
   item,
   initialProfile,
@@ -295,26 +295,22 @@ export function VenueProfileClient({
               groupedMenu.map(([category, items]) => (
                 <div key={category} className="space-y-3">
                   <h3 className="text-base font-black text-slate-900 dark:text-white font-display flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-amber-400"></span>
                     <span>{category}</span>
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {items.map((m) => (
-                      <div
-                        key={m.id}
-                        className="p-3.5 rounded-2xl bg-[#FFFFFF] dark:bg-[#EAF2F5] border border-slate-200 dark:border-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700 transition flex flex-col justify-between gap-2 "
-                      >
-                        <div className="flex items-start justify-between gap-2">
-                          <h4 className="text-sm font-bold text-slate-900 dark:text-white">{m.name}</h4>
-                          <span className="text-sm font-black tabular-nums text-amber-600 dark:text-amber-200 shrink-0">
-                            {m.price}
-                          </span>
-                        </div>
-                        {m.desc && (
-                          <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                            {m.desc}
-                          </p>
+                      <div key={m.id} className="flex gap-3 rounded-2xl border border-[#D6E4EA] bg-[#FFFFFF] p-3">
+                        {m.image && (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={m.image} alt={m.name} loading="lazy" className="h-20 w-20 shrink-0 rounded-xl object-cover" />
                         )}
+                        <div className="flex min-w-0 flex-1 flex-col gap-1">
+                          <div className="flex items-start justify-between gap-2">
+                            <h4 className="text-sm font-bold text-[#0B3A4A]">{m.name}</h4>
+                            <span className="shrink-0 text-sm font-bold tabular-nums text-[#0B3A4A]">{formatPrice(m.price)}</span>
+                          </div>
+                          {m.desc && <p className="text-xs leading-relaxed text-[#45636F]">{m.desc}</p>}
+                        </div>
                       </div>
                     ))}
                   </div>

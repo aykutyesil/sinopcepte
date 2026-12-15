@@ -8,6 +8,8 @@ export interface MenuItem {
   name: string;
   price: string;
   desc?: string;
+  /** Yüklenen ürün görseli (/api/images/...). */
+  image?: string;
 }
 
 export interface VenueProfileData {

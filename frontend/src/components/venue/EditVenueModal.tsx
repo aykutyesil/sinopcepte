@@ -5,6 +5,8 @@ import type { MenuItem, VenueProfileData } from "@/lib/venue-profile";
 import { saveVenueProfile } from "@/lib/venue-profile";
 
 import { Modal } from "@/components/Modal";
+import { uploadImage } from "@/lib/images";
+import { formatPrice } from "@/lib/price";
 export function EditVenueModal({
   profile,
   isOpen,
@@ -31,6 +33,25 @@ export function EditVenueModal({
   const [newMenuName, setNewMenuName] = useState("");
   const [newMenuPrice, setNewMenuPrice] = useState("");
   const [newMenuDesc, setNewMenuDesc] = useState("");
+  const [newMenuImage, setNewMenuImage] = useState<string | null>(null);
+  const [imageBusy, setImageBusy] = useState<string | null>(null);
+  const [imageError, setImageError] = useState<string | null>(null);
+
+  /** target: "new" yeni ürün, yoksa var olan ürünün id'si. */
+  const pickImage = async (file: File | undefined, target: string) => {
+    if (!file) return;
+    setImageBusy(target);
+    setImageError(null);
+    try {
+      const url = await uploadImage(file);
+      if (target === "new") setNewMenuImage(url);
+      else setMenu((prev) => prev.map((m) => (m.id === target ? { ...m, image: url } : m)));
+    } catch (e) {
+      setImageError(e instanceof Error ? e.message : "Görsel yüklenemedi.");
+    } finally {
+      setImageBusy(null);
+    }
+  };
 
   const [activeTab, setActiveTab] = useState<"info" | "photos" | "menu">("info");
 
@@ -56,11 +77,13 @@ export function EditVenueModal({
       name: newMenuName.trim(),
       price: newMenuPrice.trim(),
       desc: newMenuDesc.trim() || undefined,
+      image: newMenuImage ?? undefined,
     };
     setMenu([...menu, item]);
     setNewMenuName("");
     setNewMenuPrice("");
     setNewMenuDesc("");
+    setNewMenuImage(null);
   };
 
   const handleRemoveMenuItem = (id: string) => {
@@ -258,76 +281,107 @@ export function EditVenueModal({
             </div>
           )}
 
-          {activeTab === "menu"&& (
+          {activeTab === "menu" && (
             <div className="space-y-3">
-              <div className="p-3 rounded-2xl bg-[#F4F8FA] border border-slate-800 space-y-2">
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  <input
-                    type="text"
-                    value={newMenuCat}
-                    onChange={(e) => setNewMenuCat(e.target.value)}
-                    placeholder="Kategori (Örn: Kokteyller)"
-                    className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs"
+              <div className="space-y-2 rounded-2xl border border-[#D6E4EA] bg-[#F4F8FA] p-3">
+                <div className="flex gap-3">
+                  <ImagePicker
+                    id="menu-new-image"
+                    url={newMenuImage}
+                    busy={imageBusy === "new"}
+                    onPick={(f) => pickImage(f, "new")}
+                    onClear={() => setNewMenuImage(null)}
                   />
-                  <input
-                    type="text"
-                    value={newMenuName}
-                    onChange={(e) => setNewMenuName(e.target.value)}
-                    placeholder="Ürün Adı"
-                    className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs"
-                  />
-                  <input
-                    type="text"
-                    value={newMenuPrice}
-                    onChange={(e) => setNewMenuPrice(e.target.value)}
-                    placeholder="Fiyat (Örn: 220 ₺)"
-                    className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs col-span-2 sm:col-span-1"
-                  />
+                  <div className="grid flex-1 grid-cols-2 gap-2">
+                    <input
+                      type="text"
+                      value={newMenuName}
+                      onChange={(e) => setNewMenuName(e.target.value)}
+                      placeholder="Ürün adı"
+                      aria-label="Ürün adı"
+                      className={`${FIELD} col-span-2`}
+                    />
+                    <div className="relative">
+                      <input
+                        type="text"
+                        inputMode="decimal"
+                        value={newMenuPrice}
+                        onChange={(e) => setNewMenuPrice(e.target.value.replace(/[^\d.,]/g, ""))}
+                        placeholder="Fiyat"
+                        aria-label="Fiyat (TL)"
+                        className={`${FIELD} w-full pr-8`}
+                      />
+                      <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-[#45636F]" aria-hidden="true">
+                        ₺
+                      </span>
+                    </div>
+                    <input
+                      type="text"
+                      value={newMenuCat}
+                      onChange={(e) => setNewMenuCat(e.target.value)}
+                      placeholder="Kategori"
+                      aria-label="Kategori"
+                      className={FIELD}
+                    />
+                  </div>
                 </div>
                 <div className="flex gap-2">
                   <input
                     type="text"
                     value={newMenuDesc}
                     onChange={(e) => setNewMenuDesc(e.target.value)}
-                    placeholder="İçerik açıklaması (İsteğe bağlı)"
-                    className="flex-1 p-2 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs"
+                    placeholder="Açıklama (isteğe bağlı)"
+                    aria-label="Açıklama"
+                    className={`${FIELD} flex-1`}
                   />
                   <button
                     type="button"
                     onClick={handleAddMenuItem}
-                    className="px-3.5 py-2 rounded-xl font-bold transition text-xs shrink-0 bg-[#0B3A4A] hover:bg-[#0E4A5E] text-[#fff]"
+                    disabled={!newMenuName.trim() || !newMenuPrice.trim() || imageBusy === "new"}
+                    className="shrink-0 rounded-full bg-[#0B3A4A] px-4 py-2 text-sm font-bold text-[#fff] transition hover:bg-[#0E4A5E] disabled:opacity-40"
                   >
-                    + Ürünü Ekle
+                    Ürünü ekle
                   </button>
                 </div>
+                {imageError && (
+                  <p role="alert" className="text-xs font-semibold text-[#B02E25]">
+                    {imageError}
+                  </p>
+                )}
               </div>
 
-              <div className="space-y-1.5 max-h-60 overflow-y-auto pr-1">
+              <ul className="max-h-72 space-y-1.5 overflow-y-auto pr-1">
                 {menu.map((m) => (
-                  <div
-                    key={m.id}
-                    className="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 text-xs"
-                  >
-                    <div className="min-w-0 flex-1 pr-2">
+                  <li key={m.id} className="flex items-center gap-3 rounded-xl border border-[#D6E4EA] bg-[#FFFFFF] p-2.5">
+                    <ImagePicker
+                      id={`menu-img-${m.id}`}
+                      small
+                      url={m.image ?? null}
+                      busy={imageBusy === m.id}
+                      onPick={(f) => pickImage(f, m.id)}
+                      onClear={() => setMenu((prev) => prev.map((x) => (x.id === m.id ? { ...x, image: undefined } : x)))}
+                    />
+                    <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs tabular-nums text-amber-200 font-bold bg-amber-500/10 px-1.5 py-0.5 rounded">
-                          {m.category}
-                        </span>
-                        <span className="font-bold text-white truncate">{m.name}</span>
-                        <span className="text-emerald-200 tabular-nums font-bold shrink-0">{m.price}</span>
+                        <span className="truncate text-sm font-semibold text-[#0B3A4A]">{m.name}</span>
+                        <span className="shrink-0 text-sm font-bold tabular-nums text-[#0B3A4A]">{formatPrice(m.price)}</span>
                       </div>
-                      {m.desc && <p className="text-xs text-slate-400 truncate mt-0.5">{m.desc}</p>}
+                      <p className="truncate text-xs text-[#45636F]">
+                        {m.category}
+                        {m.desc ? ` · ${m.desc}` : ""}
+                      </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleRemoveMenuItem(m.id)}
-                      className="text-rose-400 hover:text-rose-300 p-1 text-xs shrink-0"
+                      className="shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold text-[#B02E25] hover:bg-[#B02E25]/10"
+                      aria-label={`${m.name} ürününü sil`}
                     >
                       Sil
                     </button>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           )}
 
@@ -349,5 +403,70 @@ export function EditVenueModal({
         </form>
       </div>
     </Modal>
+  );
+}
+
+const FIELD =
+  "rounded-xl border border-[#D6E4EA] bg-[#FFFFFF] px-3 py-2 text-sm text-[#0B3A4A] focus:border-[#0B3A4A] focus:outline-hidden";
+
+/** Ürün görseli seçici: kare önizleme; tıklayınca dosya seçilir, × ile kaldırılır. */
+function ImagePicker({
+  id,
+  url,
+  busy,
+  small = false,
+  onPick,
+  onClear,
+}: {
+  id: string;
+  url: string | null;
+  busy: boolean;
+  small?: boolean;
+  onPick: (f: File | undefined) => void;
+  onClear: () => void;
+}) {
+  const size = small ? "h-12 w-12" : "h-[88px] w-[88px]";
+  return (
+    <div className={`relative shrink-0 ${size}`}>
+      <label
+        htmlFor={id}
+        className={`flex h-full w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-dashed border-[#B2C8D1] bg-[#FFFFFF] text-[#45636F] transition hover:border-[#0B3A4A] hover:text-[#0B3A4A] ${busy ? "animate-pulse" : ""}`}
+        title={url ? "Görseli değiştir" : "Görsel ekle"}
+      >
+        {url ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={url} alt="" className="h-full w-full object-cover" />
+        ) : (
+          <span className="flex flex-col items-center gap-0.5 text-[11px] font-semibold">
+            <svg viewBox="0 0 24 24" className={small ? "h-5 w-5" : "h-6 w-6"} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4 6h16v12H4zM8 13l3-3 5 5M14 12l2-2 4 4M9 9.5h.01" />
+            </svg>
+            {!small && (busy ? "Yükleniyor" : "Görsel ekle")}
+          </span>
+        )}
+        <span className="sr-only">{url ? "Ürün görselini değiştir" : "Ürün görseli ekle"}</span>
+      </label>
+      <input
+        id={id}
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        className="sr-only"
+        disabled={busy}
+        onChange={(e) => {
+          onPick(e.target.files?.[0]);
+          e.target.value = "";
+        }}
+      />
+      {url && !busy && (
+        <button
+          type="button"
+          onClick={onClear}
+          aria-label="Görseli kaldır"
+          className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full border border-[#D6E4EA] bg-[#FFFFFF] text-xs text-[#0B3A4A] hover:bg-[#F4F8FA]"
+        >
+          ✕
+        </button>
+      )}
+    </div>
   );
 }

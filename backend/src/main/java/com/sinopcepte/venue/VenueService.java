@@ -104,7 +104,9 @@ public class VenueService {
 
         if (cmd.menu() != null) {
             try {
-                item.setMenuJson(MAPPER.writeValueAsString(cmd.menu()));
+                item.setMenuJson(MAPPER.writeValueAsString(cmd.menu().stream()
+                        .map(m -> new VenueMenuItem(m.category(), m.name(), m.price(), m.desc(), safeImage(m.image())))
+                        .toList()));
             } catch (Exception ignored) {}
         }
 
@@ -287,7 +289,8 @@ public class VenueService {
                                 m.path("category").asString("Genel"),
                                 m.path("name").asString(""),
                                 m.path("price").asString(""),
-                                m.hasNonNull("desc") ? m.path("desc").asString() : null
+                                m.hasNonNull("desc") ? m.path("desc").asString() : null,
+                                safeImage(m.hasNonNull("image") ? m.path("image").asString() : null)
                         ));
                     });
                 }
@@ -310,5 +313,10 @@ public class VenueService {
                 photos,
                 menu
         );
+    }
+
+    /** Menü görseli yalnız kendi yüklediğimiz görsel olabilir (dış adres / javascript: kaydedilmez). */
+    static String safeImage(String url) {
+        return url != null && url.matches("/api/images/img-[a-f0-9]{20}") ? url : null;
     }
 }
