@@ -191,7 +191,7 @@ export function Portal({ data }: { data: PortalData | null }) {
               query={query}
             />
           ) : activeTab === "sosyal" ? (
-            <ConfessionFeed me={me} />
+            <ConfessionFeed me={me} query={query} />
           ) : activeTab === "oyunlar" ? (
             <Okeye4Feed me={me} />
           ) : activeTab === "ilanlar" ? (
@@ -209,7 +209,7 @@ export function Portal({ data }: { data: PortalData | null }) {
           )}
         </main>
 
-        {CITY_TABS.has(activeTab) && <RightRail weather={weather} pharmacy={data?.pharmacy ?? null} events={events} />}
+        {CITY_TABS.has(activeTab) && <RightRail weather={weather} pharmacy={data?.pharmacy ?? null} events={events} social={activeTab === "sosyal"} query={query} onQuery={setQuery} />}
       </div>
 
       {isAdmin && <AdminFloatingBar onPanel={() => setPanelOpen(true)} onLogout={handleLogout} />}

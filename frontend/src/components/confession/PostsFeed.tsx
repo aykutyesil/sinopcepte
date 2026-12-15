@@ -18,9 +18,10 @@ import {
 } from "@/lib/posts";
 import type { AuthUser } from "@/lib/types";
 import { ListSkeleton } from "../ui";
+import { matchesQuery } from "@/lib/trends";
 
 /** Twitter tarzı akış: üstte yazma kutusu, altında zaman sıralı isimli gönderiler. */
-export function PostsFeed({ me }: { me?: AuthUser | null }) {
+export function PostsFeed({ me, query = "" }: { me?: AuthUser | null; query?: string }) {
   const [posts, setPosts] = useState<Post[] | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [body, setBody] = useState("");
@@ -116,11 +117,11 @@ export function PostsFeed({ me }: { me?: AuthUser | null }) {
         </div>
       ) : posts === null ? (
         <ListSkeleton />
-      ) : posts.length === 0 ? (
+      ) : posts.filter((p) => matchesQuery(`${p.body} ${p.authorHandle}`, query)).length === 0 ? (
         <div className="p-8 text-center text-sm text-slate-400">Henüz gönderi yok. İlk sen yaz.</div>
       ) : (
         <ul>
-          {posts.map((p) => (
+          {posts.filter((p) => matchesQuery(`${p.body} ${p.authorHandle}`, query)).map((p) => (
             <PostRow
               key={p.id}
               post={p}

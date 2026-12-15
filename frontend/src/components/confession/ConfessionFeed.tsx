@@ -16,8 +16,9 @@ import { ConfessionCard } from "./ConfessionCard";
 import { CreateConfessionModal } from "./CreateConfessionModal";
 import { PostsFeed } from "./PostsFeed";
 import { CHIP_OFF, CHIP_ON, ListSkeleton } from "../ui";
+import { matchesQuery } from "@/lib/trends";
 
-function ConfessionsList({ me }: { me?: AuthUser | null }) {
+function ConfessionsList({ me, query = "" }: { me?: AuthUser | null; query?: string }) {
   const router = useRouter();
   const [confessions, setConfessions] = useState<Confession[]>([]);
   const [sort, setSort] = useState<"new" | "hot">("new");
@@ -248,7 +249,7 @@ function ConfessionsList({ me }: { me?: AuthUser | null }) {
         </div>
       ) : (
         <div className="space-y-3">
-          {confessions.map((confession) => (
+          {confessions.filter((c) => matchesQuery(c.body, query)).map((confession) => (
             <ConfessionCard
               key={confession.id}
               confession={confession}
@@ -271,7 +272,7 @@ function ConfessionsList({ me }: { me?: AuthUser | null }) {
 }
 
 /** İki sekme: "Feed"(isimli, Twitter tarzı gönderiler) ve "İtiraflar"(anonim). */
-export function ConfessionFeed({ me }: { me?: AuthUser | null }) {
+export function ConfessionFeed({ me, query = "" }: { me?: AuthUser | null; query?: string }) {
   const [tab, setTab] = useState<"feed" | "itiraf">("feed");
   const tabs = [
     { key: "feed" as const, label: "Akış" },
@@ -293,7 +294,7 @@ export function ConfessionFeed({ me }: { me?: AuthUser | null }) {
           </button>
         ))}
       </div>
-      {tab === "feed" ? <PostsFeed me={me} /> : <ConfessionsList me={me} />}
+      {tab === "feed" ? <PostsFeed me={me} query={query} /> : <ConfessionsList me={me} query={query} />}
     </div>
   );
 }

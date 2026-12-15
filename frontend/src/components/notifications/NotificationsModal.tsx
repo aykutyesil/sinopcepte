@@ -10,7 +10,8 @@ import {
   type NotificationType,
 } from "@/lib/notifications";
 import { formatTimeAgo } from "@/lib/checkin";
-import type { FeedFilter } from "@/lib/types";
+import { useRouter } from "next/navigation";
+import { FEED_FILTERS, type FeedFilter } from "@/lib/types";
 
 import { Modal } from "@/components/Modal";
 export function NotificationsModal({
@@ -22,6 +23,7 @@ export function NotificationsModal({
   onClose: () => void;
   onNavigateFilter?: (filter: FeedFilter) => void;
 }) {
+  const router = useRouter();
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
   const [filterType, setFilterType] = useState<"all" | NotificationType>("all");
 
@@ -49,21 +51,14 @@ export function NotificationsModal({
     markAsRead(notif.id);
     refresh();
 
-    if (notif.actionUrl && onNavigateFilter) {
-      if (
-        notif.actionUrl === "all" ||
-        notif.actionUrl === "okeye4" ||
-        notif.actionUrl === "etkinlik" ||
-        notif.actionUrl === "mekan" ||
-        notif.actionUrl === "taksi" ||
-        notif.actionUrl === "tekel" ||
-        notif.actionUrl === "eczane" ||
-        notif.actionUrl === "cicek"
-      ) {
-        onNavigateFilter(notif.actionUrl as FeedFilter);
-        onClose();
-      }
-    }
+    const target = notif.actionUrl?.trim();
+    if (!target) return;
+    onClose();
+    // Adres ise oraya git; sekme/filtre adıysa o sekmeyi aç.
+    if (/^https?:\/\//.test(target)) window.open(target, "_blank", "noopener,noreferrer");
+    else if (target.startsWith("/")) router.push(target);
+    else if ((FEED_FILTERS as readonly string[]).includes(target) && onNavigateFilter) onNavigateFilter(target as FeedFilter);
+    else router.push("/");
   };
 
   const handleMarkAll = () => {
@@ -191,7 +186,15 @@ export function NotificationsModal({
             filtered.map((notif) => (
               <div
                 key={notif.id}
+                role="button"
+                tabIndex={0}
                 onClick={() => handleClickItem(notif)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleClickItem(notif);
+                  }
+                }}
                 className={`p-3.5 rounded-2xl border transition cursor-pointer flex items-start gap-3 relative group ${
                   notif.read
                     ? "bg-[#F4F8FA]/70 border-slate-800/80 hover:border-slate-700 opacity-80 hover:opacity-100"
@@ -228,9 +231,7 @@ export function NotificationsModal({
                       {formatTimeAgo(notif.timestamp)}
                     </span>
                     {notif.actionUrl && (
-                      <span className="text-xs text-cyan-400 group-hover:underline font-bold">
-                        Görüntüle →
-                      </span>
+                      <span className="text-xs font-semibold text-[#0B3A4A] group-hover:underline">Görüntüle</span>
                     )}
                   </div>
                 </div>
