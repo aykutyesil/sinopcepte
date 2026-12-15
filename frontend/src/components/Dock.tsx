@@ -37,7 +37,8 @@ export function Dock({
 }: {
   /** Geriye uyumluluk: etkinlikler artık sağ sütunda. */
   events?: readonly LiveEvent[];
-  filter: FeedFilter;
+  /** null: hiçbir sekme seçili değil (profil gibi sekme dışı sayfalar). */
+  filter: FeedFilter | null;
   onFilter: (f: FeedFilter) => void;
   onSecretTrigger: () => void;
   onOpenNotifications?: () => void;
@@ -185,7 +186,8 @@ function MobileTabBar({
   me,
 }: {
   items: typeof NAV;
-  filter: FeedFilter;
+  /** null: hiçbir sekme seçili değil (profil gibi sekme dışı sayfalar). */
+  filter: FeedFilter | null;
   onFilter: (f: FeedFilter) => void;
   onOpenNotifications?: () => void;
   unreadCount: number;

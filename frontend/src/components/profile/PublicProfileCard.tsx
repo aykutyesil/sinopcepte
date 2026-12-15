@@ -8,261 +8,331 @@ import type { Item, PublicProfile, AuthUser } from "@/lib/types";
 import { instagramUrl, validateInstagram } from "@/lib/validation";
 import { getOwnedVenues } from "@/lib/venue-profile";
 import { fetchMe, isAdmin as checkIsAdmin } from "@/lib/client-api";
-import { CARD } from "../auth/ui";
+import { fetchPosts, type Post } from "@/lib/posts";
+import { fetchLobbiesFromBackend, CATEGORY_INFO, type Lobby } from "@/lib/okeye4";
+import { SiteShell } from "../SiteShell";
+import { Icon } from "../icons";
+import { BTN_SECONDARY, ListSkeleton } from "../ui";
 import { ProfileAbout } from "./ProfileAbout";
 
 interface AdminUserDetail {
-  id: number;
   username: string;
   email: string | null;
   phone: string | null;
   role: string;
   checkinVisibility: string;
   anonymousMode: boolean;
-  createdAt: string;
   checkinCount: number;
   lobbyCount: number;
   confessionCount: number;
-  ownedVenues: string[];
 }
 
-/** Rozet şekli N8'de belirlenecek: dize ya da `{label|name|title, icon|emoji}` nesnesi savunmacı okunur. */
-function badgeView(b: unknown, i: number): { key: string; icon: string | null; label: string } | null {
-  if (typeof b === "string"&& b.trim()) return { key: `${i}:${b}`, icon: null, label: b };
+/** Rozet şekli N8'de belirlenecek: dize ya da `{label|name|title}` nesnesi savunmacı okunur. */
+function badgeLabel(b: unknown): string | null {
+  const clean = (t: string) => t.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, "").trim();
+  if (typeof b === "string" && clean(b)) return clean(b);
   if (b && typeof b === "object") {
     const o = b as Record<string, unknown>;
-    const pick = (...ks: string[]) => {
-      for (const k of ks) if (typeof o[k] === "string"&& (o[k] as string).trim()) return o[k] as string;
-      return null;
-    };
-    const label = pick("label", "name", "title", "key");
-    if (!label) return null;
-    return { key: `${i}:${label}`, icon: pick("icon", "emoji"), label };
+    for (const k of ["label", "name", "title", "key"]) if (typeof o[k] === "string" && clean(o[k] as string)) return clean(o[k] as string);
   }
   return null;
 }
 
-export function PublicProfileCard({
-  profile,
-  items = [],
-}: {
-  profile: PublicProfile;
-  items?: readonly Item[];
-}) {
+function shortDate(iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
+}
+
+const sameHandle = (a: string | undefined | null, b: string) =>
+  !!a && a.replace(/^@/, "").toLowerCase() === b.replace(/^@/, "").toLowerCase();
+
+/** Sinop denizi: kapakta lacivert üstüne açık dalga çizgileri. */
+function Cover() {
+  return (
+    <div className="relative h-36 sm:h-44 overflow-hidden bg-[#0B3A4A]" aria-hidden="true">
+      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 600 180" preserveAspectRatio="none">
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <path
+            key={i}
+            d={`M0 ${70 + i * 20} C 100 ${55 + i * 20}, 200 ${85 + i * 20}, 300 ${70 + i * 20} S 500 ${55 + i * 20}, 600 ${70 + i * 20}`}
+            fill="none"
+            stroke="#2F6F86"
+            strokeOpacity={0.25 + i * 0.1}
+            strokeWidth="2"
+          />
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+export function PublicProfileCard({ profile, items = [] }: { profile: PublicProfile; items?: readonly Item[] }) {
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
   const [adminDetail, setAdminDetail] = useState<AdminUserDetail | null>(null);
+  const [posts, setPosts] = useState<Post[] | null>(null);
+  const [lobbies, setLobbies] = useState<Lobby[] | null>(null);
+  const [tab, setTab] = useState<"posts" | "lobbies">("posts");
 
   useEffect(() => {
+    let alive = true;
     fetchMe()
       .then((u) => {
+        if (!alive) return;
         setCurrentUser(u);
         if (checkIsAdmin(u)) {
           fetch("/api/admin/users")
             .then((r) => (r.ok ? r.json() : []))
-            .then((allUsers: AdminUserDetail[]) => {
-              const match = allUsers.find(
-                (x) => x.username.toLowerCase() === profile.handle.toLowerCase()
-              );
-              if (match) setAdminDetail(match);
+            .then((all: AdminUserDetail[]) => {
+              const m = all.find((x) => sameHandle(x.username, profile.handle));
+              if (alive && m) setAdminDetail(m);
             })
             .catch(() => {});
         }
       })
       .catch(() => {});
+    fetchPosts()
+      .then((all) => alive && setPosts(all.filter((p) => !p.parentId && sameHandle(p.authorHandle, profile.handle))))
+      .catch(() => alive && setPosts([]));
+    fetchLobbiesFromBackend()
+      .then((all) => alive && setLobbies(all.filter((l) => sameHandle(l.host.handle, profile.handle))))
+      .catch(() => alive && setLobbies([]));
+    return () => {
+      alive = false;
+    };
   }, [profile.handle]);
 
+  const isOwn = sameHandle(currentUser?.handle, profile.handle);
   const joined = formatJoinDate(profile.createdAt);
   const ig = profile.instagram && !validateInstagram(profile.instagram) ? profile.instagram : null;
-  const badges = (Array.isArray(profile.badges) ? profile.badges : [])
-    .map(badgeView)
-    .filter((b): b is NonNullable<typeof b> => b !== null);
-
   const ownedVenues = getOwnedVenues(profile.handle, items);
-  const isAdminViewer = checkIsAdmin(currentUser);
+  const badges = [
+    ...(ownedVenues.length > 0 ? ["Mekan işletmecisi"] : []),
+    ...(Array.isArray(profile.badges) ? profile.badges : []).map(badgeLabel).filter((b): b is string => !!b),
+  ];
+  const study = [profile.school, profile.department].filter((x) => x && x.trim()).join(" · ");
 
-  return (
-    <div className="space-y-4">
-      {/*  ADMIN DENETİM KARTI (Sadece Admin Görür - Tanrı Modu) */}
-      {isAdminViewer && (
-        <section className="p-4 sm:p-5 rounded-2xl bg-linear-to-br from-amber-950/40 via-slate-900 to-[#F4F8FA] border-2 border-amber-500/60   space-y-3">
-          <div className="flex items-center justify-between border-b border-amber-500/30 pb-2.5">
-            <div className="flex items-center gap-2">
-              <div>
-                <h2 className="text-xs sm:text-sm font-black text-amber-300 font-display  ">
-                  Admin Denetim Kartı (Gizli Bilgiler)
-                </h2>
-                <p className="text-xs text-amber-200/70">
-                  Bu kutuyu sitede sadece sen ve sistem yöneticileri görebilir.
-                </p>
-              </div>
-            </div>
-            <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 tabular-nums text-xs font-bold border border-amber-500/40">
-              GOD MODE
-            </span>
-          </div>
+  const stats = [
+    { n: posts?.length, label: "Paylaşım" },
+    { n: lobbies?.length, label: "Okey masası" },
+    { n: ownedVenues.length, label: "Mekan" },
+    { n: badges.length, label: "Rozet" },
+  ];
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs tabular-nums">
-            <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
-              <span className="text-xs text-slate-400 block">E-Posta Adresi:</span>
-              <span className="text-white font-bold break-all">
-                {adminDetail?.email || "Kayıtlı değil"}
-              </span>
-            </div>
-
-            <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
-              <span className="text-xs text-slate-400 block">Telefon Numarası:</span>
-              {adminDetail?.phone ? (
-                <div className="flex items-center gap-2">
-                  <a
-                    href={`tel:${adminDetail.phone}`}
-                    className="text-emerald-400 hover:underline font-bold"
-                  >
-                     {adminDetail.phone}
-                  </a>
-                  <a
-                    href={`https://wa.me/${adminDetail.phone.replace(/[^0-9]/g, "")}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-500/40 text-xs text-emerald-300 hover:bg-emerald-900"
-                  >
-                     WhatsApp
-                  </a>
-                </div>
-              ) : (
-                <span className="text-slate-500">Kayıtlı değil</span>
-              )}
-            </div>
-
-            <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
-              <span className="text-xs text-slate-400 block">Rol & Yetki:</span>
-              <span className="text-amber-400 font-bold">
-                {adminDetail?.role === "ADMIN" ? "SİSTEM YÖNETİCİSİ (ADMIN)" : "Standart Üye (USER)"}
-              </span>
-            </div>
-
-            <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
-              <span className="text-xs text-slate-400 block">Gizlilik Tercihleri:</span>
-              <span className="text-slate-200">
-                Check-in: <strong className="text-cyan-400">{adminDetail?.checkinVisibility || "PUBLIC"}</strong> | Anonim Mod: <strong className={adminDetail?.anonymousMode ? "text-rose-400" : "text-slate-400"}>{adminDetail?.anonymousMode ? "AÇIK" : "KAPALI"}</strong>
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-around p-2 rounded-xl bg-slate-950/60 border border-slate-800 text-center text-xs">
-            <div>
-              <span className="text-xs text-slate-400 block">Toplam Check-in</span>
-              <strong className="text-cyan-400 tabular-nums text-sm">{adminDetail?.checkinCount ?? 0}</strong>
-            </div>
-            <div className="w-px h-6 bg-slate-800" />
-            <div>
-              <span className="text-xs text-slate-400 block">Açtığı Masa (Okeye 4)</span>
-              <strong className="text-amber-400 tabular-nums text-sm">{adminDetail?.lobbyCount ?? 0}</strong>
-            </div>
-            <div className="w-px h-6 bg-slate-800" />
-            <div>
-              <span className="text-xs text-slate-400 block">Yazdığı İtiraf</span>
-              <strong className="text-rose-400 tabular-nums text-sm">{adminDetail?.confessionCount ?? 0}</strong>
-            </div>
-          </div>
-        </section>
-      )}
-
-      <section className={CARD}>
-        <div className="flex flex-col items-center text-center">
-          <div className="story-ring">
-            <div className="w-24 h-24 rounded-full bg-[#FFFFFF] flex items-center justify-center text-5xl" aria-hidden="true">
-              {avatarEmoji(profile.avatar)}
-            </div>
-          </div>
-          <div className="flex items-center gap-2 mt-3 flex-wrap justify-center">
-            <h1 className="text-2xl font-black text-white font-display break-all">@{profile.handle}</h1>
-            {ownedVenues.length > 0 && (
-              <span className="text-xs tabular-nums font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1 ">
-                <span>Mekan Patronu</span>
-              </span>
-            )}
-          </div>
-          {joined && <p className="text-xs text-slate-400 mt-1">{joined} tarihinde katıldı</p>}
-          {profile.bio && (
-            <p className="mt-4 text-sm text-slate-200 whitespace-pre-line break-words max-w-full">{profile.bio}</p>
-          )}
-          {ig && (
-            <a
-              href={instagramUrl(ig)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-1.5 max-w-full text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-pink-300 transition"
-            >
-              <span className="truncate">@{ig}</span>
-            </a>
-          )}
-        </div>
-      </section>
-
-      <ProfileAbout
-        profile={profile}
-        isOwn={!!currentUser?.handle && currentUser.handle.replace(/^@/, "").toLowerCase() === profile.handle.toLowerCase()}
-      />
-
-      {/* Sahibi Olduğu Mekanlar */}
+  const aside = (
+    <>
+      <ProfileAbout profile={profile} isOwn={isOwn} />
       {ownedVenues.length > 0 && (
-        <section className={CARD}>
-          <div className="flex items-center gap-2 mb-3">
-            <div>
-              <h2 className="text-sm font-black text-white">Sahibi Olduğu Mekanlar ({ownedVenues.length})</h2>
-              <p className="text-xs text-slate-400">Onaylı patron temsilcisi olduğu mekan profilleri</p>
-            </div>
-          </div>
-          <div className="space-y-2">
+        <section className="rounded-2xl border border-[#D6E4EA] bg-[#FFFFFF] p-5">
+          <h2 className="mb-3 text-sm font-semibold text-[#0B3A4A]">İşlettiği mekanlar</h2>
+          <ul className="space-y-1">
             {ownedVenues.map((v) => (
-              <Link
-                key={v.itemId}
-                href={`/mekan/${v.itemId}`}
-                className="p-3 rounded-2xl bg-[#0B3A4A] border border-amber-500/30 hover:border-amber-400 flex items-center justify-between gap-3 group transition"
-              >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-white group-hover:text-amber-300 transition truncate">
-                      {v.title}
-                    </span>
-                    <span className="text-xs tabular-nums text-cyan-400 font-bold bg-cyan-950/60 px-1.5 py-0.2 rounded border border-cyan-500/30">
-                      {v.badge}
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-400 truncate mt-0.5"> {v.location}</p>
-                </div>
-                <span className="text-xs font-bold text-amber-400 shrink-0 group-hover:translate-x-1 transition">
-                  Mekan Profili & Menü →
-                </span>
-              </Link>
+              <li key={v.itemId}>
+                <Link href={`/mekan/${v.itemId}`} className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-[#F4F8FA]">
+                  <Icon name="venue" className="h-5 w-5 shrink-0 text-[#45636F]" />
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-semibold text-[#0B3A4A]">{v.title}</span>
+                    <span className="block truncate text-xs text-[#45636F]">{v.location}</span>
+                  </span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )}
-
-      <section className={CARD}>
-        <h2 className="text-sm font-black text-white mb-3">Rozetler</h2>
-        {badges.length === 0 && ownedVenues.length === 0 ? (
-          <p className="text-xs text-slate-400">Henüz rozet yok</p>
+      <section className="rounded-2xl border border-[#D6E4EA] bg-[#FFFFFF] p-5">
+        <h2 className="mb-3 text-sm font-semibold text-[#0B3A4A]">Rozetler</h2>
+        {badges.length === 0 ? (
+          <p className="text-sm text-[#45636F]">Henüz rozet yok. Check-in yaptıkça ve masa kurdukça gelir.</p>
         ) : (
-          <ul className="flex flex-wrap gap-2">
-            {ownedVenues.length > 0 && (
-              <li className="text-xs font-bold px-2.5 py-1 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300">
-                 Mekan Patronu
-              </li>
-            )}
+          <ul className="flex flex-wrap gap-1.5">
             {badges.map((b) => (
-              <li
-                key={b.key}
-                className="text-xs font-bold px-2.5 py-1 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-200 max-w-full truncate"
-              >
-                {b.icon && <span className="mr-1">{b.icon}</span>}
-                {b.label}
+              <li key={b} className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F0F3] px-3 py-1 text-sm text-[#0B3A4A]">
+                <Icon name="shield" className="h-4 w-4" />
+                {b}
               </li>
             ))}
           </ul>
         )}
       </section>
+    </>
+  );
+
+  return (
+    <SiteShell aside={aside}>
+      <div className="sticky top-0 z-20 flex items-center gap-4 border-b border-[#D6E4EA] bg-[#F4F8FA]/95 px-4 py-2.5 backdrop-blur">
+        <Link href="/sosyal" className="rounded-full p-2 text-[#0B3A4A] hover:bg-[#E8F0F3]" aria-label="Akışa dön">
+          <Icon name="arrowLeft" className="h-5 w-5" />
+        </Link>
+        <div className="min-w-0">
+          <p className="truncate font-display text-lg font-bold text-[#0B3A4A]">@{profile.handle}</p>
+          <p className="text-xs text-[#45636F]">{posts === null ? "…" : `${posts.length} paylaşım`}</p>
+        </div>
+      </div>
+
+      <Cover />
+
+      <div className="bg-[#FFFFFF] px-4 pb-4 sm:px-6">
+        <div className="flex items-end justify-between gap-3">
+          <div
+            className="relative z-10 -mt-14 flex h-28 w-28 items-center justify-center rounded-full border-4 border-[#FFFFFF] bg-[#E8F0F3] text-6xl sm:-mt-16 sm:h-32 sm:w-32"
+            aria-hidden="true"
+          >
+            {avatarEmoji(profile.avatar)}
+          </div>
+          {isOwn && (
+            <Link href="/profil" className={`${BTN_SECONDARY} mt-3 rounded-full`}>
+              Profili düzenle
+            </Link>
+          )}
+        </div>
+
+        <h1 className="mt-3 break-all font-display text-2xl font-bold text-[#0B3A4A]">@{profile.handle}</h1>
+        {profile.bio && <p className="mt-2 whitespace-pre-line break-words text-[15px] leading-relaxed text-[#0B3A4A]">{profile.bio}</p>}
+
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-[#45636F]">
+          {study && (
+            <li className="inline-flex items-center gap-1.5">
+              <Icon name="campus" className="h-4 w-4" />
+              {study}
+            </li>
+          )}
+          <li className="inline-flex items-center gap-1.5">
+            <Icon name="pin" className="h-4 w-4" />
+            Sinop
+          </li>
+          {ig && (
+            <li>
+              <a href={instagramUrl(ig)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-[#0B3A4A] hover:underline">
+                <Icon name="user" className="h-4 w-4" />@{ig}
+              </a>
+            </li>
+          )}
+          {joined && (
+            <li className="inline-flex items-center gap-1.5">
+              <Icon name="calendar" className="h-4 w-4" />
+              {joined} tarihinde katıldı
+            </li>
+          )}
+        </ul>
+
+        <dl className="mt-4 grid grid-cols-4 gap-2 border-t border-[#D6E4EA] pt-4">
+          {stats.map((s) => (
+            <div key={s.label} className="text-center">
+              <dt className="text-xs text-[#45636F]">{s.label}</dt>
+              <dd className="font-display text-xl font-bold text-[#0B3A4A]">{s.n ?? "–"}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      {/* Dar ekranda yan sütun yok: hakkında ve rozetler burada. */}
+      <div className="space-y-4 p-4 lg:hidden">{aside}</div>
+
+      <div role="tablist" aria-label="Profil içeriği" className="flex border-y border-[#D6E4EA] bg-[#FFFFFF]">
+        {(
+          [
+            ["posts", "Paylaşımlar"],
+            ["lobbies", "Okey masaları"],
+          ] as const
+        ).map(([k, label]) => (
+          <button
+            key={k}
+            type="button"
+            role="tab"
+            aria-selected={tab === k}
+            onClick={() => setTab(k)}
+            className={`flex-1 py-3.5 text-sm font-semibold transition hover:bg-[#F4F8FA] ${
+              tab === k ? "text-[#0B3A4A] shadow-[inset_0_-3px_0_#0B3A4A]" : "text-[#45636F]"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <div className="bg-[#FFFFFF]">
+        {tab === "posts" ? (
+          posts === null ? (
+            <div className="p-4"><ListSkeleton /></div>
+          ) : posts.length === 0 ? (
+            <Empty text={isOwn ? "Henüz paylaşım yapmadın." : `@${profile.handle} henüz paylaşım yapmadı.`} href={isOwn ? "/sosyal" : undefined} action="İlk paylaşımını yap" />
+          ) : (
+            <ul>
+              {posts.map((p) => (
+                <li key={p.id} className="flex gap-3 border-b border-[#D6E4EA] px-4 py-3.5 sm:px-6">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E8F0F3] text-xl" aria-hidden="true">
+                    {avatarEmoji(p.authorAvatar)}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm">
+                      <span className="font-semibold text-[#0B3A4A]">@{p.authorHandle}</span>
+                      <span className="text-[#45636F]"> · {shortDate(p.createdAt)}</span>
+                    </p>
+                    <p className="mt-0.5 whitespace-pre-line break-words text-[15px] text-[#0B3A4A]">{p.body}</p>
+                    <p className="mt-2 flex gap-5 text-xs text-[#45636F]">
+                      <span>{p.replies} yanıt</span>
+                      <span>{p.likes} beğeni</span>
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )
+        ) : lobbies === null ? (
+          <div className="p-4"><ListSkeleton /></div>
+        ) : lobbies.length === 0 ? (
+          <Empty text={isOwn ? "Henüz okey masası kurmadın." : `@${profile.handle} henüz masa kurmadı.`} href={isOwn ? "/okey" : undefined} action="Masa aç" />
+        ) : (
+          <ul>
+            {lobbies.map((l) => (
+              <li key={l.id}>
+                <Link href="/okey" className="flex items-center gap-3 border-b border-[#D6E4EA] px-4 py-3.5 hover:bg-[#F4F8FA] sm:px-6">
+                  <Icon name="okey" className="h-5 w-5 shrink-0 text-[#45636F]" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-semibold text-[#0B3A4A]">{l.title}</span>
+                    <span className="block truncate text-xs text-[#45636F]">
+                      {CATEGORY_INFO[l.category]?.label} · {l.venue} · {l.currentCount}/{l.totalCount}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-xs text-[#45636F]">{l.status === "open" ? "Açık" : l.status === "filled" ? "Doldu" : "Süresi doldu"}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {checkIsAdmin(currentUser) && adminDetail && (
+        <section className="m-4 rounded-2xl border border-[#B02E25]/30 bg-[#FFFFFF] p-5 text-sm">
+          <h2 className="font-semibold text-[#B02E25]">Yönetici bilgileri</h2>
+          <p className="mb-3 text-xs text-[#45636F]">Bu kutuyu yalnız yöneticiler görür.</p>
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-[#0B3A4A]">
+            <dt className="text-[#45636F]">E-posta</dt>
+            <dd className="break-all">{adminDetail.email || "Kayıtlı değil"}</dd>
+            <dt className="text-[#45636F]">Telefon</dt>
+            <dd>{adminDetail.phone ? <a href={`tel:${adminDetail.phone}`} className="underline">{adminDetail.phone}</a> : "Kayıtlı değil"}</dd>
+            <dt className="text-[#45636F]">Rol</dt>
+            <dd>{adminDetail.role === "ADMIN" ? "Yönetici" : "Üye"}</dd>
+            <dt className="text-[#45636F]">Check-in görünürlüğü</dt>
+            <dd>{adminDetail.checkinVisibility === "HIDDEN" ? "Gizli" : "Herkese açık"}{adminDetail.anonymousMode ? ", anonim mod açık" : ""}</dd>
+            <dt className="text-[#45636F]">Check-in / masa / itiraf</dt>
+            <dd>{adminDetail.checkinCount} / {adminDetail.lobbyCount} / {adminDetail.confessionCount}</dd>
+          </dl>
+        </section>
+      )}
+    </SiteShell>
+  );
+}
+
+function Empty({ text, href, action }: { text: string; href?: string; action: string }) {
+  return (
+    <div className="px-6 py-12 text-center">
+      <p className="text-sm text-[#45636F]">{text}</p>
+      {href && (
+        <Link href={href} className="mt-3 inline-block text-sm font-semibold text-[#0B3A4A] underline-offset-2 hover:underline">
+          {action}
+        </Link>
+      )}
     </div>
   );
 }

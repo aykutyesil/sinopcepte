@@ -20,9 +20,8 @@ function TagList({ title, items }: { title: string; items?: string[] }) {
 
 /** Okul/bölüm, hobiler, ilgi alanları, sevdikleri. Hiçbiri yoksa ve profil başkasınınsa hiç çizilmez. */
 export function ProfileAbout({ profile, isOwn }: { profile: PublicProfile; isOwn: boolean }) {
-  const study = [profile.school, profile.department].filter((x) => x && x.trim()).join(" · ");
   const hasAny =
-    !!study || !!profile.hobbies?.length || !!profile.interests?.length || !!profile.likes?.length;
+    !!profile.hobbies?.length || !!profile.interests?.length || !!profile.likes?.length;
   const { percent, missing } = profileCompletion(profile);
 
   if (!hasAny && !isOwn) return null;
@@ -55,12 +54,6 @@ export function ProfileAbout({ profile, isOwn }: { profile: PublicProfile; isOwn
         </div>
       )}
 
-      {study && (
-        <div>
-          <h3 className="mb-1 text-sm font-semibold text-[#45636F]">Okul</h3>
-          <p className="text-sm text-[#0B3A4A]">{study}</p>
-        </div>
-      )}
       <TagList title="Hobiler" items={profile.hobbies} />
       <TagList title="İlgi alanları" items={profile.interests} />
       <TagList title="Sevdikleri" items={profile.likes} />
