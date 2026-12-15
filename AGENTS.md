@@ -18,3 +18,13 @@ Ana oturumda sadece şu işleri yap:
 - Kodu yazdıktan sonra "Şunu yaptım, bunu ekledim" diye açıklama yapma.
 - Değişmeyen kod bloklarını tekrar ekrana basma.
 - Sadece doğrudan çözümü, diff'i ve varsa kritik uyarıyı yaz.
+
+## Projeyi çalıştırma (Docker YOK)
+Proje bitene kadar Docker kullanılmaz. Docker, `docker compose` ya da Testcontainers isteyen komut önerme/çalıştırma.
+Kurulum ve çalıştırma adımları README.md'deki "Yerelde Çalıştırma" bölümünde; kullanıcı "çalıştır", "açılmıyor" derse önce oraya bak.
+- Veritabanı: yerel PostgreSQL, `localhost:5432`, veritabanı ve kullanıcı `sinopcepte`. `.env`'deki `DB_PORT` Docker içindir, kullanma.
+- Backend: `backend/` içinde `.env` yüklenip `./mvnw spring-boot:run` (port 8080). Migration'lar açılışta otomatik uygulanır; eski `V*.sql` dosyasını asla değiştirme, yeni dosya ekle.
+- Frontend: `frontend/` içinde `npm run dev` (port 3000). `/api/*` istekleri backend'e gider.
+- Kontrol: frontend'de `npx tsc --noEmit`, `npm run lint`, `npm test`; backend'de `./mvnw -q test-compile`.
+- `.env` içindeki değerleri ekrana yazma, commit'leme.
+

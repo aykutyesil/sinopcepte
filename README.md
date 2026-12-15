@@ -35,23 +35,81 @@ tarayıcı ──► nginx (:FRONTEND_PORT, tek giriş) ──► Next.js (front
 
 ---
 
-## ▶️ Yerelde Çalıştırma
+## ▶️ Yerelde Çalıştırma (Docker YOK)
 
-Gerekenler: Docker Desktop. Geliştirme için ayrıca Node 24 ve Java 17.
+> **Proje bitene kadar Docker kullanmıyoruz.** Her şey bilgisayarda doğrudan çalışır:
+> PostgreSQL + backend (Spring Boot) + frontend (Next.js). `docker-compose.yml` ve `docker-*.bat` dosyalarına dokunma, sonra lazım olacak.
 
-1. Ortam dosyasını oluştur ve şifreleri doldur (`DB_PASSWORD`, `ADMIN_PASSWORD`):
-   ```bash
-   cp .env.example .env
-   ```
-2. Yığını başlat:
-   ```bash
-   docker compose -p sinopcepte up --build -d
-   ```
-3. Site: `http://localhost:<FRONTEND_PORT>` (varsayılan 3000). Yönetim girişi: logoya 3 kez hızlı tıkla, `.env`'deki `ADMIN_USERNAME` / `ADMIN_PASSWORD`.
-4. Durdurmak için:
-   ```bash
-   docker compose -p sinopcepte down
-   ```
+### 1. Bir kere kurulacaklar
+
+| Program | Sürüm | Not |
+|---|---|---|
+| **PostgreSQL** | 16 veya üstü | Kurulumda port **5432** kalsın |
+| **Java (JDK)** | 17 | `java -version` ile kontrol et |
+| **Node.js** | 24 | `node -v` ile kontrol et |
+
+Maven kurmana gerek yok, backend klasöründeki `mvnw` kendisi indirir.
+
+### 2. Veritabanını hazırla (bir kere)
+
+pgAdmin'de ya da `psql -U postgres` ile:
+
+```sql
+CREATE USER sinopcepte WITH PASSWORD 'sinopcepte';
+CREATE DATABASE sinopcepte OWNER sinopcepte;
+```
+
+Tabloları elle açma. Backend ilk açılışta hepsini kendisi kurar (Flyway).
+
+### 3. `.env` dosyası (bir kere)
+
+Proje kökünde:
+
+```powershell
+copy .env.example .env
+```
+
+`.env` içinde `DB_USERNAME=sinopcepte`, `DB_PASSWORD=sinopcepte` yap, `ADMIN_USERNAME` / `ADMIN_PASSWORD` için kendi admin bilgini yaz.
+`DB_PORT` Docker içindir, yerelde kullanılmaz (veritabanı hep 5432). `.env` git'e girmez, şifreni kimse görmez.
+
+### 4. Her seferinde: iki terminal aç
+
+**Terminal 1, backend** (Git Bash ile, proje kökünden):
+
+```bash
+cd backend
+set -a; . ../.env; set +a
+./mvnw spring-boot:run
+```
+
+`Started SinopcepteApplication` yazısını görünce hazırdır (ilk seferde birkaç dakika sürer). Adresi `http://localhost:8080`.
+
+**Terminal 2, frontend** (proje kökünden):
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+`npm install` yalnız ilk seferde ve `package.json` değişince gerekir. Site: **http://localhost:3000**
+
+### 5. Repoyu pull'ladıktan sonra
+
+1. Açık terminallerde `Ctrl+C` ile ikisini de durdur.
+2. Yukarıdaki iki komutu yeniden çalıştır. Yeni veritabanı değişiklikleri backend açılırken kendiliğinden uygulanır.
+3. `package.json` değiştiyse frontend'de bir kere `npm install`.
+
+### Sık görülen sorunlar
+
+| Belirti | Çözüm |
+|---|---|
+| Backend `Connection refused ... 5432` | PostgreSQL servisi çalışmıyor. Windows'ta Hizmetler'den `postgresql` servisini başlat. |
+| `password authentication failed` | `.env` içindeki `DB_USERNAME` / `DB_PASSWORD`, 2. adımda açtığın kullanıcıyla aynı değil. |
+| `Port 8080 was already in use` | Eski backend hâlâ açık. Görev Yöneticisi'nde `java.exe`'yi kapat ya da o terminalde `Ctrl+C`. |
+| Site açılıyor ama hiçbir şey kaydetmiyor / boş | Backend kapalı. Terminal 1'e bak. |
+| Mekan, profil gibi sayfalar ana sayfaya atıyor | Giriş yapmamışsın, bu bilerek böyle. Önce giriş yap. |
+| `Flyway ... checksum mismatch` | Eski bir migration dosyası değiştirilmiş. Dosyayı geri al, yeni değişikliği yeni bir `V<sayı>__...sql` dosyasına yaz. |
 
 ---
 
@@ -60,15 +118,16 @@ Gerekenler: Docker Desktop. Geliştirme için ayrıca Node 24 ve Java 17.
 ```bash
 cd backend && ./mvnw -q verify
 ```
+> Not: `verify` bazı testler için Docker (Testcontainers) ister; Docker olmadığı için o testler çalışmaz. Kod derleniyor mu diye `./mvnw -q test-compile` yeter.
 ```bash
 cd frontend && npm run build && npm run typecheck && npm run lint && npm run test
 ```
-Yığın çalışırken (proje kökünde):
+Backend ve frontend çalışırken (proje kökünde):
 ```bash
 node scripts/smoke.mjs --n7
 ```
 
-`scripts/ratelimit-check.mjs` hız sınırının sahte IP başlığıyla aşılamadığını ölçer; çalıştıran IP'nin girişini 10 dakika kilitler (sonra `docker compose -p sinopcepte restart backend`).
+`scripts/ratelimit-check.mjs` hız sınırının sahte IP başlığıyla aşılamadığını ölçer; çalıştıran IP'nin girişini 10 dakika kilitler (sonra backend'i durdurup yeniden başlat).
 
 ---
 
