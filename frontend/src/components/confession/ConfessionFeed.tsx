@@ -16,7 +16,8 @@ import { ConfessionCard } from "./ConfessionCard";
 import { CreateConfessionModal } from "./CreateConfessionModal";
 import { PostsFeed, type FeedMode } from "./PostsFeed";
 import { UnderlineTabs } from "../UnderlineTabs";
-import { ListSkeleton } from "../ui";
+import { BTN_SECONDARY, ListSkeleton } from "../ui";
+import { Icon } from "../icons";
 import { matchesQuery } from "@/lib/trends";
 import { TagClickContext } from "../RichText";
 
@@ -122,80 +123,62 @@ function ConfessionsList({
 
   return (
     <div className="space-y-4">
-      {/* Üst Banner & CTA */}
-      <div className="rounded-3xl p-4 sm:p-6 bg-[#0B3A4A] border border-indigo-500/40  relative overflow-hidden">
-        <div className="relative z-10">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-            <div className="flex items-center gap-2.5">
-              <div className="w-11 h-11 rounded-2xl bg-indigo-500/20 border border-indigo-500/50 flex items-center justify-center text-2xl  shrink-0"></div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h2 className="text-base sm:text-xl font-black text-white font-display">
-                    Sinop Gece İtirafları
-                  </h2>
-                  <span className="text-xs tabular-nums font-bold px-2 py-0.5 rounded-full bg-rose-500 text-[#fff] animate-pulse">
-                    %100 ANONİM
-                  </span>
-                </div>
-                <p className="text-xs text-slate-300 mt-0.5">
-                  Kimliğini gizle, Sinop gecesinde olup bitenleri veya kimseye
-                  diyemediklerini anlat!
-                </p>
-              </div>
+      {/* İtiraf yazma kartı: akıştaki yazma kutusuyla aynı açık zemin. */}
+      <section className="rounded-2xl border border-[#D6E4EA] bg-[#FFFFFF] p-4 sm:p-5" aria-labelledby="itiraf-baslik">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 id="itiraf-baslik" className="font-display text-lg font-bold text-[#0B3A4A]">
+                Sinop gece itirafları
+              </h2>
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F0F3] px-2.5 py-0.5 text-xs font-semibold text-[#0B3A4A]">
+                <Icon name="shield" className="h-3.5 w-3.5" />
+                Anonim
+              </span>
             </div>
-
-            <button
-              type="button"
-              onClick={handleOpenCreate}
-              className="px-4 py-2 rounded-2xl bg-[#0B3A4A] hover:from-rose-500 hover:to-indigo-500 text-[#fff] font-bold text-xs sm:text-sm transition  flex items-center justify-center gap-1.5 shrink-0 active:scale-95"
-            >
-              <span>+ İtiraf Yaz</span>
-            </button>
+            <p className="mt-1 text-sm text-[#45636F]">Adın görünmez. Kimseye diyemediğini burada anlat.</p>
           </div>
-
-          {/* Hızlı itiraf kutusu: yalnız üye girişi yapanlara */}
-          {isLoggedIn && (
-            <form
-              onSubmit={handleQuickSubmit}
-              className="mb-3 rounded-2xl bg-[#F4F8FA]/80 border border-indigo-500/30 focus-within:border-indigo-400 p-2.5 transition"
-            >
-              <textarea
-                rows={2}
-                maxLength={500}
-                value={quickBody}
-                onChange={(e) => setQuickBody(e.target.value)}
-                placeholder="Sinop gecesinde ne oldu? İtirafını buraya yaz, rumuzunla anonim paylaşılır..."
-                className="w-full bg-transparent text-sm text-white placeholder-slate-500 focus:outline-hidden resize-none"
-              />
-              {quickError && (
-                <p className="text-xs text-rose-400 font-bold mb-1.5">
-                  {quickError}
-                </p>
-              )}
-              <div className="flex items-center justify-between gap-2">
-                <span
-                  className={`tabular-nums text-xs ${500 - quickBody.length < 50 ? "text-rose-400" : "text-slate-500"}`}
-                >
-                  {500 - quickBody.length} karakter
-                </span>
-                <button
-                  type="submit"
-                  disabled={quickBusy || !quickBody.trim()}
-                  className="px-4 py-1.5 rounded-xl bg-[#0B3A4A] hover:from-rose-500 hover:to-indigo-500 disabled:opacity-50 text-[#fff] font-bold text-xs transition active:scale-95"
-                >
-                  {quickBusy ? "Paylaşılıyor..." : "Paylaş "}
-                </button>
-              </div>
-            </form>
-          )}
-
-          {/* İstatistik & Bilgi Çubuğu */}
-          <div className="pt-2 border-t border-indigo-500/20 flex flex-wrap items-center justify-between gap-2 text-xs text-indigo-200/80 tabular-nums">
-            <span> Karadeniz dalgaları sırrını saklar</span>
-            <span> Sıfır isim sızıntısı garantisi</span>
-          </div>
+          <button type="button" onClick={handleOpenCreate} className={`${BTN_SECONDARY} shrink-0 rounded-full`}>
+            Ayrıntılı yaz
+          </button>
         </div>
-      </div>
+
+        {/* Hızlı itiraf kutusu: yalnız üye girişi yapanlara */}
+        {isLoggedIn && (
+          <form
+            onSubmit={handleQuickSubmit}
+            className="mt-4 rounded-xl border border-[#D6E4EA] bg-[#F4F8FA] p-3 transition focus-within:border-[#0B3A4A]"
+          >
+            <label htmlFor="quick-confession" className="sr-only">
+              İtirafını yaz
+            </label>
+            <textarea
+              id="quick-confession"
+              rows={2}
+              maxLength={500}
+              value={quickBody}
+              onChange={(e) => setQuickBody(e.target.value)}
+              placeholder="Sinop gecesinde ne oldu? Yaz, anonim paylaşılsın."
+              className="w-full resize-none bg-transparent text-[15px] text-[#0B3A4A] placeholder-[#86A3AF] focus:outline-hidden"
+            />
+            {quickError && <p className="mb-1.5 text-xs font-semibold text-[#B02E25]">{quickError}</p>}
+            <div className="flex items-center justify-between gap-2">
+              <span className={`tabular-nums text-xs ${500 - quickBody.length < 50 ? "text-[#B02E25]" : "text-[#45636F]"}`}>
+                {500 - quickBody.length} karakter
+              </span>
+              <button
+                type="submit"
+                disabled={quickBusy || !quickBody.trim()}
+                className="rounded-full bg-[#0B3A4A] px-4 py-1.5 text-sm font-bold text-[#fff] transition hover:bg-[#0E4A5E] disabled:opacity-40"
+              >
+                {quickBusy ? "Paylaşılıyor..." : "Paylaş"}
+              </button>
+            </div>
+          </form>
+        )}
+
+        <p className="mt-3 text-xs text-[#45636F]">Karadeniz dalgaları sırrını saklar: itiraflarda isim hiçbir yerde gösterilmez.</p>
+      </section>
 
       {/* Filtre ve Sıralama Çubuğu */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1">
@@ -241,7 +224,7 @@ function ConfessionsList({
             onClick={() => setSort("new")}
             className={`px-2.5 py-1 rounded-xl text-xs font-bold transition ${
               sort === "new"
-                ? "bg-indigo-600 text-[#fff]"
+                ? "bg-[#0B3A4A] text-[#fff]"
                 : "text-slate-400 hover:text-white"
             }`}
           >
@@ -252,7 +235,7 @@ function ConfessionsList({
             onClick={() => setSort("hot")}
             className={`px-2.5 py-1 rounded-xl text-xs font-bold transition ${
               sort === "hot"
-                ? "bg-amber-600 text-white"
+                ? "bg-[#0B3A4A] text-[#fff]"
                 : "text-slate-400 hover:text-white"
             }`}
           >
@@ -276,7 +259,7 @@ function ConfessionsList({
           <button
             type="button"
             onClick={handleOpenCreate}
-            className="px-4 py-2 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-[#fff] text-xs font-bold transition"
+            className="px-4 py-2 rounded-2xl bg-[#0B3A4A] hover:bg-[#0E4A5E] text-[#fff] text-xs font-bold transition"
           >
             + İlk İtirafı Sen Yaz
           </button>

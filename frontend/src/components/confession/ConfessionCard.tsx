@@ -367,12 +367,12 @@ export function ConfessionCard({
                 onChange={(e) => setCommentText(e.target.value)}
                 placeholder={isLoggedIn ? "Bir şeyler yaz..." : "Yorum yapmak için giriş yapmalısın..."}
                 disabled={submittingComment}
-                className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-indigo-500 transition"
+                className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-[#0B3A4A] transition"
               />
               <button
                 type="submit"
                 disabled={submittingComment || !commentText.trim()}
-                className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-[#fff] font-bold text-xs transition shrink-0"
+                className="px-3.5 py-1.5 rounded-xl bg-[#0B3A4A] hover:bg-[#0E4A5E] disabled:opacity-50 text-[#fff] font-bold text-xs transition shrink-0"
               >
                 {submittingComment ? "..." : "Gönder"}
               </button>
@@ -384,7 +384,7 @@ export function ConfessionCard({
                   type="checkbox"
                   checked={isAnonymous}
                   onChange={(e) => setIsAnonymous(e.target.checked)}
-                  className="rounded border-slate-700 bg-slate-900 text-indigo-600 focus:ring-0"
+                  className="rounded border-slate-700 bg-slate-900 accent-[#0B3A4A] focus:ring-0"
                 />
                 <span>Anonim rumuzla yanıtla</span>
               </label>
