@@ -89,7 +89,9 @@ export function VenueProfileClient({
   }, [item.id]);
 
   const currentHandle = me?.handle || me?.username;
-  const isOwner = isVenueOwner(currentHandle, profile.itemId);
+  const isOwner =
+    isVenueOwner(currentHandle, profile.itemId) ||
+    (!!currentHandle && profile.ownerHandle?.replace(/^@/, "").toLowerCase() === currentHandle.toLowerCase());
 
   // Mekana ait etkinlikler (Portal etkinlikleri + mekan sahibinin ekledikleri - en yeni en başta)
   const venueEvents = useMemo(() => {

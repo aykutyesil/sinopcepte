@@ -75,3 +75,16 @@ export async function loadFeatures(): Promise<FeatureFlags> {
 export function siteUrl(): string {
   return (process.env.SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
 }
+
+/** Mekanın sunucudaki profili (sahip, menü, fotoğraflar). Katalog listesi bunları taşımaz. */
+export type ServerVenueProfile = {
+  ownerHandle: string | null;
+  photos: string[];
+  menu: { id?: string; category?: string; name: string; price: string; desc?: string | null; image?: string | null }[];
+};
+
+export async function loadVenueProfile(id: string): Promise<ServerVenueProfile | null> {
+  await connection();
+  const r = await getJson<ServerVenueProfile>(`/api/venues/${encodeURIComponent(id)}`);
+  return r.ok ? r.data : null;
+}

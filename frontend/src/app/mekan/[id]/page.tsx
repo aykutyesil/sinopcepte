@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { loadPortalData } from "@/lib/server-api";
-import { getVenueProfileById } from "@/lib/venue-profile";
+import { loadPortalData, loadVenueProfile } from "@/lib/server-api";
+import { getVenueProfileById, type MenuItem } from "@/lib/venue-profile";
 import { VenueProfileClient } from "@/components/venue/VenueProfileClient";
 import type { Item } from "@/lib/types";
 
@@ -50,7 +50,7 @@ async function VenueContent({
     notFound();
   }
 
-  const matchingItem: Item = items.find((i) => i.id === profile.itemId) || {
+  const baseItem: Item = items.find((i) => i.id === profile.itemId) || {
     id: profile.itemId,
     category: profile.category,
     title: profile.title,
@@ -63,10 +63,33 @@ async function VenueContent({
     mapUrl: profile.mapUrl,
   };
 
+  // Sahip, menü ve fotoğraflar katalogda yok; mekanın kendi kaydından gelir.
+  const server = await loadVenueProfile(profile.itemId);
+  const menu: MenuItem[] = (server?.menu ?? []).map((m, i) => ({
+    id: m.id ?? `menu-${i}`,
+    category: m.category || "Genel",
+    name: m.name,
+    price: m.price,
+    desc: m.desc ?? undefined,
+    image: m.image ?? undefined,
+  }));
+  const matchingItem = {
+    ...baseItem,
+    ...(server ? { ownerHandle: server.ownerHandle, menu, photos: server.photos } : {}),
+  } as Item;
+  const fullProfile = server
+    ? {
+        ...profile,
+        ownerHandle: server.ownerHandle ?? profile.ownerHandle,
+        menu: menu.length ? menu : profile.menu,
+        photos: server.photos?.length ? server.photos : profile.photos,
+      }
+    : profile;
+
   return (
     <VenueProfileClient
       item={matchingItem}
-      initialProfile={profile}
+      initialProfile={fullProfile}
       allItems={items}
       allEvents={events}
     />
