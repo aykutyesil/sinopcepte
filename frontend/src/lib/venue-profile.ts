@@ -126,12 +126,7 @@ const DEFAULT_PHOTOS: Record<string, string[]> = {
   ],
 };
 
-function getCategoryDefaultMenu(category: string): MenuItem[] {
-  return [
-    { id: "df-1", category: "Öne Çıkanlar", name: "Günün Özel İkramı / Menüsü", price: "Menüde", desc: "İşletmeye özel taze lezzetler" },
-    { id: "df-2", category: "İçecekler", name: "Demleme Çay & Kahve Çeşitleri", price: "Menüde", desc: "Günün her saati sıcak servis" },
-  ];
-}
+// Gerçek menü girilmediyse menü boştur; uydurma kalem gösterilmez (güveni sarsar).
 
 function readStorage<T>(key: string, fallback: T): T {
   if (typeof window === "undefined") return fallback;
@@ -227,14 +222,14 @@ export function getVenueProfile(item: Item): VenueProfileData {
     ? itemOverride.photos
     : itemPhotos?.length
     ? itemPhotos
-    : venuePhotoPool(item);
+    : []; // Stok fotoğraf mekanın fotoğrafı gibi gösterilmez.
 
   const itemMenu = (item as unknown as { menu?: MenuItem[] }).menu;
   const menu = itemOverride.menu?.length
     ? itemOverride.menu
     : itemMenu?.length
     ? itemMenu
-    : getCategoryDefaultMenu(item.category);
+    : [];
 
   const cleanLocation = (itemOverride.location || item.location || "Sinop").replace(/^📍\s*/, "");
   const defaultMap = `https://maps.google.com/?q=${encodeURIComponent("Sinop " + (itemOverride.title || item.title) + " " + cleanLocation)}`;
@@ -250,7 +245,7 @@ export function getVenueProfile(item: Item): VenueProfileData {
     phone: itemOverride.phone || item.phone || "",
     wa: itemOverride.wa || item.wa || "",
     mapUrl: itemOverride.mapUrl || item.mapUrl || defaultMap,
-    rating: itemOverride.rating || (typeof item.rating === "string" ? item.rating : "4.8"),
+    rating: itemOverride.rating || (typeof item.rating === "string" ? item.rating : ""),
     photos,
     menu,
     ownerHandle: assignedOwner,

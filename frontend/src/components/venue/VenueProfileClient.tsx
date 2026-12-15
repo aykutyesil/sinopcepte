@@ -20,7 +20,10 @@ import { sortEventsNewestFirst } from "@/lib/feed";
 import { EditVenueModal } from "./EditVenueModal";
 import { CreateVenueEventModal } from "./CreateVenueEventModal";
 import { ClaimVenueModal } from "./ClaimVenueModal";
-import { BrandMark } from "../BrandMark";
+import { Dock } from "../Dock";
+import { Icon } from "../icons";
+import { NotificationsModal } from "../notifications/NotificationsModal";
+import { TAB_PATHS, tabForFilter } from "@/lib/tabs";
 import { useFeatures } from "@/hooks/useFeatures";
 
 import { Modal } from "@/components/Modal";
@@ -37,7 +40,11 @@ export function VenueProfileClient({
   const router = useRouter();
   const [profile, setProfile] = useState<VenueProfileData>(initialProfile);
   const [me, setMe] = useState<AuthUser | null>(null);
-  const [activeTab, setActiveTab] = useState<"menu" | "photos" | "events" | "swarm">("menu");
+  const [meKnown, setMeKnown] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<"menu" | "photos" | "events" | "swarm">(() =>
+    initialProfile.menu.length > 0 ? "menu" : initialProfile.photos.length > 0 ? "photos" : "events",
+  );
   const features = useFeatures();
   const checkinOn = features.checkin === true;
   const businessOn = features.business === true;
@@ -61,9 +68,14 @@ export function VenueProfileClient({
       if (alive) refreshProfile();
     }, 0);
 
-    fetchMe().then((u) => {
-      if (alive) setMe(u);
-    }).catch(() => {});
+    fetchMe()
+      .then((u) => {
+        if (alive) setMe(u);
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (alive) setMeKnown(true);
+      });
 
     const onUpdate = () => refreshProfile();
     window.addEventListener(VENUE_UPDATED_EVENT, onUpdate);
@@ -105,99 +117,77 @@ export function VenueProfileClient({
   }, [profile.menu]);
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-800 dark:bg-[#F4F8FA] dark:text-slate-100 pb-20 transition-colors duration-150">
-      {/* Üst Navigasyon */}
-      <header className="sticky top-0 z-30 backdrop-blur-xl bg-white/90 dark:bg-[#F4F8FA]/90 border-b border-slate-200/90 dark:border-slate-800/80 px-4 py-3">
+    <>
+    <div className="max-w-[1920px] mx-auto flex min-h-screen w-full lg:px-[5%] bg-[#F4F8FA]">
+      <Dock
+        filter="mekan"
+        onFilter={(f) => router.push(TAB_PATHS[tabForFilter(f)])}
+        onSecretTrigger={() => router.push("/")}
+        onOpenNotifications={() => setNotifOpen(true)}
+        me={meKnown ? me : undefined}
+      />
+    <div className="flex-1 min-w-0 pb-24 text-[#0B3A4A]">
+      <header className="sticky top-0 z-30 border-b border-[#D6E4EA] bg-[#F4F8FA]/95 backdrop-blur px-4 py-3">
         <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => router.back()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 border border-slate-200/90 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-slate-300 dark:hover:text-white dark:border-slate-800 font-bold text-xs transition"
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-semibold text-[#0B3A4A] hover:bg-[#E8F0F3]"
           >
-            <span>←</span>
-            <span>Geri Dön</span>
-          </button>
-
-          <Link href="/" className="flex items-center gap-2">
-            <BrandMark size={28} className="w-7 h-7" />
-            <span className="font-display font-black text-slate-900 dark:text-white text-sm hidden xs:inline">
-              Sinop<span className="text-rose-500">Cepte</span>
-            </span>
+            <Icon name="arrowLeft" className="h-4 w-4" />
+            Mekanlar
           </Link>
-
-          <div className="flex items-center gap-2">
-            {isOwner ? (
-              <button
-                type="button"
-                onClick={() => setEditOpen(true)}
-                className="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition shadow-md flex items-center gap-1.5"
-              >
-                <span>⚙️</span>
-                <span className="hidden sm:inline">Mekanı Yönet</span>
-              </button>
-            ) : !profile.ownerHandle ? (
-              <button
-                type="button"
-                onClick={() => setClaimOpen(true)}
-                className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-600 hover:opacity-95 text-white font-bold text-xs transition shadow-md flex items-center gap-1.5"
-              >
-                <span>🏪</span>
-                <span className="hidden sm:inline">Patron Yetkisi İste</span>
-              </button>
-            ) : null}
-          </div>
+          {isOwner && (
+            <button
+              type="button"
+              onClick={() => setEditOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#0B3A4A]/30 px-3 py-1.5 text-sm font-semibold text-[#0B3A4A] hover:bg-[#E8F0F3]"
+            >
+              <Icon name="settings" className="h-4 w-4" />
+              Mekanı yönet
+            </button>
+          )}
         </div>
       </header>
 
       <main id="icerik" tabIndex={-1} className="max-w-4xl mx-auto px-3 sm:px-6 pt-5 sm:pt-7 space-y-6">
-        {/* Mekan Başlık & Kahraman Kartı */}
-        <section className="rounded-3xl p-5 sm:p-7 bg-white dark:bg-gradient-to-br dark:from-[#FFFFFF] dark:via-[#EAF2F5] dark:to-[#F4F8FA] border border-slate-200 dark:border-slate-800 shadow-xs dark:shadow-2xl relative overflow-hidden">
-          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <section className="rounded-2xl border border-[#D6E4EA] bg-[#FFFFFF] p-5 sm:p-7">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-5">
             <div className="min-w-0 space-y-2">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-800 dark:bg-cyan-500/20 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-500/40">
-                  {profile.badge}
-                </span>
-                <span className="text-amber-600 dark:text-amber-400 text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100/80 dark:bg-amber-400/10 border border-amber-300 dark:border-amber-400/20">
-                  ★ {profile.rating}
-                </span>
-
+              <div className="flex items-center gap-2 flex-wrap text-xs">
+                {profile.badge && (
+                  <span className="rounded-full bg-[#E8F0F3] px-2.5 py-0.5 font-semibold text-[#0B3A4A]">{profile.badge}</span>
+                )}
+                {profile.rating && (
+                  <span className="font-semibold text-[#0B3A4A]">
+                    <span className="text-[#C27B12]" aria-hidden="true">★</span> {profile.rating}
+                    <span className="sr-only"> puan</span>
+                  </span>
+                )}
                 {profile.ownerHandle && (
-                  <Link
-                    href={`/u/${profile.ownerHandle}`}
-                    className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/40 hover:opacity-90 transition flex items-center gap-1"
-                    title="Mekan Sahibinin Profilini Gör"
-                  >
-                    <span>👑 Patron:</span>
-                    <span className="font-mono">@{profile.ownerHandle}</span>
-                    <span>↗</span>
+                  <Link href={`/u/${profile.ownerHandle}`} className="text-[#45636F] hover:text-[#0B3A4A] hover:underline">
+                    İşletmeci: @{profile.ownerHandle}
                   </Link>
                 )}
               </div>
 
-              <h1 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white font-display">
-                {profile.title}
-              </h1>
+              <h1 className="font-display text-2xl sm:text-4xl font-black text-[#0B3A4A]">{profile.title}</h1>
 
-              <p className="text-xs sm:text-sm text-cyan-700 dark:text-cyan-300/90 font-medium flex items-center gap-1.5">
-                <span>📍</span>
+              <p className="flex items-center gap-1.5 text-sm text-[#45636F]">
+                <Icon name="pin" className="h-4 w-4 shrink-0" />
                 <span>{profile.location}</span>
               </p>
 
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl pt-1">
-                {profile.desc}
-              </p>
+              <p className="max-w-2xl pt-1 text-sm leading-relaxed text-[#45636F]">{profile.desc}</p>
             </div>
 
-            {/* Hızlı Aksiyon Butonları */}
-            <div className="flex flex-wrap sm:flex-col gap-2 shrink-0 pt-2 sm:pt-0">
+            <div className="flex flex-wrap sm:flex-col gap-2 shrink-0 sm:w-48">
               {profile.phone && (
                 <a
                   href={`tel:${profile.phone}`}
-                  className="flex-1 sm:flex-none px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200/90 dark:border-transparent dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-xs"
+                  className="flex flex-1 sm:flex-none items-center justify-center gap-2 rounded-xl bg-[#0B3A4A] px-4 py-2.5 text-sm font-semibold text-[#fff] transition hover:bg-[#0E4A5E]"
                 >
-                  <span>📞</span>
-                  <span>{profile.phone}</span>
+                  <Icon name="phone" className="h-4 w-4" />
+                  Ara
                 </a>
               )}
               {profile.wa && (
@@ -205,55 +195,42 @@ export function VenueProfileClient({
                   href={`https://wa.me/${profile.wa.replace(/\D/g, "")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 sm:flex-none px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-[#fff] font-bold text-xs transition flex items-center justify-center gap-2 shadow"
+                  className="flex flex-1 sm:flex-none items-center justify-center gap-2 rounded-xl border border-[#0B3A4A]/30 px-4 py-2.5 text-sm font-semibold text-[#0B3A4A] transition hover:bg-[#E8F0F3]"
                 >
-                  <span>💬 WhatsApp</span>
+                  <Icon name="chat" className="h-4 w-4" />
+                  WhatsApp
                 </a>
               )}
               <a
                 href={profile.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 sm:flex-none px-4 py-2.5 rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:opacity-95 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow"
+                className="flex flex-1 sm:flex-none items-center justify-center gap-2 rounded-xl border border-[#0B3A4A]/30 px-4 py-2.5 text-sm font-semibold text-[#0B3A4A] transition hover:bg-[#E8F0F3]"
               >
-                <span>🗺️ Haritada Aç</span>
+                <Icon name="pin" className="h-4 w-4" />
+                Yol tarifi
               </a>
             </div>
           </div>
 
-          {businessOn && !isOwner && (
-            <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
-              Bu işletmenin sahibi misin?{" "}
-              <Link
-                href={`/isletmeler?mekan=${encodeURIComponent(profile.itemId)}`}
-                className="font-semibold text-slate-800 dark:text-slate-200 underline-offset-2 hover:underline"
-              >
-                Bilgilerini güncelle, Google Haritalar&apos;da da görün
-              </Link>
-            </p>
-          )}
-
           {/* Patron Yetkisi Çubuğu */}
           {isOwner && (
-            <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3 bg-amber-50 dark:bg-amber-500/10 p-3 rounded-2xl border border-amber-200 dark:border-amber-500/30">
-              <div className="flex items-center gap-2 text-xs text-amber-900 dark:text-amber-200">
-                <span className="text-base">👑</span>
-                <span>Bu mekanın onaylı patronusunuz. Bilgileri ve menüyü doğrudan düzenleyebilirsiniz.</span>
-              </div>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#E8F0F3] p-3">
+              <p className="text-sm text-[#0B3A4A]">Bu mekanın işletmecisisin. Bilgileri, menüyü ve etkinlikleri sen düzenlersin.</p>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setEventOpen(true)}
-                  className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-[#fff] font-bold text-xs transition flex items-center gap-1 shadow"
+                  className="rounded-lg bg-[#0B3A4A] px-3 py-1.5 text-sm font-semibold text-[#fff] hover:bg-[#0E4A5E]"
                 >
-                  <span>➕ Yeni Etkinlik</span>
+                  Etkinlik ekle
                 </button>
                 <button
                   type="button"
                   onClick={() => setEditOpen(true)}
-                  className="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition flex items-center gap-1 shadow"
+                  className="rounded-lg border border-[#0B3A4A]/30 px-3 py-1.5 text-sm font-semibold text-[#0B3A4A] hover:bg-[#FFFFFF]"
                 >
-                  <span>⚙️ Bilgileri Düzenle</span>
+                  Bilgileri düzenle
                 </button>
               </div>
             </div>
@@ -262,34 +239,35 @@ export function VenueProfileClient({
 
         {/* Sekme Butonları */}
         <div className="flex items-center gap-2 p-1.5 bg-white dark:bg-[#EAF2F5] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto no-scrollbar shadow-xs dark:shadow-none">
+          {profile.menu.length > 0 && (
           <button
             type="button"
             onClick={() => setActiveTab("menu")}
             className={`flex-1 min-w-[100px] py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-              activeTab === "menu" ? "bg-rose-600 text-[#fff] shadow-xs" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60"
+              activeTab === "menu" ? "bg-[#0B3A4A] text-[#fff]" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60"
             }`}
           >
-            <span>🍽️</span>
-            <span>Menü & Fiyatlar ({profile.menu.length})</span>
+            <span>Menü ({profile.menu.length})</span>
           </button>
+          )}
+          {profile.photos.length > 0 && (
           <button
             type="button"
             onClick={() => setActiveTab("photos")}
             className={`flex-1 min-w-[100px] py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-              activeTab === "photos" ? "bg-rose-600 text-[#fff] shadow-xs" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60"
+              activeTab === "photos" ? "bg-[#0B3A4A] text-[#fff]" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60"
             }`}
           >
-            <span>📸</span>
             <span>Fotoğraflar ({profile.photos.length})</span>
           </button>
+          )}
           <button
             type="button"
             onClick={() => setActiveTab("events")}
             className={`flex-1 min-w-[100px] py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-              activeTab === "events" ? "bg-rose-600 text-[#fff] shadow-xs" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60"
+              activeTab === "events" ? "bg-[#0B3A4A] text-[#fff]" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60"
             }`}
           >
-            <span>🎉</span>
             <span>Etkinlikler ({venueEvents.length})</span>
           </button>
           {checkinOn && (
@@ -297,10 +275,9 @@ export function VenueProfileClient({
             type="button"
             onClick={() => setActiveTab("swarm")}
             className={`flex-1 min-w-[100px] py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-              activeTab === "swarm" ? "bg-rose-600 text-[#fff] shadow-xs" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60"
+              activeTab === "swarm" ? "bg-[#0B3A4A] text-[#fff]" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60"
             }`}
           >
-            <span>📍</span>
             <span>Şu An Buradalar ({activeUsers.length})</span>
           </button>
           )}
@@ -540,6 +517,25 @@ export function VenueProfileClient({
             </div>
           </section>
         )}
+        {!isOwner && (!profile.ownerHandle || businessOn) && (
+          <p className="border-t border-[#D6E4EA] pt-5 text-sm text-[#45636F]">
+            Bu işletmenin sahibi misin?{" "}
+            {!profile.ownerHandle && (
+              <button type="button" onClick={() => setClaimOpen(true)} className="font-semibold text-[#0B3A4A] underline-offset-2 hover:underline">
+                Yönetim yetkisi iste
+              </button>
+            )}
+            {!profile.ownerHandle && businessOn && " · "}
+            {businessOn && (
+              <Link
+                href={`/isletmeler?mekan=${encodeURIComponent(profile.itemId)}`}
+                className="font-semibold text-[#0B3A4A] underline-offset-2 hover:underline"
+              >
+                Google Haritalar&apos;da da görün
+              </Link>
+            )}
+          </p>
+        )}
       </main>
 
       {/* Lightbox / Fotoğraf Büyütme Modalı */}
@@ -594,5 +590,12 @@ export function VenueProfileClient({
         />
       )}
     </div>
+    </div>
+    <NotificationsModal
+      isOpen={notifOpen}
+      onClose={() => setNotifOpen(false)}
+      onNavigateFilter={(f) => router.push(TAB_PATHS[tabForFilter(f)])}
+    />
+    </>
   );
 }

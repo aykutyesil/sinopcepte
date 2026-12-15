@@ -12,6 +12,7 @@ import { SelectVenueModal } from "./SelectVenueModal";
 import { SinopMap } from "./SinopMap";
 import { PLACE_CATEGORIES, categoryColor, categoryIcon, categoryLabel, categoryShort, hasLocation, type PlaceCategory } from "@/lib/places";
 import { MapSymbols, MiniMap } from "./MiniMap";
+import { Icon } from "../icons";
 
 type VenueSubFilter = "all" | PlaceCategory;
 
@@ -127,82 +128,77 @@ export function VenueFeed({
       </div>
 
       {filteredItems.length > 0 ? (
-        <div className="grid grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-2.5 sm:gap-4" data-testid="venue-grid">
+        <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-2.5 sm:gap-3" data-testid="venue-grid">
           {visibleItems.map((item) => {
             const color = categoryColor(item.category);
             const phone = (item.phone ?? "").replace(/\s/g, "");
             const rating = item.rating ? Number(item.rating) : null;
-            const desc = (item.desc ?? "").trim();
             return (
               <article
                 key={item.id}
-                className="group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#D6E4EA] bg-[#FFFFFF] transition hover:-translate-y-0.5 hover:border-[#0B3A4A]/30 hover:shadow-[0_10px_24px_-12px_rgba(11,58,74,0.35)]"
+                className="group relative flex min-w-0 items-center gap-3 rounded-2xl border border-[#D6E4EA] bg-[#FFFFFF] p-2.5 pr-3 transition hover:border-[#0B3A4A]/40"
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#E8F0F3]">
+                <div className="relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-xl bg-[#E8F0F3]">
                   {venueHasOwnPhoto(item, useStorage) ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={venueCoverPhoto(item, useStorage)}
-                      alt=""
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    />
+                    <img src={venueCoverPhoto(item, useStorage)} alt="" loading="lazy" className="h-full w-full object-cover" />
                   ) : hasLocation(item) ? (
                     <MiniMap lat={item.lat} lng={item.lng} color={color} />
                   ) : (
-                    // Konumu ve fotoğrafı olmayan yer: harita/stok görsel yerine kategori ikonu.
-                    <div
-                      className="flex h-full w-full items-center justify-center"
-                      style={{ backgroundColor: `${color}1A` }}
-                      aria-hidden="true"
-                    >
-                      <span className="text-4xl">{categoryIcon(item.category)}</span>
+                    <div className="flex h-full w-full items-center justify-center" style={{ backgroundColor: `${color}1F` }} aria-hidden="true">
+                      <span className="text-3xl">{categoryIcon(item.category)}</span>
                     </div>
-                  )}
-                  <span
-                    className="absolute left-2.5 top-2.5 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#fff] shadow-sm"
-                    style={{ backgroundColor: color }}
-                  >
-                    <span aria-hidden="true">{categoryShort(item.category)}</span>
-                    <span className="sr-only">{categoryLabel(item.category)}</span>
-                  </span>
-                  {rating !== null && !Number.isNaN(rating) && (
-                    <span className="absolute right-2.5 top-2.5 rounded-full bg-[#FFFFFF]/95 px-2 py-0.5 text-[11px] font-bold text-[#0B3A4A] shadow-sm">
-                      <span className="text-[#E39A22]">★</span> {rating.toFixed(1)}
-                    </span>
                   )}
                 </div>
 
-                <div className="flex flex-1 flex-col gap-1 p-3">
+                <div className="min-w-0 flex-1">
                   <Link
                     href={venueHref(item.id, items)}
-                    className="font-display text-[15px] font-bold leading-snug text-[#0B3A4A] after:absolute after:inset-0 after:content-[''] line-clamp-2"
+                    className="block truncate font-display text-[15px] font-bold leading-snug text-[#0B3A4A] after:absolute after:inset-0 after:rounded-2xl after:content-['']"
                   >
                     {item.title}
                   </Link>
-                  <span className="truncate text-xs text-[#45636F]">{item.location.replace(/^📍\s*/, "")}</span>
-                  {desc && <span className="line-clamp-2 text-xs leading-relaxed text-[#4F6F7C]">{desc}</span>}
+                  <p className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-[#45636F]">
+                    <span className="inline-block h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: color }} aria-hidden="true" />
+                    <span className="shrink-0">{categoryShort(item.category)}</span>
+                    <span className="sr-only">({categoryLabel(item.category)})</span>
+                    {item.location && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="truncate">{item.location.replace(/^📍\s*/, "")}</span>
+                      </>
+                    )}
+                  </p>
+                  {rating !== null && !Number.isNaN(rating) && (
+                    <p className="mt-0.5 text-xs font-semibold text-[#0B3A4A]">
+                      <span className="text-[#C27B12]" aria-hidden="true">★</span> {rating.toFixed(1)}
+                      <span className="sr-only"> puan</span>
+                    </p>
+                  )}
+                </div>
 
-                  <div className="relative z-10 mt-auto flex gap-1.5 pt-2">
-                    {hasLocation(item) && (
-                      <button
-                        type="button"
-                        onClick={() => setMapFocus({ id: item.id, n: Date.now() })}
-                        className="flex-1 rounded-lg bg-[#E8F0F3] px-2 py-1.5 text-xs font-semibold text-[#0B3A4A] transition hover:bg-[#D6E4EA]"
-                      >
-                        Haritada
-                      </button>
-                    )}
-                    {phone && (
-                      <a
-                        href={`tel:${phone}`}
-                        className="flex-1 rounded-lg px-2 py-1.5 text-center text-xs font-semibold text-[#fff] transition hover:opacity-90"
-                        style={{ backgroundColor: color }}
-                      >
-                        Ara
-                      </a>
-                    )}
-                  </div>
+                <div className="relative z-10 flex shrink-0 items-center gap-1">
+                  {hasLocation(item) && (
+                    <button
+                      type="button"
+                      onClick={() => setMapFocus({ id: item.id, n: Date.now() })}
+                      className="rounded-lg p-2 text-[#45636F] transition hover:bg-[#E8F0F3] hover:text-[#0B3A4A]"
+                      aria-label={`${item.title} haritada göster`}
+                      title="Haritada göster"
+                    >
+                      <Icon name="pin" className="h-5 w-5" />
+                    </button>
+                  )}
+                  {phone && (
+                    <a
+                      href={`tel:${phone}`}
+                      className="rounded-lg p-2 text-[#45636F] transition hover:bg-[#E8F0F3] hover:text-[#0B3A4A]"
+                      aria-label={`${item.title} ara`}
+                      title="Ara"
+                    >
+                      <Icon name="phone" className="h-5 w-5" />
+                    </a>
+                  )}
                 </div>
               </article>
             );

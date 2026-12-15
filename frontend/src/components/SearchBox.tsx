@@ -1,29 +1,38 @@
 "use client";
 
-export function SearchBox({ query, onQuery }: { query: string; onQuery: (q: string) => void }) {
+import { Icon } from "./icons";
+
+export function SearchBox({
+  query,
+  onQuery,
+  placeholder = "Ara",
+}: {
+  query: string;
+  onQuery: (q: string) => void;
+  placeholder?: string;
+}) {
   const handleInput = (val: string) => onQuery((val || "").trim() ? val : "");
   const searching = query.trim() !== "";
 
   return (
-    <div className="bg-[#FFFFFF] border border-slate-800/80 rounded-xl px-3.5 py-2 flex items-center gap-2.5 focus-within:border-slate-600 transition">
-      <svg className="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-      </svg>
+    <div className="flex items-center gap-2.5 rounded-xl border border-[#D6E4EA] bg-[#FFFFFF] px-3.5 py-2.5 transition focus-within:border-[#0B3A4A]">
+      <Icon name="search" className="h-5 w-5 shrink-0 text-[#45636F]" />
       <input
-        type="text"
+        type="search"
         value={query}
         onChange={(e) => handleInput(e.target.value)}
-        placeholder="Mekan, etkinlik, nöbetçi eczane veya 2. el ara..."
-        className="w-full bg-transparent text-sm text-slate-100 placeholder-slate-500 focus:outline-hidden font-normal"
+        placeholder={placeholder}
+        aria-label={placeholder}
+        className="w-full bg-transparent text-[15px] text-[#0B3A4A] placeholder:text-[#45636F] focus:outline-hidden"
       />
       {searching && (
         <button
           type="button"
           onClick={() => onQuery("")}
-          className="text-xs text-slate-400 hover:text-white px-1.5 py-0.5 rounded bg-slate-800 shrink-0"
+          className="shrink-0 rounded-md p-1 text-[#45636F] hover:bg-[#E8F0F3] hover:text-[#0B3A4A]"
           aria-label="Aramayı temizle"
         >
-          ✕
+          <Icon name="close" className="h-4 w-4" />
         </button>
       )}
     </div>

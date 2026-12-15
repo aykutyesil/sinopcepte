@@ -61,13 +61,13 @@ describe("venue-profile helpers", () => {
     expect(venueHref("Bilinmeyen Mekan", [mockItem])).toBe("/mekan/bilinmeyen-mekan");
   });
 
-  it("generates default profile with menu and photos", () => {
+  it("generates default profile without invented menu or stock photos", () => {
     const prof = getVenueProfile(mockItem);
     expect(prof.itemId).toBe("m-1");
     expect(prof.title).toBe("Mathiday's Social");
     expect(prof.ownerHandle).toBe("burkay");
-    expect(prof.photos.length).toBeGreaterThan(0);
-    expect(prof.menu.length).toBeGreaterThan(0);
+    expect(prof.photos).toEqual([]);
+    expect(prof.menu).toEqual([]);
     expect(prof.location).toBe("Liman Mevkii");
   });
 

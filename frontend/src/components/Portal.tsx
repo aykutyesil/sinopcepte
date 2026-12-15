@@ -14,6 +14,7 @@ import { MobileBrand } from "./MobileBrand";
 import { FeedHeader, type MainTab } from "./FeedHeader";
 import { FeedStream } from "./FeedStream";
 import { RightRail } from "./rail/RightRail";
+import { PortalSkeleton } from "./PortalSkeleton";
 import { AdminFloatingBar } from "./admin/AdminFloatingBar";
 import { AdminLoginModal } from "./admin/AdminLoginModal";
 import { AdminPanelModal } from "./admin/AdminPanelModal";
@@ -153,7 +154,7 @@ export function Portal({ data }: { data: PortalData | null }) {
 
   // Giriş yoksa içerik hiç gösterilmez; oturum henüz bilinmiyorsa boş zemin (içerik sızmasın).
   if (me === null) return <LoginWall />;
-  if (me === undefined) return <div className="min-h-screen bg-[#F4F8FA]" aria-busy="true" />;
+  if (me === undefined) return <PortalSkeleton />;
 
   const isAdmin = hasAdminRole(me ?? null);
 
@@ -176,8 +177,7 @@ export function Portal({ data }: { data: PortalData | null }) {
             onQuery={setQuery}
             weather={weather}
             pharmacy={data?.pharmacy ?? null}
-            pharmacyState={loading ? "loading" : data.pharmacy ? "ok" : data.pharmacyError ? "error" : "none"}
-            onOpenNotifications={() => setNotifOpen(true)}
+            events={events}
             activeTab={activeTab}
             onTabChange={handleTabChange}
           />
@@ -209,16 +209,7 @@ export function Portal({ data }: { data: PortalData | null }) {
           )}
         </main>
 
-        <RightRail
-          query={query}
-          onQuery={setQuery}
-          weather={weather}
-          pharmacy={data?.pharmacy ?? null}
-          pharmacyState={loading ? "loading" : data.pharmacy ? "ok" : data.pharmacyError ? "error" : "none"}
-          items={items}
-          itemsState={loading ? "loading" : data.items === null ? "error" : "ok"}
-          onOpenTaxiLobby={() => handleTabChange("taksi")}
-        />
+        <RightRail weather={weather} pharmacy={data?.pharmacy ?? null} events={events} />
       </div>
 
       {isAdmin && <AdminFloatingBar onPanel={() => setPanelOpen(true)} onLogout={handleLogout} />}

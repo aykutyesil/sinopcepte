@@ -1,44 +1,29 @@
-import type { Item, LoadState, Pharmacy } from "@/lib/types";
+import type { Item, LiveEvent, LoadState, Pharmacy } from "@/lib/types";
 import type { WeatherNow } from "@/lib/weather";
-import { SearchBox } from "../SearchBox";
-import { WeatherCard } from "./WeatherCard";
-import { PharmacyCard } from "./PharmacyCard";
-import { TaxiCard } from "./TaxiCard";
-import { CourierCard } from "./CourierCard";
+import { CityNowCard } from "./CityNow";
 
-// Legacy sağ sabit radar paneli (index.html:224-311), yalnız lg ve üstü.
+// Sağ sütun (yalnız lg ve üstü): tek kompakt "Şu an Sinop'ta" kutusu.
+// Taksi durakları ve gece tekelleri mekan listesinde kategori olarak duruyor; burada tekrar edilmez.
 
 export function RightRail({
   weather,
   pharmacy,
-  pharmacyState,
-  items,
-  itemsState,
-  onOpenTaxiLobby,
-  query,
-  onQuery,
+  events = [],
 }: {
-  query?: string;
-  onQuery?: (q: string) => void;
   weather: WeatherNow | null;
   pharmacy: Pharmacy | null;
-  pharmacyState: LoadState;
-  items: readonly Item[];
-  itemsState: LoadState;
+  events?: readonly LiveEvent[];
+  /** Eski çağrılarla uyum için; kullanılmıyor. */
+  pharmacyState?: LoadState;
+  items?: readonly Item[];
+  itemsState?: LoadState;
   onOpenTaxiLobby?: () => void;
+  query?: string;
+  onQuery?: (q: string) => void;
 }) {
-  // Parity P10: taksi/kurye listeleri artık HTML'e yazılı değil, item verisinden türetilir.
-  const taxis = items.filter((i) => i.category === "taksi");
-  const couriers = items.filter((i) => i.category === "tekel");
-
   return (
-    <aside className="hidden lg:block w-80 xl:w-96 2xl:w-[26rem] shrink-0 p-6 space-y-6 sticky top-0 h-screen self-start overflow-y-auto no-scrollbar">
-      {onQuery && <SearchBox query={query ?? ""} onQuery={onQuery} />}
-      <WeatherCard weather={weather} />
-      <PharmacyCard pharmacy={pharmacy} state={pharmacyState} />
-      <TaxiCard taxis={taxis} state={itemsState} onOpenTaxiLobby={onOpenTaxiLobby} />
-      <CourierCard couriers={couriers} state={itemsState} />
+    <aside className="hidden lg:block w-72 xl:w-80 shrink-0 p-5 sticky top-0 h-screen self-start overflow-y-auto no-scrollbar">
+      <CityNowCard weather={weather} pharmacy={pharmacy} events={events} />
     </aside>
   );
 }
-

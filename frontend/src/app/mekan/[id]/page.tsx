@@ -6,9 +6,15 @@ import { getVenueProfileById } from "@/lib/venue-profile";
 import { VenueProfileClient } from "@/components/venue/VenueProfileClient";
 import type { Item } from "@/lib/types";
 
-export const metadata: Metadata = {
-  title: "Mekan Profili & Menü | SinopCepte",
-};
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const data = await loadPortalData();
+  const profile = getVenueProfileById(decodeURIComponent(id), data.items || []);
+  if (!profile) return { title: "Mekan bulunamadı | SinopCepte" };
+  const title = `${profile.title}, ${profile.location} | SinopCepte`;
+  const description = profile.desc;
+  return { title, description, openGraph: { title, description } };
+}
 
 export default function VenuePage({
   params,
@@ -18,8 +24,8 @@ export default function VenuePage({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#F4F8FA] flex items-center justify-center text-slate-400 text-xs font-mono">
-          Mekan profili yükleniyor...
+        <div className="min-h-screen bg-[#F4F8FA] flex items-center justify-center text-sm text-[#45636F]" role="status">
+          Mekan yükleniyor
         </div>
       }
     >
