@@ -45,6 +45,7 @@ function mapIcon(t: string): string {
   if (t === "mayor" || t === "claim" || t.includes("venue")) return "👑";
   if (t === "checkin") return "📍";
   if (t === "city") return "🌊";
+  if (t === "mention" || t === "reply") return "💬";
   return "🔔";
 }
 

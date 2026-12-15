@@ -20,6 +20,8 @@ import type { AuthUser } from "@/lib/types";
 import { ListSkeleton } from "../ui";
 import { matchesQuery } from "@/lib/trends";
 import { fetchFollowingHandles, followingFeed, rankForYou } from "@/lib/follow";
+import { RichText } from "../RichText";
+import { mentionAtCursor } from "@/lib/richtext";
 
 /** Twitter tarzı akış: üstte yazma kutusu, altında zaman sıralı isimli gönderiler. */
 export type FeedMode = "foryou" | "following";
@@ -48,6 +50,38 @@ export function PostsFeed({ me, query = "", mode = "foryou" }: { me?: AuthUser |
   }, []);
 
   useEffect(load, [load]);
+
+  // Bildirimden gelindiyse (/sosyal#post-...) o gönderiye kaydır.
+  useEffect(() => {
+    if (!posts) return;
+    const go = () => {
+      if (!window.location.hash.startsWith("#post-")) return;
+      const el = document.getElementById(window.location.hash.slice(1));
+      if (!el) return;
+      el.scrollIntoView({ block: "center" });
+      el.classList.add("bg-[#E8F0F3]");
+      setTimeout(() => el.classList.remove("bg-[#E8F0F3]"), 2500);
+    };
+    go();
+    window.addEventListener("hashchange", go);
+    return () => window.removeEventListener("hashchange", go);
+  }, [posts]);
+
+  // @ yazarken öneri: akışta görülen rumuzlar.
+  const [cursor, setCursor] = useState(0);
+  const typing = mentionAtCursor(body, cursor);
+  const suggestions =
+    typing && posts
+      ? [...new Set(posts.map((p) => p.authorHandle))]
+          .filter((h) => h !== me?.username && h.toLowerCase().startsWith(typing.prefix))
+          .slice(0, 5)
+      : [];
+  const pickMention = (h: string) => {
+    if (!typing) return;
+    const next = `${body.slice(0, typing.start)}@${h} ${body.slice(cursor)}`;
+    setBody(next);
+    setCursor(typing.start + h.length + 2);
+  };
 
   const left = POST_MAX - body.length;
 
@@ -98,10 +132,30 @@ export function PostsFeed({ me, query = "", mode = "foryou" }: { me?: AuthUser |
               rows={2}
               maxLength={POST_MAX}
               value={body}
-              onChange={(e) => setBody(e.target.value)}
+              onChange={(e) => {
+                setBody(e.target.value);
+                setCursor(e.target.selectionStart ?? e.target.value.length);
+              }}
+              onSelect={(e) => setCursor(e.currentTarget.selectionStart ?? 0)}
               placeholder="Napisin la?"
               className="w-full bg-transparent text-lg text-white placeholder-slate-500 focus:outline-hidden resize-none pt-1.5"
             />
+            {suggestions.length > 0 && (
+              <ul className="mb-2 overflow-hidden rounded-xl border border-[#D6E4EA] bg-[#FFFFFF]" aria-label="Etiketlenecek kişi">
+                {suggestions.map((h) => (
+                  <li key={h}>
+                    <button
+                      type="button"
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => pickMention(h)}
+                      className="block w-full px-3 py-2 text-left text-sm font-semibold text-[#0B3A4A] hover:bg-[#F4F8FA]"
+                    >
+                      @{h}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
             {error && <p className="text-xs text-rose-300 mb-1.5">{error}</p>}
             <div className="flex items-center justify-end gap-3 pt-2 border-t border-slate-800/80">
               <span className={`text-xs tabular-nums ${left < 20 ? "text-rose-300" : "text-slate-500"}`}>{left}</span>
@@ -235,7 +289,7 @@ function PostRow({
   const btn = "flex items-center gap-1.5 px-2 py-1 rounded-full text-xs transition hover:bg-slate-800/80";
 
   return (
-    <li className="border-b border-slate-800/80 last:border-b-0">
+    <li id={reply ? undefined : `post-${post.id}`} className="scroll-mt-24 border-b border-slate-800/80 last:border-b-0">
       <div className="flex gap-3 p-3 sm:p-4 hover:bg-slate-900/40 transition">
         <Avatar avatar={post.authorAvatar} />
         <div className="flex-1 min-w-0">
@@ -250,7 +304,7 @@ function PostRow({
               </button>
             )}
           </div>
-          <p className="text-[15px] text-slate-100 leading-relaxed whitespace-pre-wrap break-words mt-0.5">{post.body}</p>
+          <p className="text-[15px] text-slate-100 leading-relaxed whitespace-pre-wrap break-words mt-0.5"><RichText text={post.body} /></p>
           <div className="flex items-center gap-1 mt-2 -ml-2 text-slate-400">
             {!reply && (
               <button type="button" onClick={toggleOpen} className={`${btn} hover:text-cyan-300`} aria-expanded={open} aria-label="Yanıtla">

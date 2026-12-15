@@ -18,12 +18,21 @@ import { PostsFeed, type FeedMode } from "./PostsFeed";
 import { UnderlineTabs } from "../UnderlineTabs";
 import { ListSkeleton } from "../ui";
 import { matchesQuery } from "@/lib/trends";
+import { TagClickContext } from "../RichText";
 
-function ConfessionsList({ me, query = "" }: { me?: AuthUser | null; query?: string }) {
+function ConfessionsList({
+  me,
+  query = "",
+}: {
+  me?: AuthUser | null;
+  query?: string;
+}) {
   const router = useRouter();
   const [confessions, setConfessions] = useState<Confession[]>([]);
   const [sort, setSort] = useState<"new" | "hot">("new");
-  const [activeCategory, setActiveCategory] = useState<ConfessionCategory | "all">("all");
+  const [activeCategory, setActiveCategory] = useState<
+    ConfessionCategory | "all"
+  >("all");
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [quickBody, setQuickBody] = useState("");
@@ -37,7 +46,7 @@ function ConfessionsList({ me, query = "" }: { me?: AuthUser | null; query?: str
     try {
       const data = await fetchConfessionsFromBackend(
         sort,
-        activeCategory === "all" ? undefined : activeCategory
+        activeCategory === "all" ? undefined : activeCategory,
       );
       setConfessions(data);
     } catch {
@@ -74,22 +83,31 @@ function ConfessionsList({ me, query = "" }: { me?: AuthUser | null; query?: str
     setQuickBusy(true);
     setQuickError(null);
     try {
-      const created = await createConfession({ body: trimmed, category: "gece", customAliasTheme: "marti" });
+      const created = await createConfession({
+        body: trimmed,
+        category: "gece",
+        customAliasTheme: "marti",
+      });
       handleConfessionCreated(created);
       setQuickBody("");
     } catch (err: unknown) {
       setQuickError(
         err instanceof Error && err.message === "UNAUTHORIZED"
           ? "İtiraf paylaşmak için giriş yapmalısın."
-          : err instanceof Error ? err.message : "İtiraf paylaşılamadı."
+          : err instanceof Error
+            ? err.message
+            : "İtiraf paylaşılamadı.",
       );
     } finally {
       setQuickBusy(false);
     }
   };
 
-  const handleConfessionCreated =(newConfession: Confession) => {
-    setConfessions((prev) => [newConfession, ...prev.filter((c) => c.id !== newConfession.id)]);
+  const handleConfessionCreated = (newConfession: Confession) => {
+    setConfessions((prev) => [
+      newConfession,
+      ...prev.filter((c) => c.id !== newConfession.id),
+    ]);
   };
 
   const handleConfessionDeleted = (id: string) => {
@@ -97,7 +115,9 @@ function ConfessionsList({ me, query = "" }: { me?: AuthUser | null; query?: str
   };
 
   const handleConfessionUpdated = (updated: Confession) => {
-    setConfessions((prev) => prev.map((c) => (c.id === updated.id ? updated : c)));
+    setConfessions((prev) =>
+      prev.map((c) => (c.id === updated.id ? updated : c)),
+    );
   };
 
   return (
@@ -107,9 +127,7 @@ function ConfessionsList({ me, query = "" }: { me?: AuthUser | null; query?: str
         <div className="relative z-10">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-11 h-11 rounded-2xl bg-indigo-500/20 border border-indigo-500/50 flex items-center justify-center text-2xl  shrink-0">
-                
-              </div>
+              <div className="w-11 h-11 rounded-2xl bg-indigo-500/20 border border-indigo-500/50 flex items-center justify-center text-2xl  shrink-0"></div>
               <div>
                 <div className="flex items-center gap-2">
                   <h2 className="text-base sm:text-xl font-black text-white font-display">
@@ -120,7 +138,8 @@ function ConfessionsList({ me, query = "" }: { me?: AuthUser | null; query?: str
                   </span>
                 </div>
                 <p className="text-xs text-slate-300 mt-0.5">
-                  Kimliğini gizle, Sinop gecesinde olup bitenleri veya kimseye diyemediklerini anlat!
+                  Kimliğini gizle, Sinop gecesinde olup bitenleri veya kimseye
+                  diyemediklerini anlat!
                 </p>
               </div>
             </div>
@@ -148,9 +167,15 @@ function ConfessionsList({ me, query = "" }: { me?: AuthUser | null; query?: str
                 placeholder="Sinop gecesinde ne oldu? İtirafını buraya yaz, rumuzunla anonim paylaşılır..."
                 className="w-full bg-transparent text-sm text-white placeholder-slate-500 focus:outline-hidden resize-none"
               />
-              {quickError && <p className="text-xs text-rose-400 font-bold mb-1.5">{quickError}</p>}
+              {quickError && (
+                <p className="text-xs text-rose-400 font-bold mb-1.5">
+                  {quickError}
+                </p>
+              )}
               <div className="flex items-center justify-between gap-2">
-                <span className={`tabular-nums text-xs ${500 - quickBody.length < 50 ? "text-rose-400" : "text-slate-500"}`}>
+                <span
+                  className={`tabular-nums text-xs ${500 - quickBody.length < 50 ? "text-rose-400" : "text-slate-500"}`}
+                >
                   {500 - quickBody.length} karakter
                 </span>
                 <button
@@ -187,24 +212,26 @@ function ConfessionsList({ me, query = "" }: { me?: AuthUser | null; query?: str
           >
             Tümü ({confessions.length})
           </button>
-          {(Object.keys(CONFESSION_CATEGORIES) as ConfessionCategory[]).map((catKey) => {
-            const info = CONFESSION_CATEGORIES[catKey];
-            const isSel = activeCategory === catKey;
-            return (
-              <button
-                key={catKey}
-                type="button"
-                onClick={() => setActiveCategory(catKey)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap border flex items-center gap-1 ${
-                  isSel
-                    ? `${info.badgeClass} ring-1 ring-white/30`
-                    : "bg-slate-900/90 text-slate-400 hover:text-white border-slate-800"
-                }`}
-              >
-                <span>{info.label}</span>
-              </button>
-            );
-          })}
+          {(Object.keys(CONFESSION_CATEGORIES) as ConfessionCategory[]).map(
+            (catKey) => {
+              const info = CONFESSION_CATEGORIES[catKey];
+              const isSel = activeCategory === catKey;
+              return (
+                <button
+                  key={catKey}
+                  type="button"
+                  onClick={() => setActiveCategory(catKey)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap border flex items-center gap-1 ${
+                    isSel
+                      ? `${info.badgeClass} ring-1 ring-white/30`
+                      : "bg-slate-900/90 text-slate-400 hover:text-white border-slate-800"
+                  }`}
+                >
+                  <span>{info.label}</span>
+                </button>
+              );
+            },
+          )}
         </div>
 
         {/* Sıralama Toggles (En Yeniler / Trendler) */}
@@ -213,30 +240,36 @@ function ConfessionsList({ me, query = "" }: { me?: AuthUser | null; query?: str
             type="button"
             onClick={() => setSort("new")}
             className={`px-2.5 py-1 rounded-xl text-xs font-bold transition ${
-              sort === "new" ? "bg-indigo-600 text-[#fff]" : "text-slate-400 hover:text-white"
+              sort === "new"
+                ? "bg-indigo-600 text-[#fff]"
+                : "text-slate-400 hover:text-white"
             }`}
           >
-             En Yeniler
+            En Yeniler
           </button>
           <button
             type="button"
             onClick={() => setSort("hot")}
             className={`px-2.5 py-1 rounded-xl text-xs font-bold transition ${
-              sort === "hot" ? "bg-amber-600 text-white" : "text-slate-400 hover:text-white"
+              sort === "hot"
+                ? "bg-amber-600 text-white"
+                : "text-slate-400 hover:text-white"
             }`}
           >
-             Trendler
+            Trendler
           </button>
         </div>
       </div>
 
       {/* İtiraf Akışı */}
       {loading && confessions.length === 0 ? (
-<ListSkeleton />
+        <ListSkeleton />
       ) : confessions.length === 0 ? (
         <div className="p-10 rounded-3xl bg-[#F4F8FA] border border-slate-800 text-center space-y-3">
           <div className="text-4xl"></div>
-          <h3 className="text-white font-bold text-base">Bu kategoride henüz itiraf yok</h3>
+          <h3 className="text-white font-bold text-base">
+            Bu kategoride henüz itiraf yok
+          </h3>
           <p className="text-xs text-slate-400 max-w-sm mx-auto">
             İlk itirafı sen yaz, Sinop gecesi hareketlensin!
           </p>
@@ -250,15 +283,17 @@ function ConfessionsList({ me, query = "" }: { me?: AuthUser | null; query?: str
         </div>
       ) : (
         <div className="space-y-3">
-          {confessions.filter((c) => matchesQuery(c.body, query)).map((confession) => (
-            <ConfessionCard
-              key={confession.id}
-              confession={confession}
-              me={me}
-              onDeleted={() => handleConfessionDeleted(confession.id)}
-              onUpdated={handleConfessionUpdated}
-            />
-          ))}
+          {confessions
+            .filter((c) => matchesQuery(c.body, query))
+            .map((confession) => (
+              <ConfessionCard
+                key={confession.id}
+                confession={confession}
+                me={me}
+                onDeleted={() => handleConfessionDeleted(confession.id)}
+                onUpdated={handleConfessionUpdated}
+              />
+            ))}
         </div>
       )}
 
@@ -273,39 +308,49 @@ function ConfessionsList({ me, query = "" }: { me?: AuthUser | null; query?: str
 }
 
 /** İki sekme: "Feed"(isimli, Twitter tarzı gönderiler) ve "İtiraflar"(anonim). */
-export function ConfessionFeed({ me, query = "" }: { me?: AuthUser | null; query?: string }) {
+export function ConfessionFeed({
+  me,
+  query = "",
+  onQuery,
+}: {
+  me?: AuthUser | null;
+  query?: string;
+  onQuery?: (q: string) => void;
+}) {
   const [tab, setTab] = useState<"feed" | "itiraf">("feed");
   const [mode, setMode] = useState<FeedMode>("foryou");
   return (
     // Twitter düzeni: sütun kenardan kenara, sekmeler alt çizgili, gönderiler çizgiyle ayrılır.
-    <div className="-mx-2.5 -mt-4 xs:-mx-3 sm:-mx-6">
-      <UnderlineTabs
-        label="Akış türü"
-        value={tab}
-        onChange={setTab}
-        tabs={[
-          { key: "feed", label: "Akış" },
-          { key: "itiraf", label: "İtiraflar" },
-        ]}
-      />
-      {tab === "feed" ? (
-        <>
-          <UnderlineTabs
-            label="Akışta ne gösterilsin"
-            value={mode}
-            onChange={setMode}
-            tabs={[
-              { key: "foryou", label: "Sana özel" },
-              { key: "following", label: "Takip ediliyor" },
-            ]}
-          />
-          <PostsFeed me={me} query={query} mode={mode} />
-        </>
-      ) : (
-        <div className="px-2.5 pt-4 xs:px-3 sm:px-6">
-          <ConfessionsList me={me} query={query} />
-        </div>
-      )}
-    </div>
+    <TagClickContext.Provider value={onQuery ?? null}>
+      <div className="-mx-2.5 -mt-4 xs:-mx-3 sm:-mx-6">
+        <UnderlineTabs
+          label="Akış türü"
+          value={tab}
+          onChange={setTab}
+          tabs={[
+            { key: "feed", label: "Akış" },
+            { key: "itiraf", label: "İtiraflar" },
+          ]}
+        />
+        {tab === "feed" ? (
+          <>
+            <UnderlineTabs
+              label="Akışta ne gösterilsin"
+              value={mode}
+              onChange={setMode}
+              tabs={[
+                { key: "foryou", label: "Sana özel" },
+                { key: "following", label: "Takip ediliyor" },
+              ]}
+            />
+            <PostsFeed me={me} query={query} mode={mode} />
+          </>
+        ) : (
+          <div className="px-2.5 pt-4 xs:px-3 sm:px-6">
+            <ConfessionsList me={me} query={query} />
+          </div>
+        )}
+      </div>
+    </TagClickContext.Provider>
   );
 }

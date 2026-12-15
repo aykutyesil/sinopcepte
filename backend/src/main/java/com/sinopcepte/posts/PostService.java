@@ -11,15 +11,25 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.OffsetDateTime;
+
 import com.sinopcepte.auth.AppUser;
+import com.sinopcepte.auth.AppUserRepository;
+import com.sinopcepte.notification.AppNotification;
+import com.sinopcepte.notification.AppNotificationRepository;
 import com.sinopcepte.auth.Role;
 
 @Service
 public class PostService {
     private final PostRepository repo;
     private final PostReactionRepository reactions;
+    private final AppNotificationRepository notifications;
+    private final AppUserRepository users;
 
-    public PostService(PostRepository repo, PostReactionRepository reactions) {
+    public PostService(PostRepository repo, PostReactionRepository reactions,
+                       AppNotificationRepository notifications, AppUserRepository users) {
+        this.notifications = notifications;
+        this.users = users;
         this.repo = repo;
         this.reactions = reactions;
     }
@@ -71,7 +81,33 @@ public class PostService {
         String avatar = user.getAvatar() != null ? user.getAvatar() : "default";
         Post saved = repo.save(new Post("post-" + UUID.randomUUID().toString().substring(0, 8),
                 user.getUsername(), avatar, clean, parentId));
+        notifyFor(user.getUsername(), saved, parentId);
         return toDtos(List.of(saved), user).get(0);
+    }
+
+    /**
+     * Etiketlenenlere ve (yanıtsa) ana gönderinin sahibine bildirim. Kendine bildirim yok; var olmayan
+     * rumuz sessizce geçilir; aynı kişi hem etiketlenip hem yanıt sahibiyse tek bildirim alır.
+     */
+    private void notifyFor(String author, Post saved, String parentId) {
+        String target = "/sosyal#post-" + (parentId != null ? parentId : saved.getId());
+        String excerpt = saved.getBody().length() > 120 ? saved.getBody().substring(0, 117) + "..." : saved.getBody();
+        Set<String> done = new HashSet<>();
+        done.add(author);
+        if (parentId != null) {
+            repo.findById(parentId).map(Post::getAuthorHandle).filter(done::add).ifPresent(owner ->
+                    send(owner, "reply", "@" + author + " gönderine yanıt verdi", excerpt, target, "Yanıtı gör"));
+        }
+        for (String h : Mentions.extract(saved.getBody())) {
+            if (done.add(h) && users.existsByUsername(h)) {
+                send(h, "mention", "@" + author + " seni etiketledi", excerpt, target, "Gönderiyi gör");
+            }
+        }
+    }
+
+    private void send(String to, String type, String title, String body, String href, String action) {
+        notifications.save(new AppNotification("n-" + UUID.randomUUID(), to, type, title, body, "Az önce",
+                false, href, action, OffsetDateTime.now()));
     }
 
     private Post find(String id) {

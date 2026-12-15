@@ -191,7 +191,7 @@ export function Portal({ data }: { data: PortalData | null }) {
               query={query}
             />
           ) : activeTab === "sosyal" ? (
-            <ConfessionFeed me={me} query={query} />
+            <ConfessionFeed me={me} query={query} onQuery={setQuery} />
           ) : activeTab === "oyunlar" ? (
             <Okeye4Feed me={me} />
           ) : activeTab === "ilanlar" ? (

@@ -14,6 +14,7 @@ import {
   reportConfession,
   deleteConfession,
 } from "@/lib/confessions";
+import { RichText } from "../RichText";
 
 function formatRelativeTime(dateStr: string): string {
   try {
@@ -212,7 +213,7 @@ export function ConfessionCard({
 
       {/* İtiraf İçeriği */}
       <p className="text-sm sm:text-base text-slate-100 font-sans leading-relaxed whitespace-pre-wrap selection:bg-rose-500/30">
-        {confession.body}
+        <RichText text={confession.body} />
       </p>
 
       {/* Mekan / Konum Etiketi */}
@@ -347,7 +348,7 @@ export function ConfessionCard({
                       {formatRelativeTime(c.createdAt)}
                     </span>
                   </div>
-                  <p className="text-slate-200 text-xs pl-6 whitespace-pre-wrap">{c.body}</p>
+                  <p className="text-slate-200 text-xs pl-6 whitespace-pre-wrap"><RichText text={c.body} /></p>
                 </div>
               ))
             ) : (
