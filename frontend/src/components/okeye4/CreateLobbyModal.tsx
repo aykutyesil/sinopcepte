@@ -176,7 +176,7 @@ export function CreateLobbyModal({
 
         {!loggedInUser ? (
           <div className="py-8 text-center space-y-4">
-            <div className="w-16 h-16 rounded-3xl bg-amber-500/20 border border-amber-500/40 text-amber-400 text-3xl flex items-center justify-center mx-auto">
+            <div className="w-16 h-16 rounded-3xl bg-amber-500/20 border border-amber-500/40 text-amber-200 text-3xl flex items-center justify-center mx-auto">
               
             </div>
             <div>
@@ -263,7 +263,7 @@ export function CreateLobbyModal({
                   }}
                   className={`px-2.5 py-1 rounded-lg text-xs font-medium transition ${
                     venue === v
-                      ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
+                      ? "bg-cyan-500/20 text-cyan-200 border border-cyan-500/40"
                       : "bg-slate-800/80 text-slate-400 hover:text-white"
                   }`}
                 >
@@ -275,7 +275,7 @@ export function CreateLobbyModal({
                 onClick={() => setVenue("Diğer")}
                 className={`px-2.5 py-1 rounded-lg text-xs font-medium transition ${
                   venue === "Diğer"
-                    ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
+                    ? "bg-cyan-500/20 text-cyan-200 border border-cyan-500/40"
                     : "bg-slate-800/80 text-slate-400 hover:text-white"
                 }`}
               >
@@ -329,7 +329,7 @@ export function CreateLobbyModal({
               <select
                 value={neededCount}
                 onChange={(e) => setNeededCount(Number(e.target.value))}
-                className="w-full p-2.5 rounded-xl bg-[#F4F8FA] border border-slate-800 text-amber-400 font-bold"
+                className="w-full p-2.5 rounded-xl bg-[#F4F8FA] border border-slate-800 text-amber-200 font-bold"
               >
                 <option value={1}>1 Kişi Eksik</option>
                 <option value={2}>2 Kişi Aranıyor</option>
@@ -375,12 +375,12 @@ export function CreateLobbyModal({
                    İlan Sahibi Bilgileri
                 </span>
                 {loggedInUser && (
-                  <span className="text-xs tabular-nums px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                  <span className="text-xs tabular-nums px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-500/40">
                     Oturum Açık (@{loggedInUser.handle || loggedInUser.username})
                   </span>
                 )}
               </div>
-              <span className="text-xs text-cyan-400 tabular-nums">Onay sonrası paylaşılır</span>
+              <span className="text-xs text-cyan-200 tabular-nums">Onay sonrası paylaşılır</span>
             </div>
 
             <div className="flex items-center gap-2 overflow-x-auto pb-1">

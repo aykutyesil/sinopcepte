@@ -26,7 +26,7 @@ export function EventCard({ ev }: { ev: LiveEvent }) {
         <div className="flex items-center gap-1.5 text-xs font-medium text-slate-400 mt-1 truncate">
           <Link
             href={venueHref(ev.venue)}
-            className="hover:underline hover:text-white transition truncate text-cyan-400"
+            className="hover:underline hover:text-white transition truncate text-cyan-200"
             title={`${ev.venue} mekan profili ve menüsü`}
           >
              {ev.venue}
@@ -37,7 +37,7 @@ export function EventCard({ ev }: { ev: LiveEvent }) {
         <p className="text-xs text-slate-300 mt-2 leading-relaxed break-words">{ev.desc}</p>
 
         <div className="mt-3.5 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2.5">
-          <span className="text-xs tabular-nums font-medium text-emerald-400 truncate">Etkinlik &amp; Rezervasyon</span>
+          <span className="text-xs tabular-nums font-medium text-emerald-200 truncate">Etkinlik &amp; Rezervasyon</span>
           <a
             href={eventReserveHref(ev)}
             target="_blank"

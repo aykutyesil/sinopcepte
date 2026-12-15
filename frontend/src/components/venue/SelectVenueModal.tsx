@@ -43,14 +43,14 @@ export function SelectVenueModal({
   return (
     <Modal onClose={onClose} className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150">
       <div
-        className="bg-white dark:bg-[#EAF2F5] border border-slate-200 dark:border-cyan-500/30 text-slate-900 dark:text-white rounded-3xl max-w-lg w-full p-5 sm:p-6  relative max-h-[88vh] flex flex-col"
+        className="bg-[#FFFFFF] dark:bg-[#EAF2F5] border border-slate-200 dark:border-cyan-500/30 text-slate-900 dark:text-white rounded-3xl max-w-lg w-full p-5 sm:p-6  relative max-h-[88vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Kapat butonu */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 dark:bg-slate-800 dark:text-slate-400 dark:hover:text-white flex items-center justify-center transition"
+          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-800 text-slate-500 hover:text-slate-900 dark:bg-slate-800 dark:text-slate-400 dark:hover:text-white flex items-center justify-center transition"
           aria-label="Kapat"
         >
           ✕
@@ -74,7 +74,7 @@ export function SelectVenueModal({
             <span className="truncate">
               Şu an <strong>{myCheckIn.venueName}</strong> mekanındasın ({formatTimeAtVenue(myCheckIn.timestamp)}).
             </span>
-            <span className="text-xs text-cyan-700 dark:text-cyan-400 tabular-nums font-bold shrink-0 ml-2">Aktif</span>
+            <span className="text-xs text-cyan-700 dark:text-cyan-200 tabular-nums font-bold shrink-0 ml-2">Aktif</span>
           </div>
         )}
 
@@ -118,12 +118,12 @@ export function SelectVenueModal({
                   className={`p-3 rounded-2xl border transition cursor-pointer flex items-center justify-between gap-3 group ${
                     isHere
                       ? "bg-cyan-50/80 border-cyan-300 dark:bg-cyan-950/30 dark:border-cyan-500/60 hover:bg-cyan-100/80 dark:hover:bg-cyan-950/50"
-                      : "bg-slate-50 border-slate-200/90 hover:border-slate-300 hover:bg-slate-100/80 dark:bg-[#FFFFFF] dark:border-slate-800/80 dark:hover:border-cyan-500/40 dark:hover:bg-slate-800/60"
+                      : "bg-slate-950 border-slate-200/90 hover:border-slate-300 hover:bg-slate-100/80 dark:bg-[#FFFFFF] dark:border-slate-800/80 dark:hover:border-cyan-500/40 dark:hover:bg-slate-800/60"
                   }`}
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 mb-0.5">
-                      <span className="font-bold text-slate-900 dark:text-white text-sm group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition truncate">
+                      <span className="font-bold text-slate-900 dark:text-white text-sm group-hover:text-cyan-600 dark:group-hover:text-cyan-200 transition truncate">
                         {venue.title}
                       </span>
                       {venue.badge && (
@@ -132,7 +132,7 @@ export function SelectVenueModal({
                         </span>
                       )}
                       {isHere && (
-                        <span className="text-xs font-bold px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/40 shrink-0">
+                        <span className="text-xs font-bold px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-200 dark:border-emerald-500/40 shrink-0">
                           Buradasın ({formatTimeAtVenue(myCheckIn!.timestamp)})
                         </span>
                       )}
@@ -142,7 +142,7 @@ export function SelectVenueModal({
                       {activeCount > 0 ? (
                         <>
                           <span className="text-slate-400 dark:text-slate-600">•</span>
-                          <span className="text-emerald-600 dark:text-emerald-400 font-semibold shrink-0">
+                          <span className="text-emerald-600 dark:text-emerald-200 font-semibold shrink-0">
                              {activeCount} kişi burada
                           </span>
                         </>
@@ -159,8 +159,8 @@ export function SelectVenueModal({
                     type="button"
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition flex items-center gap-1 ${
                       isHere
-                        ? "bg-emerald-100 text-emerald-800 border border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/40"
-                        : "bg-cyan-100/90 text-cyan-900 border border-cyan-300/80 dark:bg-cyan-500/20 dark:text-cyan-300 dark:border-cyan-500/40 group-hover:bg-cyan-600 group-hover:text-white dark:group-hover:bg-cyan-500 dark:group-hover:text-slate-950"
+                        ? "bg-emerald-100 text-emerald-800 border border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-200 dark:border-emerald-500/40"
+                        : "bg-cyan-100/90 text-cyan-900 border border-cyan-300/80 dark:bg-cyan-500/20 dark:text-cyan-200 dark:border-cyan-500/40 group-hover:bg-cyan-600 group-hover:text-white dark:group-hover:bg-cyan-500 dark:group-hover:text-slate-950"
                     }`}
                   >
                     <span>{isHere ? "Yönet" : "Check-in"}</span>

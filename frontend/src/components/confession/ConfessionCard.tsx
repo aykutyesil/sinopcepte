@@ -161,13 +161,13 @@ export function ConfessionCard({
               {isAdmin && confession.realAuthorHandle && (
                 <Link
                   href={`/u/${confession.realAuthorHandle}`}
-                  className="text-xs tabular-nums font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 transition flex items-center gap-1 "
+                  className="text-xs tabular-nums font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-200 border border-amber-500/40 hover:bg-amber-500/30 transition flex items-center gap-1 "
                   title="Admin Özel Görünümü: Gerçek Yazar"
                 >
                   <span>👁️</span>
                   <span>Gerçek: @{confession.realAuthorHandle}</span>
                   {confession.realAuthorPhone && (
-                    <span className="text-xs text-emerald-400">({confession.realAuthorPhone})</span>
+                    <span className="text-xs text-emerald-200">({confession.realAuthorPhone})</span>
                   )}
                 </Link>
               )}
@@ -202,8 +202,8 @@ export function ConfessionCard({
             disabled={reported}
             className={`p-1.5 rounded-xl transition text-xs ${
               reported
-                ? "text-amber-500 bg-amber-500/10 cursor-default"
-                : "text-slate-500 hover:text-amber-400 hover:bg-amber-500/10"
+                ? "text-amber-200 bg-amber-500/10 cursor-default"
+                : "text-slate-500 hover:text-amber-200 hover:bg-amber-500/10"
             }`}
             title={reported ? "Bildirildi" : "Şikayet Et"}
           >
@@ -223,7 +223,7 @@ export function ConfessionCard({
           {confession.venueId ? (
             <Link
               href={`/mekan/${confession.venueId}`}
-              className="inline-flex items-center gap-1 text-xs tabular-nums font-bold text-amber-400 hover:text-amber-300 hover:underline bg-amber-500/10 px-2.5 py-1 rounded-xl border border-amber-500/20 transition"
+              className="inline-flex items-center gap-1 text-xs tabular-nums font-bold text-amber-200 hover:text-amber-200 hover:underline bg-amber-500/10 px-2.5 py-1 rounded-xl border border-amber-500/20 transition"
             >
               <span>📍 #{confession.venueTitle}</span>
             </Link>
@@ -244,7 +244,7 @@ export function ConfessionCard({
             onClick={() => handleReact("FIRE")}
             className={`px-2.5 py-1 rounded-xl font-bold transition flex items-center gap-1 border ${
               hasFire
-                ? "bg-amber-500/25 text-amber-300 border-amber-500/50 "
+                ? "bg-amber-500/25 text-amber-200 border-amber-500/50 "
                 : "bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-800"
             }`}
             title="Ateş / Yakıcı"
@@ -258,7 +258,7 @@ export function ConfessionCard({
             onClick={() => handleReact("LAUGH")}
             className={`px-2.5 py-1 rounded-xl font-bold transition flex items-center gap-1 border ${
               hasLaugh
-                ? "bg-yellow-500/25 text-yellow-300 border-yellow-500/50 "
+                ? "bg-yellow-500/25 text-yellow-200 border-yellow-500/50 "
                 : "bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-800"
             }`}
             title="Kahkaha / Komik"
@@ -272,7 +272,7 @@ export function ConfessionCard({
             onClick={() => handleReact("SHOCK")}
             className={`px-2.5 py-1 rounded-xl font-bold transition flex items-center gap-1 border ${
               hasShock
-                ? "bg-purple-500/25 text-purple-300 border-purple-500/50 "
+                ? "bg-purple-500/25 text-purple-200 border-purple-500/50 "
                 : "bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-800"
             }`}
             title="Şok / İnanılmaz"
@@ -329,7 +329,7 @@ export function ConfessionCard({
                       ) : (
                         <Link
                           href={`/u/${c.authorHandle}`}
-                          className="font-bold text-cyan-400 hover:underline flex items-center gap-1"
+                          className="font-bold text-cyan-200 hover:underline flex items-center gap-1"
                         >
                           <span>@{c.authorHandle}</span>
                           <span className="text-xs text-slate-500">({c.aliasName})</span>
@@ -338,7 +338,7 @@ export function ConfessionCard({
                       {isAdmin && c.realAuthorHandle && c.isAnonymous && (
                         <Link
                           href={`/u/${c.realAuthorHandle}`}
-                          className="text-xs tabular-nums font-bold px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:underline"
+                          className="text-xs tabular-nums font-bold px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-200 border border-amber-500/40 hover:underline"
                           title="Admin Görünümü: Yorumun Gerçek Yazarı"
                         >
                           👁️ @{c.realAuthorHandle}

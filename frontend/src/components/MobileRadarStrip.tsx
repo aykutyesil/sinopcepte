@@ -42,7 +42,7 @@ export function MobileRadarStrip({
       {/* 1. Mobil Canlı Hava Durumu Kartı */}
       <div className="rounded-xl p-2 sm:p-2.5 bg-[#FFFFFF] border border-slate-800/80 hover:border-slate-700 relative overflow-hidden min-w-0 flex flex-col justify-between">
         <div className="flex items-center justify-between gap-1 mb-1">
-          <span className="text-xs font-bold text-cyan-400  tracking-tight truncate">
+          <span className="text-xs font-bold text-cyan-200  tracking-tight truncate">
             {weather?.condition || "Sinop Hava"}
           </span>
           <span className="text-sm shrink-0">{weatherIconOf(weather)}</span>

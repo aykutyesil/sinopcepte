@@ -75,7 +75,7 @@ export default function ForgotPasswordPage() {
               <div className="flex items-center gap-2 font-bold mb-1">
                 <span>Sıfırlama Bağlantısı Gönderildi</span>
               </div>
-              <p className="text-xs leading-relaxed text-emerald-700 dark:text-emerald-300">
+              <p className="text-xs leading-relaxed text-emerald-700 dark:text-emerald-200">
                 {result.maskedEmail ? (
                   <>
                     <strong className="font-semibold">{result.maskedEmail}</strong> adresine şifrenizi yenilemeniz için güvenli bir bağlantı ilettik. Lütfen gelen kutunuzu (ve spam klasörünü) kontrol edin.

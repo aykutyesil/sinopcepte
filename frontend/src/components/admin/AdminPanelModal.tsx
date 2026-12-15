@@ -286,7 +286,7 @@ export function AdminPanelModal({
             type="button"
             onClick={() => setActiveTab("claims")}
             className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-              activeTab === "claims" ? "bg-amber-500 text-slate-950 " : "text-slate-400 hover:text-white"
+              activeTab === "claims" ? "bg-amber-500 text-slate-50 " : "text-slate-400 hover:text-white"
             }`}
           >
             <span> Mekan Patronları</span>
@@ -369,7 +369,7 @@ export function AdminPanelModal({
                     <div className="flex items-center justify-between mb-1">
                       <label className="block text-slate-400" htmlFor="adminDateTime">Zaman / Tarih &amp; Saat</label>
                       {form.badge && (
-                        <span className="text-xs text-emerald-400 font-bold">
+                        <span className="text-xs text-emerald-200 font-bold">
                            {form.badge}
                         </span>
                       )}
@@ -403,7 +403,7 @@ export function AdminPanelModal({
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <label className="block text-slate-400" htmlFor="adminLocation">Mekan / Konum</label>
-                    <span className="text-xs text-cyan-400 font-bold"> Kayıtlı Mekanlar ({registeredVenues.length})</span>
+                    <span className="text-xs text-cyan-200 font-bold"> Kayıtlı Mekanlar ({registeredVenues.length})</span>
                   </div>
 
                   {/* Kayıtlı Mekan Seçim Açılır Menüsü */}
@@ -522,7 +522,7 @@ export function AdminPanelModal({
             {/* Bekleyen Talepler */}
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <h4 className="font-bold text-amber-400   text-xs tabular-nums">
+                <h4 className="font-bold text-amber-200   text-xs tabular-nums">
                   Bekleyen Sahiplik Talepleri ({pendingClaims.length})
                 </h4>
               </div>
@@ -544,7 +544,7 @@ export function AdminPanelModal({
                           <div className="flex items-center gap-2 mt-0.5">
                             <Link
                               href={`/u/${claim.userHandle}`}
-                              className="tabular-nums text-cyan-400 hover:underline"
+                              className="tabular-nums text-cyan-200 hover:underline"
                             >
                               @{claim.userHandle}
                             </Link>
@@ -616,7 +616,7 @@ export function AdminPanelModal({
                     <button
                       type="button"
                       onClick={handleAssignOwner}
-                      className="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shrink-0 transition"
+                      className="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-50 font-bold text-xs shrink-0 transition"
                     >
                       Ata
                     </button>
@@ -639,11 +639,11 @@ export function AdminPanelModal({
                       className="flex items-center justify-between p-2 rounded-xl bg-slate-950 border border-slate-800 text-xs"
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <Link href={`/mekan/${i.id}`} className="font-bold text-white hover:text-amber-300 truncate">
+                        <Link href={`/mekan/${i.id}`} className="font-bold text-white hover:text-amber-200 truncate">
                           {i.title}
                         </Link>
                         {prof.ownerHandle ? (
-                          <Link href={`/u/${prof.ownerHandle}`} className="text-amber-400 tabular-nums font-bold shrink-0">
+                          <Link href={`/u/${prof.ownerHandle}`} className="text-amber-200 tabular-nums font-bold shrink-0">
                              @{prof.ownerHandle}
                           </Link>
                         ) : (
@@ -668,7 +668,7 @@ export function AdminPanelModal({
         ) : activeTab === "confessions" ? (
           <div className="space-y-4 text-xs">
             <div className="flex items-center justify-between pb-2 border-b border-slate-800">
-              <h4 className="font-bold text-indigo-400   text-xs tabular-nums">
+              <h4 className="font-bold text-indigo-200   text-xs tabular-nums">
                 Sinop Gece İtirafları Moderasyonu ({adminConfessions.length})
               </h4>
               <button
@@ -711,7 +711,7 @@ export function AdminPanelModal({
                             {c.realAuthorHandle && (
                               <Link
                                 href={`/u/${c.realAuthorHandle}`}
-                                className="text-xs tabular-nums font-bold text-amber-300 bg-amber-500/20 px-1.5 py-0.2 rounded border border-amber-500/40 hover:underline"
+                                className="text-xs tabular-nums font-bold text-amber-200 bg-amber-500/20 px-1.5 py-0.2 rounded border border-amber-500/40 hover:underline"
                                 title="Admin Görünümü: Gerçek Yazar"
                               >
                                  Gerçek: @{c.realAuthorHandle} {c.realAuthorPhone ? `(${c.realAuthorPhone})` : ""}
@@ -734,8 +734,8 @@ export function AdminPanelModal({
                         <span
                           className={`px-2 py-0.5 rounded-full text-xs tabular-nums font-bold border ${
                             c.hidden
-                              ? "bg-amber-500/10 text-amber-300 border-amber-500/30"
-                              : "bg-emerald-500/10 text-emerald-300 border-emerald-500/30"
+                              ? "bg-amber-500/10 text-amber-200 border-amber-500/30"
+                              : "bg-emerald-500/10 text-emerald-200 border-emerald-500/30"
                           }`}
                         >
                           {c.hidden ? "Gizli" : "Yayında"}
@@ -787,7 +787,7 @@ export function AdminPanelModal({
           <div className="space-y-4 text-xs tabular-nums">
             <div className="flex items-center justify-between pb-2 border-b border-slate-800 gap-2 flex-wrap">
               <div>
-                <h4 className="font-bold text-cyan-400   text-xs tabular-nums">
+                <h4 className="font-bold text-cyan-200   text-xs tabular-nums">
                   Sistemdeki Kayıtlı Kullanıcılar ({adminUsers.length})
                 </h4>
                 <p className="text-xs text-slate-400">Tüm üyelerin gerçek iletişim ve gizlilik verileri</p>
@@ -841,12 +841,12 @@ export function AdminPanelModal({
                             <div className="flex items-center gap-2 flex-wrap">
                               <Link
                                 href={`/u/${u.username}`}
-                                className="font-bold text-white text-xs hover:text-cyan-400 hover:underline"
+                                className="font-bold text-white text-xs hover:text-cyan-200 hover:underline"
                               >
                                 @{u.username}
                               </Link>
                               {u.role === "ADMIN" ? (
-                                <span className="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold">
+                                <span className="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-200 border border-amber-500/40 text-xs font-bold">
                                    ADMIN
                                 </span>
                               ) : (
@@ -867,8 +867,8 @@ export function AdminPanelModal({
                         </div>
 
                         <div className="text-right text-xs text-slate-400">
-                          <div>Check-in: <strong className="text-cyan-400">{u.checkinCount}</strong></div>
-                          <div>Masa: <strong className="text-amber-400">{u.lobbyCount}</strong> | İtiraf: <strong className="text-rose-400">{u.confessionCount}</strong></div>
+                          <div>Check-in: <strong className="text-cyan-200">{u.checkinCount}</strong></div>
+                          <div>Masa: <strong className="text-amber-200">{u.lobbyCount}</strong> | İtiraf: <strong className="text-rose-400">{u.confessionCount}</strong></div>
                         </div>
                       </div>
 
@@ -879,14 +879,14 @@ export function AdminPanelModal({
                         <div className="flex items-center gap-2">
                           {u.phone ? (
                             <>
-                              <a href={`tel:${u.phone}`} className="text-emerald-400 hover:underline">
+                              <a href={`tel:${u.phone}`} className="text-emerald-200 hover:underline">
                                  {u.phone}
                               </a>
                               <a
                                 href={`https://wa.me/${u.phone.replace(/[^0-9]/g, "")}`}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="text-xs px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-900"
+                                className="text-xs px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-200 border border-emerald-500/30 hover:bg-emerald-900"
                               >
                                 WA
                               </a>

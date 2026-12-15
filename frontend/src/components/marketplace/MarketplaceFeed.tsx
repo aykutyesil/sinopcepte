@@ -96,7 +96,7 @@ export function MarketplaceFeed({
             <button
               type="button"
               onClick={handleOpenCreate}
-              className="mt-2 inline-flex items-center px-4 py-2 rounded-xl bg-white text-slate-950 font-bold text-xs hover:bg-slate-200 transition"
+              className="mt-2 inline-flex items-center px-4 py-2 rounded-xl bg-[#FFFFFF] text-slate-50 font-bold text-xs hover:bg-slate-800 transition"
             >
               İlan Oluştur
             </button>
@@ -158,7 +158,7 @@ export function MarketplaceFeed({
                   {/* Fiyat Göstergesi */}
                   <div className="text-right shrink-0">
                     {isFree ? (
-                      <span className="text-xs font-semibold text-emerald-400 bg-emerald-950/40 px-2 py-0.5 rounded-md border border-emerald-800/50 inline-block">
+                      <span className="text-xs font-semibold text-emerald-200 bg-emerald-950/40 px-2 py-0.5 rounded-md border border-emerald-800/50 inline-block">
                         Ücretsiz
                       </span>
                     ) : (

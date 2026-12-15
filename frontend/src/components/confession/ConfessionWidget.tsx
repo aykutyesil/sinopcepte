@@ -54,7 +54,7 @@ export function ConfessionWidget({
           <button
             type="button"
             onClick={onOpenCreate}
-            className="hidden xs:inline-flex px-2.5 py-1 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/30 text-xs font-bold transition"
+            className="hidden xs:inline-flex px-2.5 py-1 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-500/30 text-xs font-bold transition"
           >
             + İtiraf Et
           </button>
@@ -82,7 +82,7 @@ export function ConfessionWidget({
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5 mb-1">
                   <span className="text-xs">{avatarEmoji(c.aliasAvatar)}</span>
-                  <span className="text-xs tabular-nums font-bold text-indigo-300 truncate">
+                  <span className="text-xs tabular-nums font-bold text-indigo-200 truncate">
                     {c.aliasName}
                   </span>
                   <span className="text-xs text-slate-500">•</span>
@@ -95,7 +95,7 @@ export function ConfessionWidget({
                 </p>
               </div>
 
-              <div className="shrink-0 flex items-center gap-1 text-xs tabular-nums font-bold px-1.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <div className="shrink-0 flex items-center gap-1 text-xs tabular-nums font-bold px-1.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-200 border border-indigo-500/30">
                 <span>{totalReactions}</span>
               </div>
             </div>

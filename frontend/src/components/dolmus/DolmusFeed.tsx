@@ -22,7 +22,7 @@ function PointCard({ point, nowMin }: { point: DolmusPoint; nowMin: number }) {
             {point.next[0] ?? "—"}
           </p>
         </div>
-        <p className="text-sm font-bold text-emerald-400 text-right">{formatCountdown(point.minutesToNext)}</p>
+        <p className="text-sm font-bold text-emerald-200 text-right">{formatCountdown(point.minutesToNext)}</p>
       </div>
 
       {point.next.length > 0 ? (
@@ -131,7 +131,7 @@ function StopView({ data }: { data: DolmusData }) {
                     {d.time}
                   </span>
                   <span className="min-w-0 flex-1 text-xs text-slate-300 truncate">{d.lineName}</span>
-                  <span className={`shrink-0 text-xs font-bold ${first ? "text-emerald-400" : "text-slate-400"}`}>
+                  <span className={`shrink-0 text-xs font-bold ${first ? "text-emerald-200" : "text-slate-400"}`}>
                     {past ? "geçti" : formatCountdown(d.minutes)}
                   </span>
                 </li>
@@ -246,7 +246,7 @@ export function DolmusFeed() {
         </>
       )}
 
-      <p className="text-xs leading-relaxed text-amber-300/80 bg-amber-500/5 border border-amber-500/20 rounded-lg p-2.5">
+      <p className="text-xs leading-relaxed text-amber-200 bg-amber-500/5 border border-amber-500/20 rounded-lg p-2.5">
          {data.disclaimer} Kaynak: {data.source}. Veri alınma tarihi: {data.retrievedAt}.
       </p>
     </section>

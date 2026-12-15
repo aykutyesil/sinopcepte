@@ -235,11 +235,11 @@ export function CheckInModal({
 
   return (
     <Modal onClose={onClose} className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-white dark:bg-[#EAF2F5] border border-slate-200 dark:border-cyan-500/30 text-slate-900 dark:text-white rounded-3xl max-w-md w-full p-5 sm:p-6  relative max-h-[92vh] overflow-y-auto">
+      <div className="bg-[#FFFFFF] dark:bg-[#EAF2F5] border border-slate-200 dark:border-cyan-500/30 text-slate-900 dark:text-white rounded-3xl max-w-md w-full p-5 sm:p-6  relative max-h-[92vh] overflow-y-auto">
         {/* Kapat butonu */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 dark:bg-slate-800 dark:text-slate-400 dark:hover:text-white flex items-center justify-center transition"
+          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-800 text-slate-500 hover:text-slate-900 dark:bg-slate-800 dark:text-slate-400 dark:hover:text-white flex items-center justify-center transition"
         >
           ✕
         </button>
@@ -250,7 +250,7 @@ export function CheckInModal({
             <button
               type="button"
               onClick={onChangeVenue}
-              className="text-xs font-semibold text-cyan-600 hover:text-cyan-700 dark:text-cyan-400 dark:hover:text-cyan-300 flex items-center gap-1 transition mb-2 group"
+              className="text-xs font-semibold text-cyan-600 hover:text-cyan-700 dark:text-cyan-200 dark:hover:text-cyan-200 flex items-center gap-1 transition mb-2 group"
             >
               <span className="group-hover:-translate-x-0.5 transition-transform">←</span>
               <span>Farklı mekan seç</span>
@@ -258,14 +258,14 @@ export function CheckInModal({
           )}
           <div className="flex items-center gap-2 mb-1">
             <h3 className="text-lg font-black text-slate-900 dark:text-white font-display truncate">
-              <Link href={`/mekan/${item.id}`} className="hover:underline hover:text-cyan-600 dark:hover:text-cyan-300 transition" title="Mekan profili & menü">
+              <Link href={`/mekan/${item.id}`} className="hover:underline hover:text-cyan-600 dark:hover:text-cyan-200 transition" title="Mekan profili & menü">
                 {item.title}
               </Link>
             </h3>
           </div>
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
             <span>{item.location}</span>
-            <Link href={`/mekan/${item.id}`} className="text-xs font-bold text-cyan-600 hover:text-cyan-700 dark:text-cyan-400 hover:underline">
+            <Link href={`/mekan/${item.id}`} className="text-xs font-bold text-cyan-600 hover:text-cyan-700 dark:text-cyan-200 hover:underline">
               Mekan Sayfası →
             </Link>
           </div>
@@ -273,29 +273,29 @@ export function CheckInModal({
 
         {/* Başarı Bildirimi */}
         {successMsg && (
-          <div className="mb-4 p-3 rounded-2xl bg-emerald-100 dark:bg-emerald-500/20 border border-emerald-300 dark:border-emerald-500/40 text-emerald-800 dark:text-emerald-300 text-xs font-bold flex items-center gap-2 animate-bounce">
+          <div className="mb-4 p-3 rounded-2xl bg-emerald-100 dark:bg-emerald-500/20 border border-emerald-300 dark:border-emerald-500/40 text-emerald-800 dark:text-emerald-200 text-xs font-bold flex items-center gap-2 animate-bounce">
             <span>{successMsg}</span>
           </div>
         )}
 
         {/*  MAYOR (MEKANIN MUHTARI) KARTI */}
-        <div className="mb-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 dark:border-amber-500/30 flex items-center justify-between gap-3">
+        <div className="mb-4 p-3.5 rounded-2xl bg-amber-950 border border-amber-200 dark:border-amber-500/30 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="relative shrink-0">
               <span className="text-3xl p-1 block">{avatarEmoji(venueData.mayor.avatar)}</span>
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="text-xs tabular-nums   font-black text-amber-800 dark:text-amber-400">
+                <span className="text-xs tabular-nums   font-black text-amber-800 dark:text-amber-200">
                   Mekan Muhtarı
                 </span>
-                <span className="text-xs text-amber-700 dark:text-amber-300/80 tabular-nums">
+                <span className="text-xs text-amber-700 dark:text-amber-200 tabular-nums">
                   ({venueData.mayor.checkInCount} check-in)
                 </span>
               </div>
               <Link
                 href={`/u/${venueData.mayor.handle}`}
-                className="text-sm font-bold text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-300 transition flex items-center gap-1 group/m truncate"
+                className="text-sm font-bold text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-200 transition flex items-center gap-1 group/m truncate"
                 title={`@${venueData.mayor.handle} profilini görüntüle`}
               >
                 <span className="truncate">{venueData.mayor.displayName}</span>
@@ -307,10 +307,10 @@ export function CheckInModal({
           </div>
           <div className="text-right shrink-0">
             <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">Toplam Ziyaret</div>
-            <div className="text-sm font-bold text-amber-800 dark:text-amber-300 tabular-nums">{venueData.totalVisits} kez</div>
+            <div className="text-sm font-bold text-amber-800 dark:text-amber-200 tabular-nums">{venueData.totalVisits} kez</div>
             <Link
               href={`/u/${venueData.mayor.handle}`}
-              className="inline-block mt-1 text-xs font-bold text-amber-700 hover:text-amber-800 dark:text-amber-400 dark:hover:text-amber-300 underline"
+              className="inline-block mt-1 text-xs font-bold text-amber-700 hover:text-amber-800 dark:text-amber-200 dark:hover:text-amber-200 underline"
             >
               Profili Gör
             </Link>
@@ -345,7 +345,7 @@ export function CheckInModal({
                     className="flex items-center gap-2.5 min-w-0 hover:opacity-90 transition flex-1"
                     title={`@${u.handle} profilini görüntüle`}
                   >
-                    <span className="text-xl shrink-0 p-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-transparent group-hover/user:scale-105 transition">{avatarEmoji(u.avatar)}</span>
+                    <span className="text-xl shrink-0 p-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-800/80 dark:border-transparent group-hover/user:scale-105 transition">{avatarEmoji(u.avatar)}</span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
                         <span className="text-xs font-bold text-slate-900 dark:text-white truncate group-hover/user:text-cyan-600 dark:group-hover/user:text-cyan-300 transition">
@@ -356,19 +356,19 @@ export function CheckInModal({
                         </span>
                       </div>
                       {u.note && (
-                        <p className="text-xs text-cyan-700 dark:text-cyan-300/90 truncate italic">
+                        <p className="text-xs text-cyan-700 dark:text-cyan-200 truncate italic">
                           &ldquo;{u.note}&rdquo;
                         </p>
                       )}
                     </div>
                   </Link>
                   <div className="flex items-center gap-2 shrink-0 pl-2">
-                    <span className="text-xs text-cyan-700 dark:text-cyan-400 font-medium tabular-nums">
+                    <span className="text-xs text-cyan-700 dark:text-cyan-200 font-medium tabular-nums">
                       {formatTimeAtVenue(u.timestamp)}
                     </span>
                     <Link
                       href={`/u/${u.handle}`}
-                      className="text-xs text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-bold px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200/80 dark:border-transparent dark:bg-slate-800/80 dark:hover:bg-slate-700 transition"
+                      className="text-xs text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-bold px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-800/80 dark:border-transparent dark:bg-slate-800/80 dark:hover:bg-slate-700 transition"
                     >
                       Profil →
                     </Link>
@@ -385,10 +385,10 @@ export function CheckInModal({
             <div className="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-500/40 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="min-w-0">
-                  <div className="text-xs font-bold text-emerald-900 dark:text-emerald-300 truncate">
+                  <div className="text-xs font-bold text-emerald-900 dark:text-emerald-200 truncate">
                     Şu an <Link href={`/u/${myCheckIn!.handle}`} className="underline hover:text-emerald-700 dark:hover:text-white tabular-nums">@{myCheckIn!.handle}</Link> olarak buradasın!
                   </div>
-                  <div className="text-xs text-emerald-700 dark:text-emerald-400 font-medium mt-0.5">
+                  <div className="text-xs text-emerald-700 dark:text-emerald-200 font-medium mt-0.5">
                      {formatTimeAtVenue(myCheckIn!.timestamp)}
                   </div>
                 </div>
@@ -401,7 +401,7 @@ export function CheckInModal({
               </button>
             </div>
           ) : !loggedInUser ? (
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#F4F8FA] border border-slate-200 dark:border-cyan-500/30 text-center space-y-2.5">
+            <div className="p-4 rounded-2xl bg-slate-950 dark:bg-[#F4F8FA] border border-slate-200 dark:border-cyan-500/30 text-center space-y-2.5">
               <div className="text-2xl"></div>
               <div>
                 <p className="text-xs font-bold text-slate-900 dark:text-white">
@@ -443,7 +443,7 @@ export function CheckInModal({
                   <div className="flex items-center justify-between mb-1">
                     <label className="block text-xs tabular-nums text-slate-700 dark:text-slate-300 font-bold">Rumuz / İsim</label>
                     {loggedInUser && (
-                      <span className="text-xs text-emerald-600 dark:text-emerald-400 tabular-nums font-semibold">
+                      <span className="text-xs text-emerald-600 dark:text-emerald-200 tabular-nums font-semibold">
                         ✓ @{loggedInUser.handle || loggedInUser.username}
                       </span>
                     )}
@@ -485,7 +485,7 @@ export function CheckInModal({
               </label>
 
               {myCheckIn && myCheckIn.venueId !== item.id && (
-                <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-xs text-amber-800 dark:text-amber-300">
+                <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-xs text-amber-800 dark:text-amber-200">
                    Şu an <strong>{myCheckIn.venueName}</strong> mekanında görünüyorsun. Buraya check-in yaptığında eski mekanın otomatik sonlanacaktır.
                 </div>
               )}

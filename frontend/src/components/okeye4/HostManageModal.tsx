@@ -73,8 +73,8 @@ export function HostManageModal({
             <span
               className={`text-xs tabular-nums font-bold px-2 py-0.5 rounded-full ${
                 lobby.status === "filled"
-                  ? "bg-purple-500/20 text-purple-300 border border-purple-500/40"
-                  : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                  ? "bg-purple-500/20 text-purple-200 border border-purple-500/40"
+                  : "bg-emerald-500/20 text-emerald-200 border border-emerald-500/40"
               }`}
             >
               {lobby.status === "filled" ? "MASA DOLDU" : ` ${lobby.neededCount} KİŞİ ARANIYOR`}
@@ -86,13 +86,13 @@ export function HostManageModal({
               Mekan:{" "}
               <Link
                 href={venueHref(lobby.venue)}
-                className="font-bold text-amber-300 hover:underline"
+                className="font-bold text-amber-200 hover:underline"
               >
                 {lobby.venue}
               </Link>
             </span>
             <span>
-              Doluluk: <strong className="text-amber-400">{lobby.currentCount}/{lobby.totalCount} Kişi</strong>
+              Doluluk: <strong className="text-amber-200">{lobby.currentCount}/{lobby.totalCount} Kişi</strong>
             </span>
           </div>
         </div>
@@ -104,7 +104,7 @@ export function HostManageModal({
               Başvuran Adaylar ({lobby.requests.length})
             </h4>
             {pendingRequests.length > 0 && (
-              <span className="text-xs font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">
+              <span className="text-xs font-bold text-amber-200 bg-amber-500/10 px-2 py-0.5 rounded-full">
                 {pendingRequests.length} Yeni İstek
               </span>
             )}
@@ -167,7 +167,7 @@ export function HostManageModal({
 
                       <div className="shrink-0 text-right">
                         {isAccepted && (
-                          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-500/40">
                             ✓ Masaya Kabul Edildi
                           </span>
                         )}
@@ -177,7 +177,7 @@ export function HostManageModal({
                           </span>
                         )}
                         {isPending && (
-                          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-500/40">
                              Yanıt Bekliyor
                           </span>
                         )}
@@ -187,7 +187,7 @@ export function HostManageModal({
                     {/* İletişim & Aksiyonlar */}
                     {isAccepted ? (
                       <div className="mt-3 pt-2.5 border-t border-emerald-500/20 flex items-center justify-between gap-2 text-xs">
-                        <span className="text-xs text-emerald-400 font-medium">
+                        <span className="text-xs text-emerald-200 font-medium">
                           İletişim Köprüsü Açıldı:
                         </span>
                         <div className="flex items-center gap-2">

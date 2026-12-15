@@ -239,7 +239,7 @@ export function VenueProfileClient({
         </section>
 
         {/* Sekme Butonları */}
-        <div className="flex items-center gap-2 p-1.5 bg-white dark:bg-[#EAF2F5] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto no-scrollbar  dark:shadow-none">
+        <div className="flex items-center gap-2 p-1.5 bg-[#FFFFFF] dark:bg-[#EAF2F5] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto no-scrollbar  dark:shadow-none">
           {profile.menu.length > 0 && (
           <button
             type="button"
@@ -288,7 +288,7 @@ export function VenueProfileClient({
         {activeTab === "menu"&& (
           <section className="space-y-6">
             {groupedMenu.length === 0 ? (
-              <div className="p-12 text-center bg-white dark:bg-[#F4F8FA] rounded-3xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-xs ">
+              <div className="p-12 text-center bg-[#FFFFFF] dark:bg-[#F4F8FA] rounded-3xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-xs ">
                 Mekan henüz menü kalemi eklemedi.
               </div>
             ) : (
@@ -302,11 +302,11 @@ export function VenueProfileClient({
                     {items.map((m) => (
                       <div
                         key={m.id}
-                        className="p-3.5 rounded-2xl bg-white dark:bg-[#EAF2F5] border border-slate-200 dark:border-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700 transition flex flex-col justify-between gap-2 "
+                        className="p-3.5 rounded-2xl bg-[#FFFFFF] dark:bg-[#EAF2F5] border border-slate-200 dark:border-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700 transition flex flex-col justify-between gap-2 "
                       >
                         <div className="flex items-start justify-between gap-2">
                           <h4 className="text-sm font-bold text-slate-900 dark:text-white">{m.name}</h4>
-                          <span className="text-sm font-black tabular-nums text-amber-600 dark:text-amber-400 shrink-0">
+                          <span className="text-sm font-black tabular-nums text-amber-600 dark:text-amber-200 shrink-0">
                             {m.price}
                           </span>
                         </div>
@@ -433,26 +433,19 @@ export function VenueProfileClient({
           <section className="space-y-4">
             {/* Muhtar Kartı */}
             {mayor && (
-              <div className="p-4 rounded-3xl bg-amber-50     border border-amber-200 dark:border-amber-500/30 flex items-center justify-between gap-3 ">
-                <div className="flex items-center gap-3">
-                  <div>
-                    <div className="text-xs  tabular-nums font-bold text-amber-800 dark:text-amber-400">
-                      Mekan Muhtarı (Mayor)
-                    </div>
-                    <Link
-                      href={`/u/${mayor.handle}`}
-                      className="text-sm font-black text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-300 transition flex items-center gap-1.5"
-                    >
-                      <span>{mayor.displayName || mayor.handle}</span>
-                      <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">(@{mayor.handle})</span>
+              <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#D6E4EA] bg-[#FFFFFF] p-4">
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FBF1DE] text-[#C27B12]" aria-hidden="true">
+                    <Icon name="shield" className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-[#C27B12]">Mekanın muhtarı</p>
+                    <Link href={`/u/${mayor.handle}`} className="block truncate text-sm font-bold text-[#0B3A4A] hover:underline">
+                      {mayor.displayName || mayor.handle} <span className="font-normal text-[#45636F]">@{mayor.handle}</span>
                     </Link>
                   </div>
                 </div>
-                <div className="text-right">
-                  <span className="text-xs tabular-nums font-bold text-amber-700 dark:text-amber-300">
-                    {mayor.checkInCount} check-in
-                  </span>
-                </div>
+                <span className="shrink-0 text-sm font-semibold tabular-nums text-[#45636F]">{mayor.checkInCount} check-in</span>
               </div>
             )}
 
@@ -464,28 +457,28 @@ export function VenueProfileClient({
               <button
                 type="button"
                 onClick={() => setCheckInOpen(true)}
-                className="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-[#fff] font-bold text-xs transition  flex items-center gap-1"
+                className="px-4 py-1.5 rounded-full bg-[#0B3A4A] hover:bg-[#0E4A5E] text-[#fff] font-bold text-sm transition"
               >
-                <span> Check-in Yap</span>
+                Check-in yap
               </button>
             </div>
 
             <div className="space-y-2">
               {activeUsers.length === 0 ? (
-                <div className="p-8 text-center bg-white dark:bg-[#F4F8FA] rounded-3xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-xs ">
+                <div className="p-8 text-center bg-[#FFFFFF] dark:bg-[#F4F8FA] rounded-3xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-xs ">
                   Şu an bu mekanda aktif check-in bulunmuyor. İlk sen ol!
                 </div>
               ) : (
                 activeUsers.map((u) => (
                   <div
                     key={u.id}
-                    className="p-3 rounded-2xl bg-white dark:bg-[#EAF2F5] border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 "
+                    className="p-3 rounded-2xl bg-[#FFFFFF] dark:bg-[#EAF2F5] border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 "
                   >
                     <Link
                       href={`/u/${u.handle}`}
                       className="flex items-center gap-2.5 min-w-0 hover:opacity-90 transition flex-1"
                     >
-                      <span className="text-xl shrink-0 p-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-transparent">{avatarEmoji(u.avatar)}</span>
+                      <span className="text-xl shrink-0 p-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-800/80 dark:border-transparent">{avatarEmoji(u.avatar)}</span>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5 flex-wrap">
                           <span className="text-xs font-bold text-slate-900 dark:text-white truncate">
@@ -494,12 +487,12 @@ export function VenueProfileClient({
                           <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums truncate">
                             @{u.handle}
                           </span>
-                          <span className="text-xs text-cyan-700 dark:text-cyan-400 font-medium tabular-nums shrink-0">
+                          <span className="text-xs text-cyan-700 dark:text-cyan-200 font-medium tabular-nums shrink-0">
                             • {formatTimeAtVenue(u.timestamp)}
                           </span>
                         </div>
                         {u.note && (
-                          <p className="text-xs text-cyan-700 dark:text-cyan-300/90 truncate italic">
+                          <p className="text-xs text-cyan-700 dark:text-cyan-200 truncate italic">
                             “{u.note}”
                           </p>
                         )}
@@ -507,7 +500,7 @@ export function VenueProfileClient({
                     </Link>
                     <Link
                       href={`/u/${u.handle}`}
-                      className="text-xs font-bold text-cyan-700 dark:text-cyan-400 hover:text-cyan-800 dark:hover:text-cyan-300 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 transition shrink-0"
+                      className="text-xs font-bold text-cyan-700 dark:text-cyan-200 hover:text-cyan-800 dark:hover:text-cyan-200 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 transition shrink-0"
                     >
                       Profili Gör →
                     </Link>

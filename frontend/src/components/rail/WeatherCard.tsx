@@ -6,7 +6,7 @@ export function WeatherCard({ weather }: { weather: WeatherNow | null }) {
     <div className="rounded-xl p-4 bg-[#FFFFFF] border border-slate-800/80 hover:border-slate-700 transition">
       {/* Üst Kısım: Başlık ve Mevcut Hava Durumu */}
       <div className="flex items-center justify-between mb-2 pb-2 border-b border-slate-800/80">
-        <span className="text-xs tabular-nums font-bold text-cyan-400  ">
+        <span className="text-xs tabular-nums font-bold text-cyan-200  ">
           Sinop Hava Durumu
         </span>
         <div className="flex items-center gap-1.5 text-xs text-slate-200 font-medium">

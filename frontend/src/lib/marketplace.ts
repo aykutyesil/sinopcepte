@@ -37,27 +37,27 @@ export const MARKETPLACE_CATEGORIES: Record<
   ders_notu: {
     label: "Ders Notu & Sınav",
     icon: "📚",
-    badgeClass: "bg-purple-500/20 text-purple-300 border-purple-500/40",
+    badgeClass: "bg-purple-500/20 text-purple-200 border-purple-500/40",
   },
   elektronik: {
     label: "Elektronik & Bilgisayar",
     icon: "💻",
-    badgeClass: "bg-cyan-500/20 text-cyan-300 border-cyan-500/40",
+    badgeClass: "bg-cyan-500/20 text-cyan-200 border-cyan-500/40",
   },
   ev_esya: {
     label: "Öğrenci Evi & Eşya",
     icon: "🛋️",
-    badgeClass: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+    badgeClass: "bg-amber-500/20 text-amber-200 border-amber-500/40",
   },
   arac_bisiklet: {
     label: "Bisiklet & Ulaşım",
     icon: "🚲",
-    badgeClass: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+    badgeClass: "bg-emerald-500/20 text-emerald-200 border-emerald-500/40",
   },
   kitap: {
     label: "Kitap & Kaynak",
     icon: "📖",
-    badgeClass: "bg-blue-500/20 text-blue-300 border-blue-500/40",
+    badgeClass: "bg-blue-500/20 text-blue-200 border-blue-500/40",
   },
   diger: {
     label: "Diğer İlanlar",
@@ -67,10 +67,10 @@ export const MARKETPLACE_CATEGORIES: Record<
 };
 
 export const CONDITION_LABELS: Record<ItemCondition, { label: string; color: string }> = {
-  sifir: { label: "Sıfır / Kapalı Kutu", color: "text-emerald-400 bg-emerald-950/60 border-emerald-500/30" },
-  yeni_gibi: { label: "Yeni Gibi / Çok Az Kullanılmış", color: "text-cyan-400 bg-cyan-950/60 border-cyan-500/30" },
-  iyi: { label: "İyi Durumda / Sorunsuz", color: "text-blue-400 bg-blue-950/60 border-blue-500/30" },
-  makul: { label: "Kullanılabilir / Öğrenci İşi", color: "text-amber-400 bg-amber-950/60 border-amber-500/30" },
+  sifir: { label: "Sıfır / Kapalı Kutu", color: "text-emerald-200 bg-emerald-950/60 border-emerald-500/30" },
+  yeni_gibi: { label: "Yeni Gibi / Çok Az Kullanılmış", color: "text-cyan-200 bg-cyan-950/60 border-cyan-500/30" },
+  iyi: { label: "İyi Durumda / Sorunsuz", color: "text-blue-200 bg-blue-950/60 border-blue-500/30" },
+  makul: { label: "Kullanılabilir / Öğrenci İşi", color: "text-amber-200 bg-amber-950/60 border-amber-500/30" },
 };
 
 export const SEED_MARKETPLACE_ITEMS: MarketplaceItem[] = [

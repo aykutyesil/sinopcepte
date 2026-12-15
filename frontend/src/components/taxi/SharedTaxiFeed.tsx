@@ -110,7 +110,7 @@ export function SharedTaxiFeed({ currentUser }: { currentUser?: AuthUser | null 
             type="checkbox"
             checked={onlyOpen}
             onChange={(e) => setOnlyOpen(e.target.checked)}
-            className="rounded border-slate-300 text-amber-500 focus:ring-amber-500 w-3.5 h-3.5"
+            className="rounded border-slate-300 text-amber-200 focus:ring-amber-500 w-3.5 h-3.5"
           />
           <span>Yalnızca Yer Olan Açık Lobiler</span>
         </label>

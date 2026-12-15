@@ -45,19 +45,19 @@ export const CONFESSION_CATEGORIES: Record<
   gece: {
     label: "Gece Hayatı",
     icon: "🌙",
-    badgeClass: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
+    badgeClass: "bg-indigo-500/15 text-indigo-200 border-indigo-500/30",
     borderClass: "border-indigo-500/30",
   },
   mekan: {
     label: "Mekanlar & Kafe",
     icon: "🍸",
-    badgeClass: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+    badgeClass: "bg-amber-500/15 text-amber-200 border-amber-500/30",
     borderClass: "border-amber-500/30",
   },
   kampus: {
     label: "SNÜ Kampüs",
     icon: "🎓",
-    badgeClass: "bg-cyan-500/15 text-cyan-300 border-cyan-500/30",
+    badgeClass: "bg-cyan-500/15 text-cyan-200 border-cyan-500/30",
     borderClass: "border-cyan-500/30",
   },
   ask: {

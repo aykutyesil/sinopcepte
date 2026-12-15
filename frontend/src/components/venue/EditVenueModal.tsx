@@ -94,7 +94,7 @@ export function EditVenueModal({
               <h3 className="text-base sm:text-lg font-black text-white font-display">
                 Mekan Profilini Düzenle
               </h3>
-              <p className="text-xs text-amber-300 tabular-nums">
+              <p className="text-xs text-amber-200 tabular-nums">
                 {profile.title} • Patron Yetkisi
               </p>
             </div>
@@ -113,7 +113,7 @@ export function EditVenueModal({
             type="button"
             onClick={() => setActiveTab("info")}
             className={`flex-1 py-1.5 px-3 rounded-xl text-xs font-bold transition ${
-              activeTab === "info" ? "bg-amber-500 text-slate-950 " : "text-slate-400 hover:text-white"
+              activeTab === "info" ? "bg-amber-500 text-slate-50 " : "text-slate-400 hover:text-white"
             }`}
           >
              Temel Bilgiler
@@ -122,7 +122,7 @@ export function EditVenueModal({
             type="button"
             onClick={() => setActiveTab("photos")}
             className={`flex-1 py-1.5 px-3 rounded-xl text-xs font-bold transition ${
-              activeTab === "photos" ? "bg-amber-500 text-slate-950 " : "text-slate-400 hover:text-white"
+              activeTab === "photos" ? "bg-amber-500 text-slate-50 " : "text-slate-400 hover:text-white"
             }`}
           >
              Fotoğraflar ({photos.length})
@@ -131,7 +131,7 @@ export function EditVenueModal({
             type="button"
             onClick={() => setActiveTab("menu")}
             className={`flex-1 py-1.5 px-3 rounded-xl text-xs font-bold transition ${
-              activeTab === "menu" ? "bg-amber-500 text-slate-950 " : "text-slate-400 hover:text-white"
+              activeTab === "menu" ? "bg-amber-500 text-slate-50 " : "text-slate-400 hover:text-white"
             }`}
           >
              Menü ({menu.length})
@@ -310,11 +310,11 @@ export function EditVenueModal({
                   >
                     <div className="min-w-0 flex-1 pr-2">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs tabular-nums text-amber-400 font-bold bg-amber-500/10 px-1.5 py-0.5 rounded">
+                        <span className="text-xs tabular-nums text-amber-200 font-bold bg-amber-500/10 px-1.5 py-0.5 rounded">
                           {m.category}
                         </span>
                         <span className="font-bold text-white truncate">{m.name}</span>
-                        <span className="text-emerald-400 tabular-nums font-bold shrink-0">{m.price}</span>
+                        <span className="text-emerald-200 tabular-nums font-bold shrink-0">{m.price}</span>
                       </div>
                       {m.desc && <p className="text-xs text-slate-400 truncate mt-0.5">{m.desc}</p>}
                     </div>

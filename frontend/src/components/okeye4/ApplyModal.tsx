@@ -154,7 +154,7 @@ export function ApplyModal({
 
         {submitted ? (
           <div className="py-6 text-center space-y-4">
-            <div className="w-16 h-16 rounded-3xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-3xl flex items-center justify-center mx-auto animate-bounce">
+            <div className="w-16 h-16 rounded-3xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 text-3xl flex items-center justify-center mx-auto animate-bounce">
               
             </div>
             <div>
@@ -215,7 +215,7 @@ export function ApplyModal({
                 <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${cat.badgeClass}`}>
                   {cat.label}
                 </span>
-                <span className="text-xs text-amber-400 tabular-nums font-bold">
+                <span className="text-xs text-amber-200 tabular-nums font-bold">
                   {lobby.neededCount} Kişi Aranıyor
                 </span>
               </div>
@@ -243,7 +243,7 @@ export function ApplyModal({
                   Profil Avatarın
                 </label>
                 {loggedInUser && (
-                  <span className="text-xs text-emerald-400 tabular-nums">
+                  <span className="text-xs text-emerald-200 tabular-nums">
                     @{loggedInUser.handle || loggedInUser.username}
                   </span>
                 )}

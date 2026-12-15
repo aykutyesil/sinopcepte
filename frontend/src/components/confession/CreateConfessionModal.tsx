@@ -126,7 +126,7 @@ export function CreateConfessionModal({
               value={body}
               onChange={(e) => setBody(e.target.value)}
               placeholder="Sinop gecesinde ne oldu? Kimseye söyleyemediğin bir anın, bir mekanda gördüğün olay, kampüs dedikodusu veya platonik aşkın..."
-              className="w-full bg-[#F4F8FA] border border-slate-800 focus:border-indigo-500 rounded-2xl p-3 text-white text-xs sm:text-sm placeholder-slate-600 focus:outline-hidden transition resize-none"
+              className="w-full bg-[#F4F8FA] border border-slate-800 focus:border-indigo-500 rounded-2xl p-3 text-white text-xs sm:text-sm placeholder-slate-500 focus:outline-hidden transition resize-none"
             />
           </div>
 
@@ -165,7 +165,7 @@ export function CreateConfessionModal({
               value={venueTitle}
               onChange={(e) => setVenueTitle(e.target.value)}
               placeholder="Örn: Mathiday's, Nihavent Pub, Kordon Boyu, SNÜ Kampüs..."
-              className="w-full bg-[#F4F8FA] border border-slate-800 focus:border-indigo-500 rounded-xl px-3 py-2 text-white text-xs placeholder-slate-600 focus:outline-hidden"
+              className="w-full bg-[#F4F8FA] border border-slate-800 focus:border-indigo-500 rounded-xl px-3 py-2 text-white text-xs placeholder-slate-500 focus:outline-hidden"
             />
           </div>
 
@@ -184,7 +184,7 @@ export function CreateConfessionModal({
                     onClick={() => setCustomAliasTheme(th.key)}
                     className={`py-1.5 px-2 rounded-xl border text-xs font-bold transition text-left truncate ${
                       isSel
-                        ? "bg-indigo-600/30 text-indigo-300 border-indigo-500/60 "
+                        ? "bg-indigo-600/30 text-indigo-200 border-indigo-500/60 "
                         : "bg-[#F4F8FA] border-slate-800 text-slate-400 hover:text-white"
                     }`}
                   >

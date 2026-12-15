@@ -87,7 +87,7 @@ export function CampusNotesFeed({ me }: { me?: AuthUser | null }) {
       />
 
       {/*  Filtreler: Fakülte, Bölüm & Arama */}
-      <div className="p-3.5 rounded-2xl bg-white dark:bg-[#FFFFFF] border border-slate-200 dark:border-slate-800/80  dark:shadow-none space-y-2.5">
+      <div className="p-3.5 rounded-2xl bg-[#FFFFFF] dark:bg-[#FFFFFF] border border-slate-200 dark:border-slate-800/80  dark:shadow-none space-y-2.5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
           {/* Fakülte Seçimi */}
           <div>
@@ -174,11 +174,11 @@ export function CampusNotesFeed({ me }: { me?: AuthUser | null }) {
       {/* Akış / Ders Notları Listesi */}
       <div className="space-y-3">
         {loading ? (
-          <div className="p-12 text-center text-slate-500 text-xs bg-white dark:bg-[#FFFFFF] rounded-2xl border border-slate-200 dark:border-slate-800">
+          <div className="p-12 text-center text-slate-500 text-xs bg-[#FFFFFF] dark:bg-[#FFFFFF] rounded-2xl border border-slate-200 dark:border-slate-800">
             Ders notları yükleniyor...
           </div>
         ) : notes.length === 0 ? (
-          <div className="p-10 rounded-2xl bg-white dark:bg-[#FFFFFF] border border-slate-200 dark:border-slate-800 text-center space-y-2.5">
+          <div className="p-10 rounded-2xl bg-[#FFFFFF] dark:bg-[#FFFFFF] border border-slate-200 dark:border-slate-800 text-center space-y-2.5">
             <p className="text-sm font-bold text-slate-900 dark:text-white">
               Aradığınız kriterde ders notu veya sınav sorusu bulunamadı
             </p>

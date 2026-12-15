@@ -57,7 +57,7 @@ export function ClaimVenueModal({
               <h3 className="text-base sm:text-lg font-black text-white font-display">
                 Mekan Sahipliği Talebi
               </h3>
-              <p className="text-xs text-amber-300 tabular-nums truncate max-w-xs">
+              <p className="text-xs text-amber-200 tabular-nums truncate max-w-xs">
                 {profile.title}
               </p>
             </div>
@@ -72,7 +72,7 @@ export function ClaimVenueModal({
 
         {!handleHandle ? (
           <div className="py-6 text-center space-y-4">
-            <div className="w-16 h-16 rounded-3xl bg-amber-500/20 border border-amber-500/40 text-amber-400 text-3xl flex items-center justify-center mx-auto">
+            <div className="w-16 h-16 rounded-3xl bg-amber-500/20 border border-amber-500/40 text-amber-200 text-3xl flex items-center justify-center mx-auto">
               
             </div>
             <div>
@@ -102,7 +102,7 @@ export function ClaimVenueModal({
           </div>
         ) : submitted ? (
           <div className="py-6 text-center space-y-4">
-            <div className="w-16 h-16 rounded-3xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-3xl flex items-center justify-center mx-auto animate-bounce">
+            <div className="w-16 h-16 rounded-3xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 text-3xl flex items-center justify-center mx-auto animate-bounce">
               
             </div>
             <div>
@@ -110,7 +110,7 @@ export function ClaimVenueModal({
                 Yetki Talebin İletildi!
               </h4>
               <p className="text-xs text-slate-300 mt-1 max-w-xs mx-auto">
-                Yöneticilerimiz (<span className="text-amber-400 font-bold">@aykut / @oguzhan</span>) mekan sahipliği başvurunuzu inceleyip onaylayacak.
+                Yöneticilerimiz (<span className="text-amber-200 font-bold">@aykut / @oguzhan</span>) mekan sahipliği başvurunuzu inceleyip onaylayacak.
               </p>
             </div>
             <button
@@ -125,7 +125,7 @@ export function ClaimVenueModal({
           <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
             <div className="p-3 rounded-2xl bg-amber-950/30 border border-amber-500/30 text-amber-200">
               <p className="font-bold"> Mekan Patronu Ayrıcalıkları:</p>
-              <ul className="list-disc list-inside mt-1 space-y-0.5 text-xs text-amber-300/90">
+              <ul className="list-disc list-inside mt-1 space-y-0.5 text-xs text-amber-200">
                 <li>Mekan menüsünü ve fiyatlarını dilediğiniz gibi güncelleyin.</li>
                 <li>Fotoğraf galerisi ekleyin veya düzenleyin.</li>
                 <li>Mekanınızda gerçekleşecek etkinlikleri duyurun.</li>
@@ -138,7 +138,7 @@ export function ClaimVenueModal({
               </label>
               <div className="p-2.5 rounded-xl bg-[#F4F8FA] border border-slate-800 text-white tabular-nums font-bold flex items-center justify-between">
                 <span>@{handleHandle}</span>
-                <span className="text-xs text-emerald-400 font-sans">✓ Oturum Açık</span>
+                <span className="text-xs text-emerald-200 font-sans">✓ Oturum Açık</span>
               </div>
             </div>
 

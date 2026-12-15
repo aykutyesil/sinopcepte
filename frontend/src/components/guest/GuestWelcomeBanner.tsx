@@ -49,7 +49,7 @@ export function GuestWelcomeBanner({
         <div className="pt-2 flex items-center gap-2.5 flex-wrap">
           <Link
             href="/kayit"
-            className="bg-white text-slate-950 hover:bg-slate-200 font-bold px-3.5 py-1.5 rounded-lg text-xs transition"
+            className="bg-[#FFFFFF] text-slate-50 hover:bg-slate-800 font-bold px-3.5 py-1.5 rounded-lg text-xs transition"
           >
             Ücretsiz Kayıt Ol
           </Link>

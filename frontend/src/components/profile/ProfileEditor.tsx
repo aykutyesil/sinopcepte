@@ -129,19 +129,19 @@ function OwnedVenuesSection({ handle }: { handle: string }) {
       <div className="flex items-center gap-2 mb-3">
         <div>
           <h2 className="text-base font-black text-white font-display">Patronu Olduğunuz Mekanlar ({venues.length})</h2>
-          <p className="text-xs text-amber-300 tabular-nums">Menü, fotoğraf ve etkinlikleri yönetme yetkiniz var</p>
+          <p className="text-xs text-amber-200 tabular-nums">Menü, fotoğraf ve etkinlikleri yönetme yetkiniz var</p>
         </div>
       </div>
       <div className="space-y-2.5">
         {venues.map((v) => (
           <div
             key={v.itemId}
-            className="p-3.5 rounded-2xl bg-[#0B3A4A] border border-amber-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 "
+            className="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#D6E4EA] flex flex-col sm:flex-row sm:items-center justify-between gap-3 "
           >
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <span className="text-sm font-bold text-white truncate">{v.title}</span>
-                <span className="text-xs tabular-nums text-cyan-400 font-bold bg-cyan-950/60 px-2 py-0.5 rounded-full border border-cyan-500/30">
+                <span className="text-xs font-semibold text-[#0B3A4A] bg-[#E8F0F3] px-2 py-0.5 rounded-full">
                   {v.badge}
                 </span>
               </div>
@@ -149,10 +149,9 @@ function OwnedVenuesSection({ handle }: { handle: string }) {
             </div>
             <Link
               href={`/mekan/${v.itemId}`}
-              className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition self-start sm:self-auto shrink-0  flex items-center gap-1.5"
+              className="px-4 py-2 rounded-full bg-[#0B3A4A] hover:bg-[#0E4A5E] text-[#fff] font-bold text-sm transition self-start sm:self-auto shrink-0"
             >
-              <span> Mekanı Yönet & Düzenle</span>
-              <span>→</span>
+              Mekanı yönet
             </Link>
           </div>
         ))}

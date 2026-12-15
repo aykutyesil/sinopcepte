@@ -97,7 +97,7 @@ export function NotificationsModal({
                     {unreadCount} yeni
                   </span>
                 ) : notifications.length > 0 ? (
-                  <span className="text-xs px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-bold">
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-700 font-bold">
                     Hepsi okundu
                   </span>
                 ) : null}
@@ -157,7 +157,7 @@ export function NotificationsModal({
             {unreadCount > 0 && (
               <button
                 onClick={handleMarkAll}
-                className="text-xs font-bold text-cyan-400 hover:text-cyan-300 transition whitespace-nowrap"
+                className="text-xs font-bold text-cyan-200 hover:text-cyan-200 transition whitespace-nowrap"
                 title="Tümünü Okundu Say"
               >
                 ✓ Tümünü Oku
@@ -215,7 +215,7 @@ export function NotificationsModal({
                 {/* İçerik */}
                 <div className="flex-1 min-w-0 pr-3">
                   <div className="flex items-center gap-2 mb-0.5">
-                    <span className="text-xs font-bold text-white truncate group-hover:text-cyan-300 transition">
+                    <span className="text-xs font-bold text-white truncate group-hover:text-cyan-200 transition">
                       {notif.title}
                     </span>
                     {notif.badge && (

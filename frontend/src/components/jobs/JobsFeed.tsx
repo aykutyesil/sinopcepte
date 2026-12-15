@@ -170,7 +170,7 @@ function JobCard({ job, onClosed }: { job: JobListing; onClosed: (id: string) =>
       <div className="flex items-center justify-between gap-2 flex-wrap pt-1">
         <div className="text-xs text-slate-500">
           @{job.authorHandle}
-          {job.budget && <span className="ml-2 text-emerald-400 font-bold">{job.budget}</span>}
+          {job.budget && <span className="ml-2 text-emerald-200 font-bold">{job.budget}</span>}
         </div>
         <div className="flex items-center gap-2">
           {job.mine && (
@@ -208,7 +208,7 @@ function JobCard({ job, onClosed }: { job: JobListing; onClosed: (id: string) =>
 }
 
 const FIELD =
-  "w-full bg-[#F4F8FA] border border-slate-800 focus:border-slate-600 rounded-xl px-3 py-2 text-white text-sm placeholder-slate-600 focus:outline-hidden";
+  "w-full bg-[#F4F8FA] border border-slate-800 focus:border-slate-600 rounded-xl px-3 py-2 text-white text-sm placeholder-slate-500 focus:outline-hidden";
 
 function CreateJobModal({
   defaultKind,

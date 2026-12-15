@@ -44,7 +44,7 @@ export function Okeye4Widget({
           <button
             type="button"
             onClick={onOpenCreate}
-            className="hidden xs:inline-flex px-2.5 py-1 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-xs font-bold transition"
+            className="hidden xs:inline-flex px-2.5 py-1 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/30 text-xs font-bold transition"
           >
             + İlan Aç
           </button>
@@ -70,11 +70,11 @@ export function Okeye4Widget({
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-1 mb-0.5">
-                  <span className="text-xs tabular-nums font-bold text-amber-400 truncate">
+                  <span className="text-xs tabular-nums font-bold text-amber-200 truncate">
                     {l.venue}
                   </span>
                 </div>
-                <h4 className="text-xs font-bold text-white truncate group-hover:text-amber-300 transition">
+                <h4 className="text-xs font-bold text-white truncate group-hover:text-amber-200 transition">
                   {l.title}
                 </h4>
               </div>

@@ -84,7 +84,7 @@ export function LobbyCard({
 
           <Link
             href={venueHref(lobby.venue)}
-            className="text-xs tabular-nums text-slate-300 hover:text-amber-300 hover:underline bg-slate-900/80 px-2 py-0.5 rounded-full border border-slate-800 transition"
+            className="text-xs tabular-nums text-slate-300 hover:text-amber-200 hover:underline bg-slate-900/80 px-2 py-0.5 rounded-full border border-slate-800 transition"
             title={`${lobby.venue} mekan profili ve menüsü`}
           >
              {lobby.venue}
@@ -122,9 +122,9 @@ export function LobbyCard({
               @{lobby.host.handle}
             </span>
           </Link>
-          <span className="text-xs text-amber-400 tabular-nums"> Masa Sahibi</span>
+          <span className="text-xs text-amber-200 tabular-nums"> Masa Sahibi</span>
           {isActualHost && (
-            <span className="text-xs tabular-nums px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+            <span className="text-xs tabular-nums px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-500/40">
               Senin İlanın
             </span>
           )}
@@ -183,11 +183,11 @@ export function LobbyCard({
         {/* Doluluk Durum Rozeti */}
         <div>
           {lobby.status === "filled" ? (
-            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40">
+            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-500/40">
                Masa Doldu
             </span>
           ) : (
-            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
+            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-500/40 flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
               <span>{lobby.neededCount} Kişi Lazım</span>
             </span>
@@ -207,7 +207,7 @@ export function LobbyCard({
             >
               <span>{isAdmin && !isActualHost ? "Admin: Masayı Yönet" : "Masayı Yönet"}</span>
               {pendingCount > 0 ? (
-                <span className="px-2 py-0.5 rounded-full bg-white text-rose-600 text-xs font-black animate-pulse">
+                <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF] text-rose-600 text-xs font-black animate-pulse">
                   {pendingCount} Yeni İstek
                 </span>
               ) : (
@@ -221,7 +221,7 @@ export function LobbyCard({
           <div className="p-3 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 flex flex-col sm:flex-row items-center justify-between gap-2.5">
             <div className="flex items-center gap-2">
               <div>
-                <p className="text-xs font-bold text-emerald-300">
+                <p className="text-xs font-bold text-emerald-200">
                   Tebrikler! Masaya Kabul Edildin
                 </p>
                 <p className="text-xs text-slate-300">
@@ -253,7 +253,7 @@ export function LobbyCard({
             </div>
           </div>
         ) : myReq && myReq.status === "pending" ? (
-          <div className="p-2.5 rounded-xl bg-amber-950/30 border border-amber-500/40 flex items-center justify-between text-xs text-amber-300">
+          <div className="p-2.5 rounded-xl bg-amber-950/30 border border-amber-500/40 flex items-center justify-between text-xs text-amber-200">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
               <span>Katılım talebin masa sahibine iletildi, onay bekleniyor...</span>
@@ -283,7 +283,7 @@ export function LobbyCard({
             <button
               type="button"
               onClick={() => setAsGuestView((prev) => !prev)}
-              className="hover:text-amber-300 transition underline underline-offset-2 text-slate-400"
+              className="hover:text-amber-200 transition underline underline-offset-2 text-slate-400"
             >
               {asGuestView ? "Yönetici Görünümüne Dön" : "Misafir Gözüyle Önizle"}
             </button>

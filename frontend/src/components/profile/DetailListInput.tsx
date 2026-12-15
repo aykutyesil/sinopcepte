@@ -80,7 +80,7 @@ export function DetailListInput({
           disabled={disabled || full}
           aria-describedby={`${id}Hint${error ? ` ${id}Err` : ""}`}
           aria-invalid={!!error}
-          className="min-w-0 flex-1 rounded-xl border border-[#D6E4EA] bg-[#F4F8FA] px-4 py-2.5 text-sm text-[#0B3A4A] placeholder:text-[#86A3AF] disabled:opacity-60"
+          className="min-w-0 flex-1 rounded-xl border border-[#D6E4EA] bg-[#F4F8FA] px-4 py-2.5 text-sm text-[#0B3A4A] placeholder:text-[#5E7D89] disabled:opacity-60"
         />
         <button
           type="button"

@@ -68,12 +68,12 @@ export function CampusCard({
   // Sınav türü rengi
   const badgeColor =
     note.examType === "Vize"
-      ? "bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/40"
+      ? "bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-500/20 dark:text-amber-200 dark:border-amber-500/40"
       : note.examType === "Final"
         ? "bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-500/20 dark:text-rose-300 dark:border-rose-500/40"
         : note.examType === "Büt"
-          ? "bg-purple-100 text-purple-800 border-purple-300 dark:bg-purple-500/20 dark:text-purple-300 dark:border-purple-500/40"
-          : "bg-cyan-100 text-cyan-800 border-cyan-300 dark:bg-cyan-500/20 dark:text-cyan-300 dark:border-cyan-500/40";
+          ? "bg-purple-100 text-purple-800 border-purple-300 dark:bg-purple-500/20 dark:text-purple-200 dark:border-purple-500/40"
+          : "bg-cyan-100 text-cyan-800 border-cyan-300 dark:bg-cyan-500/20 dark:text-cyan-200 dark:border-cyan-500/40";
 
   return (
     <article className="rounded-xl p-4 sm:p-5 bg-[#FFFFFF] border border-slate-800/80 hover:border-slate-700 transition space-y-3">
@@ -136,7 +136,7 @@ export function CampusCard({
         <button
           type="button"
           onClick={handleDownload}
-          className="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-cyan-600 dark:hover:bg-cyan-500 font-bold text-xs transition flex items-center gap-1.5 shrink-0 "
+          className="px-3.5 py-1.5 rounded-full bg-[#0B3A4A] hover:bg-[#0E4A5E] text-[#fff] font-bold text-xs transition flex items-center gap-1.5 shrink-0"
         >
           <span>İndir / Aç</span>
         </button>
@@ -150,7 +150,7 @@ export function CampusCard({
             className="flex items-center gap-1.5 hover:underline group min-w-0"
             title={`@${note.authorHandle} profilini görüntüle`}
           >
-            <span className="font-semibold text-slate-800 dark:text-slate-200 truncate group-hover:text-cyan-600 dark:group-hover:text-cyan-400">
+            <span className="font-semibold text-slate-800 dark:text-slate-200 truncate group-hover:text-cyan-600 dark:group-hover:text-cyan-200">
               {note.authorName}
             </span>
             <span className="text-xs text-slate-400 tabular-nums hidden xs:inline truncate">
@@ -167,7 +167,7 @@ export function CampusCard({
             className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition ${
               liked
                 ? "bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300 border border-rose-300 dark:border-rose-500/40"
-                : "bg-slate-100 hover:bg-slate-200 text-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-transparent"
+                : "bg-slate-100 hover:bg-slate-200 text-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 border border-slate-800/80 dark:border-transparent"
             }`}
             title={liked ? "Teşekkürü Geri Al" : "Faydalı Buldum / Teşekkür Et"}
           >

@@ -66,10 +66,10 @@ export function ItemCard({
             >
               {item.badge}
             </span>
-            <span className="text-amber-400 text-xs font-semibold shrink-0">★ {displayRating(item)}</span>
+            <span className="text-amber-200 text-xs font-semibold shrink-0">★ {displayRating(item)}</span>
           </div>
 
-          <h4 className="text-base sm:text-lg font-bold text-white group-hover:text-cyan-400 transition truncate">
+          <h4 className="text-base sm:text-lg font-bold text-white group-hover:text-cyan-200 transition truncate">
             <Link href={`/mekan/${item.id}`} className="hover:underline">
               {item.title}
             </Link>
@@ -78,7 +78,7 @@ export function ItemCard({
             <p className="text-xs text-slate-400 truncate">{item.location}</p>
             <Link
               href={`/mekan/${item.id}`}
-              className="text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition shrink-0 hover:underline"
+              className="text-xs font-semibold text-cyan-200 hover:text-cyan-200 transition shrink-0 hover:underline"
             >
               Mekan Profili &amp; Menü →
             </Link>
@@ -118,7 +118,7 @@ export function ItemCard({
                       <Link
                         href={`/u/${mayor.handle}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="text-xs text-amber-300 hover:text-amber-200 hover:underline tabular-nums truncate hidden xs:inline"
+                        className="text-xs text-amber-200 hover:text-amber-200 hover:underline tabular-nums truncate hidden xs:inline"
                         title={`@${mayor.handle} profilini görüntüle`}
                       >
                         •  @{mayor.handle}
@@ -132,7 +132,7 @@ export function ItemCard({
                 type="button"
                 className={`px-2.5 py-1 rounded-md text-xs font-bold shrink-0 transition flex items-center gap-1 ${
                   isCheckedInHere
-                    ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                    ? "bg-emerald-500/20 text-emerald-200 border border-emerald-500/40"
                     : "bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700"
                 }`}
               >

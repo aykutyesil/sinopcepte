@@ -28,3 +28,9 @@ Rules:
 - If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+
+## Renk kuralı (tekrarlayan hata)
+Tema renk skalalarını ters çevirir (globals.css `--color-*`): `bg-*-50/100/200` koyu, `text-*-800/900/950` açık, `bg-white`/`text-white` lacivert çıkar; `text-amber/emerald/cyan…-300/400/500` açık zeminde okunmaz.
+- Yeni kodda palet hex'lerini kullan: zemin `#FFFFFF`/`#F4F8FA`, yazı `#0B3A4A`/`#45636F`, çizgi `#D6E4EA`, vurgu `#E8F0F3`, kırmızı `#B02E25`, yıldız `#C27B12`.
+- Büyük koyu (`bg-[#0B3A4A]`) kart açma; koyu zemin yalnız buton.
+- Görsel değişiklikten sonra kontrast taramasını (her sayfada yazı/zemin oranı ≥4.5) çalıştır; kullanıcıya tek tek kontrol ettirme.

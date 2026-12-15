@@ -106,7 +106,7 @@ export function RegisterForm() {
           <p id="regHandleHint" className="mt-1 text-xs text-slate-500">
             3–20 karakter: küçük harf, rakam, alt çizgi (_) ve nokta (.).
             {handle && normalized !== handle && !validateHandle(handle) && (
-              <span className="text-cyan-400"> Kaydedilecek: @{normalized}</span>
+              <span className="text-cyan-200"> Kaydedilecek: @{normalized}</span>
             )}
           </p>
           <FieldError id="regHandleErr" message={errors.handle} />

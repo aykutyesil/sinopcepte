@@ -28,7 +28,7 @@ export function TaxiCard({
     <div className="rounded-xl p-4 bg-[#FFFFFF] border border-slate-800/80 hover:border-slate-700 transition space-y-3">
       <div className="flex items-center justify-between">
         <h4 className="font-bold text-xs text-white"> 7/24 Taksi Durakları</h4>
-        <span className="text-xs tabular-nums text-amber-400 font-bold">HAZIR</span>
+        <span className="text-xs tabular-nums text-amber-200 font-bold">HAZIR</span>
       </div>
 
       {/*  Ortak Taksi Hızlı Geçiş Butonu */}
@@ -36,7 +36,7 @@ export function TaxiCard({
       <button
         type="button"
         onClick={handleLobbyClick}
-        className="w-full py-2 px-3 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-400 font-bold text-xs transition flex items-center justify-between gap-1"
+        className="w-full py-2 px-3 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-200 font-bold text-xs transition flex items-center justify-between gap-1"
       >
         <span className="truncate"> Ortak Taksi Masraf Paylaşımı</span>
         <span className="shrink-0 text-sm">→</span>
@@ -61,7 +61,7 @@ export function TaxiCard({
               </Link>
               <a
                 href={`tel:${t.phone}`}
-                className="tabular-nums font-bold text-amber-400 hover:text-amber-300 hover:underline shrink-0 text-xs"
+                className="tabular-nums font-bold text-amber-200 hover:text-amber-200 hover:underline shrink-0 text-xs"
                 aria-label={`${t.title} ara`}
               >
                 {formatPhone(t.phone)}

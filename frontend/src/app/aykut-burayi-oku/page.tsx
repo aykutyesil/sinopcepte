@@ -17,7 +17,7 @@ export default function AykutBurayiOkuPage() {
           </Link>
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs tabular-nums text-emerald-400 font-bold  ">
+            <span className="text-xs tabular-nums text-emerald-200 font-bold  ">
               Aykut Özel Brifingi • v2.0
             </span>
           </div>
@@ -60,7 +60,7 @@ export default function AykutBurayiOkuPage() {
             </div>
 
             <div className="p-5 rounded-2xl bg-emerald-950/20 border border-emerald-900/40 space-y-3">
-              <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+              <div className="flex items-center gap-2 text-emerald-200 font-bold text-sm">
                 <span>Şimdiki Durum (Gerçek Canlı Veritabanı):</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -74,7 +74,7 @@ export default function AykutBurayiOkuPage() {
         <section className="space-y-4 rounded-3xl bg-linear-to-r from-amber-950/30 via-slate-900 to-amber-950/20 border border-amber-500/40 p-6 sm:p-8">
           <div className="flex items-center gap-3">
             <div>
-              <h2 className="text-xl sm:text-2xl font-black text-amber-300">
+              <h2 className="text-xl sm:text-2xl font-black text-amber-200">
                 2. Senin Admin Hesabın &amp; &quot;Tanrı Modu&quot; Yetkilerin
               </h2>
               <p className="text-xs text-amber-200/80">Sitenin tüm ipleri senin ve Oğuzhan&apos;ın elinde.</p>
@@ -82,24 +82,24 @@ export default function AykutBurayiOkuPage() {
           </div>
 
           <div className="p-4 rounded-xl bg-slate-950/80 border border-amber-500/30 tabular-nums text-xs sm:text-sm space-y-1">
-            <div className="text-slate-400">Giriş Ekranı: <Link href="/giris" className="text-cyan-400 underline">/giris</Link></div>
-            <div><strong className="text-white">Kullanıcı Adın:</strong> <span className="text-amber-400 font-bold">aykut</span> (veya <span className="text-amber-400 font-bold">oskibash</span>)</div>
-            <div><strong className="text-white">Şifren:</strong> <span className="text-emerald-400 font-bold">Sinop1234!</span></div>
+            <div className="text-slate-400">Giriş Ekranı: <Link href="/giris" className="text-cyan-200 underline">/giris</Link></div>
+            <div><strong className="text-white">Kullanıcı Adın:</strong> <span className="text-amber-200 font-bold">aykut</span> (veya <span className="text-amber-200 font-bold">oskibash</span>)</div>
+            <div><strong className="text-white">Şifren:</strong> <span className="text-emerald-200 font-bold">Sinop1234!</span></div>
             <div className="text-xs text-slate-400 pt-1"> Not: Sitedeki diğer 44 kullanıcının (berk, deniz, zeynep vb.) şifresi de kolayca test edebilmen için <code className="text-rose-400">Sinop1234!</code> yapıldı.</div>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-3 pt-2">
             <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1.5">
-              <div className="font-bold text-xs text-amber-300 flex items-center gap-1.5">
+              <div className="font-bold text-xs text-amber-200 flex items-center gap-1.5">
                 <span>Herkesin Her Şeyini Görme:</span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Bir kullanıcının profiline (<code className="text-cyan-400">/u/deniz</code> vb.) girdiğinde sadece sana özel <strong>&quot;Admin Denetim Kartı&quot;</strong> açılır. Telefonunu, e-postasını, gizli check-in&apos;lerini ve açtığı masaları görürsün.
+                Bir kullanıcının profiline (<code className="text-cyan-200">/u/deniz</code> vb.) girdiğinde sadece sana özel <strong>&quot;Admin Denetim Kartı&quot;</strong> açılır. Telefonunu, e-postasını, gizli check-in&apos;lerini ve açtığı masaları görürsün.
               </p>
             </div>
 
             <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1.5">
-              <div className="font-bold text-xs text-amber-300 flex items-center gap-1.5">
+              <div className="font-bold text-xs text-amber-200 flex items-center gap-1.5">
                 <span>Gizli İtirafların Gerçek Yazarını Görme:</span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
@@ -108,7 +108,7 @@ export default function AykutBurayiOkuPage() {
             </div>
 
             <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1.5">
-              <div className="font-bold text-xs text-amber-300 flex items-center gap-1.5">
+              <div className="font-bold text-xs text-amber-200 flex items-center gap-1.5">
                 <span>Mekanlara Patron Atama &amp; Yönetim:</span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
@@ -117,7 +117,7 @@ export default function AykutBurayiOkuPage() {
             </div>
 
             <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1.5">
-              <div className="font-bold text-xs text-amber-300 flex items-center gap-1.5">
+              <div className="font-bold text-xs text-amber-200 flex items-center gap-1.5">
                 <span>Okeye 4 Masalarını Yönetme:</span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
@@ -273,7 +273,7 @@ export default function AykutBurayiOkuPage() {
                 <div className="space-y-1 w-full">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-sm font-bold text-white">{item.title}</span>
-                    <span className="text-xs tabular-nums px-2 py-0.5 rounded-md font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                    <span className="text-xs tabular-nums px-2 py-0.5 rounded-md font-bold bg-emerald-500/10 text-emerald-200 border border-emerald-500/30">
                       {item.status}
                     </span>
                   </div>
@@ -292,8 +292,8 @@ export default function AykutBurayiOkuPage() {
         </section>
 
         {/* Bölüm 5: Aykut'a Özel 3 Altın Kural */}
-        <section className="space-y-3 rounded-2xl bg-[#0B3A4A] border border-purple-500/30 p-6">
-          <div className="flex items-center gap-2 text-purple-300 font-black text-sm">
+        <section className="space-y-3 rounded-2xl bg-[#FFFFFF] border border-[#D6E4EA] p-6">
+          <div className="flex items-center gap-2 text-purple-200 font-black text-sm">
             <span>Aykut&apos;a Özel: Yapay Zeka ile Geliştirme Yaparken 3 Altın Kural</span>
           </div>
           <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
@@ -301,10 +301,10 @@ export default function AykutBurayiOkuPage() {
               <strong className="text-white">1. Veritabanı Kuralı:</strong> Yapay zekaya bir şey yaptırırken <em>&quot;Yeni veriyi sahte diziye veya localStorage&apos;a değil, PostgreSQL ve Java backend API&apos;sine bağla&quot;</em> de. Artık tüm verilerimiz gerçek.
             </li>
             <li>
-              <strong className="text-white">2. Tek Komutla Çalıştırma:</strong> Sitede yaptığın her şeyi tek komutla test edip ayağa kaldırabilirsin: <code className="bg-slate-900 px-2 py-0.5 rounded text-cyan-400 tabular-nums text-xs">docker compose -p sinopcepte up --build -d</code>.
+              <strong className="text-white">2. Tek Komutla Çalıştırma:</strong> Sitede yaptığın her şeyi tek komutla test edip ayağa kaldırabilirsin: <code className="bg-slate-900 px-2 py-0.5 rounded text-cyan-200 tabular-nums text-xs">docker compose -p sinopcepte up --build -d</code>.
             </li>
             <li>
-              <strong className="text-white">3. Giriş Kontrolü:</strong> Test ederken her zaman <strong className="text-amber-300">aykut</strong> hesabınla gir ki Admin yetkilerini ve herkesin gizli verilerini ekranda görebilesin.
+              <strong className="text-white">3. Giriş Kontrolü:</strong> Test ederken her zaman <strong className="text-amber-200">aykut</strong> hesabınla gir ki Admin yetkilerini ve herkesin gizli verilerini ekranda görebilesin.
             </li>
           </ul>
         </section>

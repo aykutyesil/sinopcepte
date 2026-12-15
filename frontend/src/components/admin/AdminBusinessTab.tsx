@@ -17,7 +17,7 @@ const SERVICE_LABEL: Record<BusinessService, string> = {
 };
 
 const STATUS: { value: BusinessLeadStatus; label: string; cls: string }[] = [
-  { value: "NEW", label: "Yeni", cls: "bg-amber-500 text-slate-950" },
+  { value: "NEW", label: "Yeni", cls: "bg-amber-500 text-slate-50" },
   { value: "CONTACTED", label: "Arandı", cls: "bg-cyan-600 text-[#fff]" },
   { value: "DONE", label: "Anlaşıldı", cls: "bg-emerald-600 text-[#fff]" },
   { value: "REJECTED", label: "Olmadı", cls: "bg-slate-600 text-[#fff]" },
@@ -66,7 +66,7 @@ export function AdminBusinessTab() {
               </div>
               <p className="text-xs text-slate-300">
                 {l.contactName} ·{" "}
-                <a href={`tel:${l.phone.replace(/\s/g, "")}`} className="font-semibold text-cyan-400 hover:underline">
+                <a href={`tel:${l.phone.replace(/\s/g, "")}`} className="font-semibold text-cyan-200 hover:underline">
                   {l.phone}
                 </a>{" "}
                 · {SERVICE_LABEL[l.service] ?? l.service}

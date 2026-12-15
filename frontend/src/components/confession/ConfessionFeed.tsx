@@ -159,7 +159,7 @@ function ConfessionsList({
               value={quickBody}
               onChange={(e) => setQuickBody(e.target.value)}
               placeholder="İtiraf et"
-              className="w-full resize-none bg-transparent text-[15px] text-[#0B3A4A] placeholder-[#86A3AF] focus:outline-hidden"
+              className="w-full resize-none bg-transparent text-[15px] text-[#0B3A4A] placeholder-[#5E7D89] focus:outline-hidden"
             />
             {quickError && <p className="mb-1.5 text-xs font-semibold text-[#B02E25]">{quickError}</p>}
             <div className="flex items-center justify-between gap-2">

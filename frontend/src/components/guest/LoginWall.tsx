@@ -26,7 +26,7 @@ export function LoginWall() {
             </Link>
             <p className="text-xs text-slate-500 leading-snug">
               Kayıt olarak{" "}
-              <Link href="/kvkk" className="text-cyan-300 hover:underline">
+              <Link href="/kvkk" className="text-cyan-200 hover:underline">
                 KVKK aydınlatma metnini
               </Link>{" "}
               kabul etmiş olursun.
