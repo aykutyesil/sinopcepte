@@ -12,6 +12,7 @@ import { CampusCard } from "./CampusCard";
 import { CreateCampusNoteModal } from "./CreateCampusNoteModal";
 import type { AuthUser } from "@/lib/types";
 import { TabIntro } from "../ui";
+import { showAlert } from "@/lib/dialog";
 
 export function CampusNotesFeed({ me }: { me?: AuthUser | null }) {
   const [notes, setNotes] = useState<CampusNote[]>([]);
@@ -78,7 +79,7 @@ export function CampusNotesFeed({ me }: { me?: AuthUser | null }) {
         action="Not paylaş"
         onAction={() => {
           if (!me) {
-            alert("Ders notu paylaşmak için giriş yapmalısın.");
+            void showAlert("Ders notu paylaşmak için giriş yapmalısın.");
             return;
           }
           setModalOpen(true);
@@ -188,7 +189,7 @@ export function CampusNotesFeed({ me }: { me?: AuthUser | null }) {
               type="button"
               onClick={() => {
                 if (!me) {
-                  alert("Lütfen önce giriş yapın.");
+                  void showAlert("Lütfen önce giriş yapın.");
                   return;
                 }
                 setModalOpen(true);

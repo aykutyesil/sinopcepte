@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { CampusNote } from "@/lib/campus";
 import { toggleLikeCampusNote, trackDownloadCampusNote, deleteCampusNote } from "@/lib/campus";
 import type { AuthUser } from "@/lib/types";
+import { askConfirm, showAlert } from "@/lib/dialog";
 
 export function CampusCard({
   note,
@@ -30,7 +31,7 @@ export function CampusCard({
 
   const handleLike = async () => {
     if (!currentUser) {
-      alert("Beğenmek için lütfen giriş yapın.");
+      void showAlert("Beğenmek için lütfen giriş yapın.");
       return;
     }
     if (isLiking) return;
@@ -53,13 +54,13 @@ export function CampusCard({
   };
 
   const handleDelete = async () => {
-    if (!confirm(`"${note.title}" ders notunu silmek istediğinize emin misiniz?`)) return;
+    if (!(await askConfirm(`"${note.title}" ders notunu silmek istediğinize emin misiniz?`, { confirmLabel: "Sil", danger: true }))) return;
     setIsDeleting(true);
     try {
       await deleteCampusNote(note.id);
       onDeleted?.(note.id);
     } catch (err: unknown) {
-      alert(err instanceof Error ? err.message : "Silme işlemi başarısız.");
+      void showAlert(err instanceof Error ? err.message : "Silme işlemi başarısız.");
       setIsDeleting(false);
     }
   };

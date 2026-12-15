@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Onest } from "next/font/google";
 import "./globals.css";
+import { DialogHost } from "@/components/DialogHost";
 
 const onest = Onest({
   variable: "--font-onest",
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           İçeriğe geç
         </a>
         {children}
+        <DialogHost />
       </body>
     </html>
   );

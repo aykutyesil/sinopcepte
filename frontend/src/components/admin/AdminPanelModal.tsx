@@ -25,6 +25,7 @@ import { AdminFeaturesTab } from "./AdminFeaturesTab";
 import { AdminBusinessTab } from "./AdminBusinessTab";
 
 import { Modal } from "@/components/Modal";
+import { askConfirm, showAlert } from "@/lib/dialog";
 // Legacy "YÖNETİM PANELİ MODALI"(index.html:336-391) + saveAdminItem/deleteLiveEvent/deleteAdminItem.
 // localStorage yerine /api/admin/*; her değişiklikten sonra sunucu verisi yenilenir.
 
@@ -149,19 +150,19 @@ export function AdminPanelModal({
       setAdminConfessions((prev) => prev.map((c) => (c.id === updated.id ? updated : c)));
       onChanged();
     } catch {
-      alert("İtiraf gizleme durumu güncellenemedi.");
+      void showAlert("İtiraf gizleme durumu güncellenemedi.");
     }
   };
 
   const handleDeleteConfession = async (id: string) => {
-    const ok = window.confirm("Bu itirafı kalıcı olarak silmek istediğinize emin misiniz?");
+    const ok = (await askConfirm("Bu itirafı kalıcı olarak silmek istediğinize emin misiniz?", { confirmLabel: "Sil", danger: true }));
     if (!ok) return;
     try {
       await adminDeleteConfession(id);
       setAdminConfessions((prev) => prev.filter((c) => c.id !== id));
       onChanged();
     } catch {
-      alert("İtiraf silinemedi.");
+      void showAlert("İtiraf silinemedi.");
     }
   };
 
@@ -186,17 +187,17 @@ export function AdminPanelModal({
 
   const fail = (e: unknown) => {
     if (e instanceof ApiError && (e.status === 401 || e.status === 403)) {
-      alert("Oturum süresi doldu, lütfen tekrar giriş yapın.");
+      void showAlert("Oturum süresi doldu, lütfen tekrar giriş yapın.");
       onUnauthorized();
       return;
     }
-    alert("İşlem başarısız oldu. Lütfen tekrar deneyin.");
+    void showAlert("İşlem başarısız oldu. Lütfen tekrar deneyin.");
   };
 
   const save = async () => {
     const payload = buildAdminPayload(form);
     if (payload.kind === "invalid") {
-      alert(payload.message);
+      void showAlert(payload.message);
       return;
     }
     setBusy(true);
@@ -206,7 +207,7 @@ export function AdminPanelModal({
       onChanged();
       setForm(resetAfterSave(form));
       setRawDateTime("");
-      alert("Kayıt başarıyla eklendi ve akışa verildi!");
+      void showAlert("Kayıt başarıyla eklendi ve akışa verildi!");
     } catch (e) {
       fail(e);
     } finally {
@@ -215,7 +216,7 @@ export function AdminPanelModal({
   };
 
   const removeEvent = async (id: string) => {
-    if (!confirm("Bu etkinliği silmek istediğinize emin misiniz?")) return;
+    if (!(await askConfirm("Bu etkinliği silmek istediğinize emin misiniz?", { confirmLabel: "Sil", danger: true }))) return;
     try {
       await deleteEvent(id);
       onChanged();
@@ -225,7 +226,7 @@ export function AdminPanelModal({
   };
 
   const removeItem = async (id: string) => {
-    if (!confirm("Silmek istediğinize emin misiniz?")) return;
+    if (!(await askConfirm("Silmek istediğinize emin misiniz?", { confirmLabel: "Sil", danger: true }))) return;
     try {
       await deleteItem(id);
       onChanged();
@@ -245,7 +246,7 @@ export function AdminPanelModal({
     assignVenueOwner(selectedItemId, assignHandle.trim());
     setAssignHandle("");
     refreshClaims();
-    alert("Mekan patronu başarıyla atandı!");
+    void showAlert("Mekan patronu başarıyla atandı!");
     onChanged();
   };
 

@@ -18,6 +18,7 @@ import {
 } from "@/lib/marketplace";
 import { CreateListingModal } from "./CreateListingModal";
 import { TabIntro } from "../ui";
+import { askConfirm } from "@/lib/dialog";
 
 export function MarketplaceFeed({
   me,
@@ -228,8 +229,8 @@ export function MarketplaceFeed({
                       </button>
                       <button
                         type="button"
-                        onClick={() => {
-                          if (confirm("Bu ilanı silmek istediğinize emin misiniz?")) {
+                        onClick={async () => {
+                          if ((await askConfirm("Bu ilanı silmek istediğinize emin misiniz?", { confirmLabel: "Sil", danger: true }))) {
                             deleteMarketplaceItem(item.id);
                           }
                         }}

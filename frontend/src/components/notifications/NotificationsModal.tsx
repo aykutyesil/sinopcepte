@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation";
 import { FEED_FILTERS, type FeedFilter } from "@/lib/types";
 
 import { Modal } from "@/components/Modal";
+import { askConfirm } from "@/lib/dialog";
 export function NotificationsModal({
   isOpen,
   onClose,
@@ -66,8 +67,8 @@ export function NotificationsModal({
     refresh();
   };
 
-  const handleClearAll = () => {
-    if (confirm("Tüm bildirimleri silmek istediğinize emin misiniz?")) {
+  const handleClearAll = async () => {
+    if ((await askConfirm("Tüm bildirimleri silmek istediğinize emin misiniz?", { confirmLabel: "Hepsini sil", danger: true }))) {
       clearNotifications();
       refresh();
     }

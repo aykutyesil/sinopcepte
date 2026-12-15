@@ -11,6 +11,7 @@ import {
 } from "@/lib/marketplace";
 
 import { Modal } from "@/components/Modal";
+import { showAlert } from "@/lib/dialog";
 const INPUT =
   "w-full bg-[#F4F8FA] border border-slate-800 rounded-2xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-cyan-500 transition font-medium";
 
@@ -37,12 +38,12 @@ export function CreateListingModal({
     e.preventDefault();
     const cleanTitle = title.trim();
     if (!cleanTitle) {
-      alert("Lütfen ilan başlığı girin.");
+      void showAlert("Lütfen ilan başlığı girin.");
       return;
     }
     const cleanDesc = description.trim();
     if (!cleanDesc) {
-      alert("Lütfen ilan açıklaması girin.");
+      void showAlert("Lütfen ilan açıklaması girin.");
       return;
     }
 
@@ -69,7 +70,7 @@ export function CreateListingModal({
       onCreated();
       onClose();
     } catch {
-      alert("İlan kaydedilemedi. Lütfen tekrar deneyin.");
+      void showAlert("İlan kaydedilemedi. Lütfen tekrar deneyin.");
     } finally {
       setSubmitting(false);
     }

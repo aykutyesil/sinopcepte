@@ -15,6 +15,7 @@ import {
   deleteConfession,
 } from "@/lib/confessions";
 import { RichText } from "../RichText";
+import { askConfirm, showAlert } from "@/lib/dialog";
 
 function formatRelativeTime(dateStr: string): string {
   try {
@@ -71,7 +72,7 @@ export function ConfessionCard({
       const updated = await reactConfession(confession.id, type);
       onUpdated?.(updated);
     } catch {
-      alert("Tepki kaydedilemedi. Lütfen tekrar deneyin.");
+      void showAlert("Tepki kaydedilemedi. Lütfen tekrar deneyin.");
     } finally {
       setBusyReaction(false);
     }
@@ -95,7 +96,7 @@ export function ConfessionCard({
         comments: [...(confession.comments || []), newComment],
       });
     } catch (err: unknown) {
-      alert(err instanceof Error ? err.message : "Yorum gönderilemedi.");
+      void showAlert(err instanceof Error ? err.message : "Yorum gönderilemedi.");
     } finally {
       setSubmittingComment(false);
     }
@@ -107,27 +108,27 @@ export function ConfessionCard({
       return;
     }
     if (reported) return;
-    const ok = window.confirm("Bu itirafı uygunsuz/kural ihlali gerekçesiyle bildirmek istiyor musunuz?");
+    const ok = (await askConfirm("Bu itirafı uygunsuz/kural ihlali gerekçesiyle bildirmek istiyor musunuz?", { confirmLabel: "Bildir" }));
     if (!ok) return;
 
     try {
       await reportConfession(confession.id);
       setReported(true);
-      alert("Bildiriminiz yönetici ekibine iletildi. Teşekkürler!");
+      void showAlert("Bildiriminiz yönetici ekibine iletildi. Teşekkürler!");
     } catch {
-      alert("Şikayet gönderilemedi.");
+      void showAlert("Şikayet gönderilemedi.");
     }
   };
 
   const handleDelete = async () => {
-    const ok = window.confirm("Bu itirafı silmek istediğinize emin misiniz?");
+    const ok = (await askConfirm("Bu itirafı silmek istediğinize emin misiniz?", { confirmLabel: "Sil", danger: true }));
     if (!ok) return;
 
     try {
       await deleteConfession(confession.id);
       onDeleted?.();
     } catch {
-      alert("İtiraf silinemedi.");
+      void showAlert("İtiraf silinemedi.");
     }
   };
 

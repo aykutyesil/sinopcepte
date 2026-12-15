@@ -288,3 +288,10 @@ body {
 .fx-tap:active > span:first-child { transform: scale(0.85); }
 .fx-tap > span:first-child { transition: transform 0.12s, background-color 0.15s; }
 @media (prefers-reduced-motion: reduce) { .fx-pop, .fx-ring, .fx-spin, .fx-count { animation: none; } .fx-ring { display: none; } .fx-tap:active > span:first-child { transform: none; } }
+
+/* Onay penceresi */
+.dlg-fade { animation: dlgFade 0.15s ease-out; }
+.dlg-pop { animation: dlgPop 0.18s cubic-bezier(0.2, 1.2, 0.4, 1); }
+@keyframes dlgFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dlgPop { from { opacity: 0; transform: scale(0.94) translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dlg-fade, .dlg-pop { animation: none; } }

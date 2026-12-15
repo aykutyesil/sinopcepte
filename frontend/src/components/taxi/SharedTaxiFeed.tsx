@@ -12,6 +12,7 @@ import type { AuthUser } from "@/lib/types";
 import { TaxiLobbyCard } from "./TaxiLobbyCard";
 import { CreateTaxiLobbyModal } from "./CreateTaxiLobbyModal";
 import { TabIntro } from "../ui";
+import { showAlert } from "@/lib/dialog";
 
 const DESTINATION_FILTERS = [
   { key: "all", label: "Tüm Güzergahlar" },
@@ -78,7 +79,7 @@ export function SharedTaxiFeed({ currentUser }: { currentUser?: AuthUser | null 
         action="Yol arkadaşı ara"
         onAction={() => {
           if (!currentUser) {
-            alert("Lobi açmak için giriş yapmalısın.");
+            void showAlert("Lobi açmak için giriş yapmalısın.");
             return;
           }
           setModalOpen(true);

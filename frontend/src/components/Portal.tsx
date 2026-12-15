@@ -29,6 +29,7 @@ import { SharedTaxiFeed } from "./taxi/SharedTaxiFeed";
 import { LoginWall } from "./guest/LoginWall";
 import { NotificationsModal } from "./notifications/NotificationsModal";
 import { getVenueEvents, toLiveEvent, VENUE_UPDATED_EVENT } from "@/lib/venue-profile";
+import { showAlert } from "@/lib/dialog";
 
 // Legacy portal.html SPA düzeni: sol dock (20-30), orta akış (32-230), sağ ray (231-314).
 // SSR'dan `data` dolu gelir (yükleniyor durumu yok); yalnız istemci yenilemelerinde `null` olabilir.
@@ -148,7 +149,7 @@ export function Portal({ data }: { data: PortalData | null }) {
     }
     setMe(null);
     setPanelOpen(false);
-    alert("Yönetici çıkışı yapıldı.");
+    await showAlert("Yönetici çıkışı yapıldı.");
     window.location.href = "/";
   };
 

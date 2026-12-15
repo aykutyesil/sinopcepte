@@ -5,6 +5,7 @@ import { SNU_FACULTIES, EXAM_TYPES, createCampusNote, type CampusNote } from "@/
 import type { AuthUser } from "@/lib/types";
 
 import { Modal } from "@/components/Modal";
+import { showAlert } from "@/lib/dialog";
 export function CreateCampusNoteModal({
   isOpen,
   onClose,
@@ -46,7 +47,7 @@ export function CreateCampusNoteModal({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!currentUser) {
-      alert("Lütfen önce giriş yapın.");
+      void showAlert("Lütfen önce giriş yapın.");
       return;
     }
     setError("");

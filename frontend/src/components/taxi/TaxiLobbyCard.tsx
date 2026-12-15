@@ -4,6 +4,7 @@ import { useState } from "react";
 import { avatarEmoji } from "@/lib/avatars";
 import type { TaxiLobby } from "@/lib/taxi";
 import type { AuthUser } from "@/lib/types";
+import { askConfirm, showAlert } from "@/lib/dialog";
 
 export function TaxiLobbyCard({
   lobby,
@@ -29,7 +30,7 @@ export function TaxiLobbyCard({
 
   const handleJoinClick = () => {
     if (!currentUser) {
-      alert("Taksi lobisine katılmak için lütfen giriş yapın.");
+      void showAlert("Taksi lobisine katılmak için lütfen giriş yapın.");
       return;
     }
     setPhonePromptOpen(true);
@@ -41,31 +42,31 @@ export function TaxiLobbyCard({
       await onJoin(lobby.id, phoneInput.trim() || undefined);
       setPhonePromptOpen(false);
     } catch (err: unknown) {
-      alert(err instanceof Error ? err.message : "Katılım başarısız oldu");
+      void showAlert(err instanceof Error ? err.message : "Katılım başarısız oldu");
     } finally {
       setLoading(false);
     }
   };
 
   const handleLeave = async () => {
-    if (!confirm("Taksi lobisinden ayrılmak istediğinize emin misiniz?")) return;
+    if (!(await askConfirm("Taksi lobisinden ayrılmak istediğinize emin misiniz?", { confirmLabel: "Ayrıl", danger: true }))) return;
     setLoading(true);
     try {
       await onLeave(lobby.id);
     } catch (err: unknown) {
-      alert(err instanceof Error ? err.message : "Lobiden çıkış başarısız oldu");
+      void showAlert(err instanceof Error ? err.message : "Lobiden çıkış başarısız oldu");
     } finally {
       setLoading(false);
     }
   };
 
   const handleCancel = async () => {
-    if (!confirm("Bu taksi lobisini iptal etmek / kapatmak istiyor musunuz?")) return;
+    if (!(await askConfirm("Bu taksi lobisini iptal etmek / kapatmak istiyor musunuz?", { confirmLabel: "Lobiyi kapat", danger: true }))) return;
     setLoading(true);
     try {
       await onCancel(lobby.id);
     } catch (err: unknown) {
-      alert(err instanceof Error ? err.message : "Lobi iptal edilemedi");
+      void showAlert(err instanceof Error ? err.message : "Lobi iptal edilemedi");
     } finally {
       setLoading(false);
     }
